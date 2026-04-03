@@ -74,44 +74,25 @@
       }
     }
 
-    @media (prefers-color-scheme: dark) {
-      html[data-color-mode="auto"] {
-        --bg: #0f1218;
-        --surface: #181c26;
-        --surface2: #1f2430;
-        --border: #2a3142;
-        --text: #e8eaef;
-        --muted: #8b93a5;
-        --accent: #6c9cff;
-        --accent-dim: #4a6fb3;
-        --danger: #e06c75;
-        --btn-ghost-hover-bg: #252a38;
-        --words-container-tint: rgba(0, 0, 0, 0.18);
-        --word-input-focus-bg: rgba(0, 0, 0, 0.25);
-        --btn-primary-fg: #0a0c10;
-        --translation-fg: #81c784;
-      }
-    }
-
-    html[data-color-mode="dark"] {
-      --bg: #0f1218;
-      --surface: #181c26;
-      --surface2: #1f2430;
-      --border: #2a3142;
-      --text: #e8eaef;
-      --muted: #8b93a5;
-      --accent: #6c9cff;
-      --accent-dim: #4a6fb3;
-      --danger: #e06c75;
-      --btn-ghost-hover-bg: #252a38;
-      --words-container-tint: rgba(0, 0, 0, 0.18);
-      --word-input-focus-bg: rgba(0, 0, 0, 0.25);
-      --btn-primary-fg: #0a0c10;
-      --translation-fg: #81c784;
-    }
+    /* 暗色：:root 默认；显式 dark / auto+系统暗色 沿用 :root，不重复写 */
 
     * {
       box-sizing: border-box;
+    }
+
+    /* 页面主滚动：可滚动但不显示滚动条（不占宽度） */
+    html {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar {
+      display: none;
+    }
+
+    html,
+    body {
+      overscroll-behavior: none;
     }
 
     body {
@@ -121,41 +102,66 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    body::-webkit-scrollbar {
+      display: none;
     }
 
     .app {
-      max-width: 960px;
+      max-width: min(1040px, 100%);
       margin: 0 auto;
-      padding: 1.5rem 1.25rem 3rem;
+      padding: 0.35rem 0.14rem 0.95rem;
     }
 
     header {
-      margin-bottom: 1.75rem;
+      margin-bottom: 0.35rem;
     }
 
     .header-top {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.45rem;
+      width: 100%;
     }
 
     .header-copy {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
       min-width: 0;
+      flex: 1;
+      flex-wrap: wrap;
+    }
+
+    .header-toolbar-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.12rem;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      flex-shrink: 0;
     }
 
     .btn-theme {
       flex-shrink: 0;
-      width: 2.35rem;
-      height: 2.35rem;
+      width: 1.55rem;
+      height: 1.55rem;
       padding: 0;
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 5px;
       background: var(--surface2);
-      font-size: 1.2rem;
+      font-size: 0.82rem;
       line-height: 1;
       cursor: pointer;
-      transition: background 0.15s, border-color 0.15s;
     }
 
     .btn-theme:hover {
@@ -169,10 +175,12 @@
     }
 
     header h1 {
-      margin: 0 0 0.35rem;
-      font-size: 1.35rem;
+      margin: 0;
+      font-size: 1.08rem;
       font-weight: 600;
       letter-spacing: -0.02em;
+      line-height: 1.2;
+      flex-shrink: 0;
     }
 
     header p {
@@ -183,35 +191,57 @@
 
     .layout {
       display: grid;
-      grid-template-columns: minmax(200px, 260px) 1fr;
-      gap: 1.5rem;
-      align-items: start;
+      grid-template-columns: minmax(158px, 208px) minmax(0, 1fr);
+      gap: 0;
+      align-items: stretch;
+      min-height: calc(100vh - 4rem);
+      min-height: calc(100dvh - 4rem);
+      margin-top: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
     }
 
-    @media (max-width: 720px) {
-      .layout {
-        grid-template-columns: 1fr;
-      }
+    .layout > aside {
+      min-width: 0;
+      padding-right: 0.55rem;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .layout #editorPanel {
+      min-width: 0;
+      border-left: 1px solid var(--border);
+      padding-left: 0.75rem;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 与 .add-row 相同：显式 display 会盖掉 [hidden]，需 !important */
+    .composer-row[hidden],
+    .layout[hidden] {
+      display: none !important;
     }
 
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 0;
     }
 
     .words-panel-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.35rem;
-      margin-bottom: 0.75rem;
+      gap: 0.3rem;
+      margin-bottom: 0.32rem;
     }
 
     .words-panel-head h2 {
       margin: 0;
-      font-size: 0.75rem;
+      font-size: 0.72rem;
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -231,7 +261,6 @@
       line-height: 1;
       cursor: pointer;
       opacity: 0.55;
-      transition: opacity 0.12s, background 0.12s, color 0.12s;
     }
 
     .btn-new-list-icon:hover {
@@ -247,31 +276,80 @@
     }
 
     .list-nav {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      max-height: min(60vh, 420px);
-      overflow-y: auto;
+      gap: 0.22rem;
+      max-height: none;
+      overflow-y: visible;
+      overscroll-behavior: none;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
+    }
+
+    .list-nav::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .list-nav::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .list-nav::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 100px;
+    }
+
+    .list-nav::-webkit-scrollbar-thumb:hover {
+      background: var(--muted);
+    }
+
+    .list-nav-drop-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      width: 100%;
+      height: 2px;
+      margin: -1px 0 0;
+      box-sizing: border-box;
+      border-radius: 1px;
+      background: var(--accent);
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0;
+      transition: opacity 0.08s;
+      box-shadow: 0 0 0 1px rgba(108, 156, 255, 0.35);
+    }
+
+    .list-nav-drop-line.visible {
+      opacity: 0.95;
     }
 
     .list-nav-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.35rem;
+      gap: 0.28rem;
       width: 100%;
-      padding: 0.22rem 0.35rem;
+      padding: 0.12rem 0.28rem;
       margin: 0;
       border: none;
-      border-radius: 4px;
+      border-radius: 3px;
       background: transparent;
       color: var(--text);
       font: inherit;
-      font-size: 0.78rem;
-      line-height: 1.25;
+      font-size: 0.74rem;
+      line-height: 1.18;
       text-align: left;
-      cursor: pointer;
-      transition: background 0.12s;
+      cursor: grab;
+    }
+
+    .list-nav-item:active {
+      cursor: grabbing;
+    }
+
+    .list-nav-item.list-nav-item-dragging {
+      opacity: 0.45;
     }
 
     .list-nav-item:hover {
@@ -288,9 +366,11 @@
       outline-offset: 1px;
     }
 
-    .list-nav .count {
-      font-size: 0.68rem;
+    .list-nav-item-count {
+      font-size: 0.64rem;
       color: var(--muted);
+      opacity: 0.72;
+      font-weight: 400;
       flex-shrink: 0;
     }
 
@@ -302,7 +382,6 @@
       font-size: 0.875rem;
       font-weight: 500;
       cursor: pointer;
-      transition: background 0.15s, opacity 0.15s;
     }
 
     .btn:disabled {
@@ -343,9 +422,8 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 1rem;
+      gap: 0.35rem 0.5rem;
+      margin-bottom: 0.45rem;
     }
 
     .editor-head h2 {
@@ -357,11 +435,27 @@
       color: var(--text);
     }
 
-    .editor-actions {
+    .editor-title-inline {
       display: flex;
-      flex-wrap: wrap;
+      align-items: center;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: min(100%, 100vw - 8rem);
+    }
+
+    .editor-head-fill {
+      flex: 1 1 2rem;
+      min-width: 0.35rem;
+      height: 1px;
+    }
+
+    .editor-list-footer {
+      display: flex;
+      justify-content: flex-end;
       align-items: center;
       gap: 0.35rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
     }
 
     .btn-icon-ghost {
@@ -377,7 +471,6 @@
       align-items: center;
       justify-content: center;
       opacity: 0.55;
-      transition: opacity 0.12s, border-color 0.12s, color 0.12s, background 0.12s;
     }
 
     .btn-icon-ghost:hover {
@@ -407,64 +500,31 @@
       margin-bottom: 1rem;
     }
 
-    .add-row .add-inline {
+    /* 覆盖 .add-row 的 display，否则 [hidden] 不生效 */
+    .add-row[hidden] {
+      display: none !important;
+    }
+
+    .add-row .add-draft-wrap {
       flex: 1 1 14rem;
       min-width: 0;
       margin-bottom: 0;
     }
 
-    .add-row .import-block {
-      margin-bottom: 0;
-      flex-shrink: 0;
-    }
-
-    .import-block {
-      position: relative;
-    }
-
-    .import-popover {
-      margin-top: 0.45rem;
-      padding: 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface2);
-      max-width: 100%;
-    }
-
-    .import-popover textarea {
-      width: 100%;
-      min-height: 96px;
-      margin-bottom: 0.45rem;
-      padding: 0.5rem 0.6rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--text);
-      font: inherit;
-      font-size: 0.85rem;
-      resize: vertical;
-    }
-
-    .import-popover textarea:focus {
-      outline: none;
-      border-color: var(--accent-dim);
-    }
-
-    .import-popover-actions {
-      display: flex;
-      justify-content: flex-end;
-    }
-
-    .add-inline {
+    .add-draft-wrap {
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
-    .add-inline input {
+    .add-draft-wrap textarea {
       flex: 1;
       min-width: 0;
-      padding: 0.375rem 0.6rem;
+      box-sizing: border-box;
+      min-height: 2.125rem;
+      max-height: 2.125rem;
+      height: 2.125rem;
+      padding: 0.375rem 0.7rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface2);
@@ -472,13 +532,30 @@
       font: inherit;
       font-size: 0.8125rem;
       line-height: 1.25;
-      min-height: 2.125rem;
+      resize: none;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border) transparent;
     }
 
-    .add-inline input:focus {
+    .add-draft-wrap textarea::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .add-draft-wrap textarea::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 100px;
+    }
+
+    .add-draft-wrap textarea:focus {
       outline: none;
       border-color: var(--accent-dim);
       background: var(--bg);
+    }
+
+    .add-draft-wrap .btn {
+      flex-shrink: 0;
     }
 
     .add-row .btn.btn-ghost {
@@ -491,28 +568,23 @@
       justify-content: center;
     }
 
-    .words-heading {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.4rem;
-      width: 100%;
-    }
-
-    .words-heading-left {
+    .editor-head-actions {
       display: inline-flex;
       align-items: center;
-      gap: 0.45rem;
-      flex-wrap: wrap;
-      min-width: 0;
-      flex: 1 1 auto;
+      gap: 0.2rem;
+      flex-shrink: 0;
     }
 
-    .words-label {
-      font-size: 0.78rem;
-      color: var(--muted);
+    .editor-head > .btn-layout {
+      align-self: center;
+    }
+
+    .btn-add-draft-toggle span {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 400;
+      line-height: 1;
+      margin: -0.05rem 0 0;
     }
 
     .btn-translate-icon {
@@ -528,7 +600,6 @@
       color: var(--muted);
       cursor: pointer;
       opacity: 0.72;
-      transition: opacity 0.15s, color 0.15s, background 0.15s;
     }
 
     .btn-translate-icon:hover:not(:disabled) {
@@ -566,7 +637,6 @@
       cursor: pointer;
       opacity: 0.5;
       flex-shrink: 0;
-      transition: opacity 0.15s, background 0.15s;
       vertical-align: middle;
       display: inline-block;
     }
@@ -584,11 +654,11 @@
 
     .words-container {
       position: relative;
-      min-height: 1.75rem;
-      padding: 0.4rem 0.45rem;
-      border: 1px dashed var(--border);
-      border-radius: 6px;
-      background: var(--words-container-tint);
+      min-height: 1.5rem;
+      padding: 0.2rem 0;
+      border: none;
+      border-radius: 0;
+      background: transparent;
     }
 
     .words-inner {
@@ -640,6 +710,14 @@
       align-items: start;
     }
 
+    .words-inner[data-layout="four"] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+      grid-template-rows: repeat(var(--rows, 1), auto);
+      gap: 0.2rem 0.32rem;
+      align-items: start;
+    }
+
     .words-container.empty {
       display: flex;
       align-items: center;
@@ -673,6 +751,54 @@
 
     .word-item.dragging {
       opacity: 0.45;
+    }
+
+    .word-item.word-preview {
+      cursor: default;
+    }
+
+    .word-item.word-preview:hover {
+      background: rgba(127, 140, 170, 0.06);
+    }
+
+    .word-item.word-preview .word-preview-text {
+      color: var(--muted);
+      user-select: text;
+    }
+
+    .word-item.word-preview .word-trans-display {
+      color: var(--muted);
+      opacity: 0.92;
+    }
+
+    .word-preview-dup {
+      flex-shrink: 0;
+      font-size: 0.7rem;
+      color: var(--muted);
+      opacity: 0.95;
+      white-space: nowrap;
+    }
+
+    .word-preview-badge {
+      flex-shrink: 0;
+      font-size: 0.65rem;
+      margin-left: 0.15rem;
+      padding: 0.08rem 0.28rem;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      opacity: 0.9;
+      user-select: none;
+      line-height: 1.2;
+    }
+
+    .word-drag.word-drag-preview {
+      cursor: default;
+      opacity: 0.12;
+    }
+
+    .word-drag.word-drag-preview:hover {
+      opacity: 0.18;
     }
 
     .word-drag {
@@ -825,7 +951,6 @@
       font-size: 0.85rem;
       line-height: 1;
       cursor: pointer;
-      transition: opacity 0.12s;
     }
 
     .word-item .word-remove:hover {
@@ -834,23 +959,65 @@
     }
 
     .empty-state {
-      padding: 2rem 1rem;
+      padding: 1.25rem 0.35rem;
       text-align: center;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
     }
 
     .editor-head h2.editor-title-head {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
+      display: inline-flex;
       align-items: center;
+      gap: 0.45rem;
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 100%;
+      margin: 0;
+    }
+
+    .editor-title-quickbar-select {
+      flex: 0 1 auto;
+      max-width: 7rem;
+      min-width: 4rem;
+      padding: 0.06rem 0.28rem;
+      margin: 0;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.7rem;
+      font-weight: 500;
+      line-height: 1.25;
+      cursor: pointer;
+      opacity: 0.68;
+    }
+
+    .editor-title-quickbar-select:hover {
+      opacity: 0.92;
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--surface2);
+    }
+
+    .editor-title-quickbar-select:focus {
+      outline: none;
+      opacity: 1;
+      color: var(--text);
+      border-color: var(--accent-dim);
+      background: var(--surface2);
+    }
+
+    .editor-title-paragraph-select {
+      max-width: 5.5rem;
+      min-width: 3.2rem;
     }
 
     .rename-input {
-      width: 100%;
+      box-sizing: border-box;
+      width: auto;
+      min-width: 2.5ch;
       max-width: 280px;
-      min-width: 0;
       padding: 0.12rem 0.15rem 0.32rem;
       margin: 0;
       border: none;
@@ -862,6 +1029,14 @@
       font-size: 0.95rem;
       font-weight: 600;
       cursor: text;
+      field-sizing: content;
+    }
+
+    @supports not (field-sizing: content) {
+      .rename-input {
+        width: min(280px, 100%);
+        max-width: 280px;
+      }
     }
 
     .rename-input:focus {
@@ -914,23 +1089,749 @@
       background: rgba(224, 108, 117, 0.12);
     }
 
+    @keyframes toast-in {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -10px);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
     .toast {
       position: fixed;
-      bottom: 1.15rem;
+      top: max(0.65rem, env(safe-area-inset-top, 0px));
       left: 50%;
-      transform: translateX(-50%);
-      max-width: min(92vw, 18rem);
-      padding: 0.38rem 0.7rem;
-      border-radius: 6px;
+      transform: translate(-50%, 0);
+      max-width: min(92vw, 22rem);
+      padding: 0.42rem 0.85rem;
+      border-radius: 8px;
       font-size: 0.76rem;
       line-height: 1.35;
-      color: var(--muted);
+      font-weight: 500;
+      color: var(--text);
       background: var(--surface);
       border: 1px solid var(--border);
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.16);
       z-index: 120;
       pointer-events: none;
       text-align: center;
+      animation: toast-in 0.22s ease-out both;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast {
+        animation: none;
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+    }
+
+    .settings-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 250;
+      background: var(--bg);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    .settings-screen[hidden] {
+      display: none !important;
+    }
+
+    .settings-screen-inner {
+      max-width: 56rem;
+      margin: 0 auto;
+      padding: max(0.65rem, env(safe-area-inset-top, 0px)) max(1.1rem, env(safe-area-inset-left, 0px)) max(1.5rem, env(safe-area-inset-bottom, 0px)) max(1.1rem, env(safe-area-inset-right, 0px));
+      box-sizing: border-box;
+    }
+
+    .settings-screen-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem 2.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .settings-screen-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (min-width: 721px) {
+      .settings-screen-col--pages {
+        padding-left: 1.25rem;
+        border-left: 1px solid var(--border);
+      }
+    }
+
+    .settings-screen-col--main .settings-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-screen-col--pages .settings-section {
+      margin-bottom: 0;
+    }
+
+    .settings-screen-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .settings-screen-title {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.02em;
+    }
+
+    .btn-settings-close {
+      flex-shrink: 0;
+      width: 2.25rem;
+      height: 2.25rem;
+      padding: 0;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface2);
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .btn-settings-close:hover {
+      border-color: var(--accent-dim);
+      background: var(--btn-ghost-hover-bg);
+    }
+
+    .settings-hint {
+      margin: 0.15rem 0 0.45rem;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .settings-section {
+      margin-bottom: 1.15rem;
+    }
+
+    .settings-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-section-heading {
+      margin: 0 0 0.45rem;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .settings-panel {
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface2);
+    }
+
+    .settings-panel .settings-field {
+      margin-bottom: 0.65rem;
+    }
+
+    .settings-panel .settings-field:last-child {
+      margin-bottom: 0;
+    }
+
+    .settings-panel--shortcuts {
+      background: var(--bg);
+    }
+
+    .settings-field {
+      margin-bottom: 0.75rem;
+    }
+
+    .settings-field:last-of-type {
+      margin-bottom: 0.55rem;
+    }
+
+    .settings-field-label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.03em;
+    }
+
+    .settings-radio-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+
+    .settings-radio-row label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      cursor: pointer;
+      font-size: 0.8125rem;
+    }
+
+    .settings-checkbox-row label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
+    .settings-checkbox-row input {
+      margin-top: 0.2rem;
+    }
+
+    .settings-font-size-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .settings-font-size-row .settings-field-label {
+      margin-bottom: 0;
+    }
+
+    .settings-font-size-readout {
+      flex-shrink: 0;
+      font-size: 0.72rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--muted);
+    }
+
+    .settings-range {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: 1.35rem;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+
+    .settings-panel .settings-hint {
+      margin-top: 0;
+    }
+
+    .settings-panel-loop-wrap {
+      margin-top: 0.55rem;
+      margin-bottom: 0;
+    }
+
+    .settings-page-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .settings-page-row {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface2);
+    }
+
+    .settings-page-name-input {
+      flex: 1 1 auto;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: 0.32rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8rem;
+    }
+
+    .settings-page-row-actions {
+      display: flex;
+      flex-shrink: 0;
+      gap: 0.25rem;
+    }
+
+    .settings-page-row-actions button {
+      min-width: 1.85rem;
+      padding: 0.25rem 0.35rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.72rem;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .settings-page-row-actions button:hover:not(:disabled) {
+      border-color: var(--accent-dim);
+      background: var(--btn-ghost-hover-bg);
+      color: var(--text);
+    }
+
+    .settings-page-row-actions button:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .btn-settings-add-page {
+      width: 100%;
+      margin-top: 0.35rem;
+      padding: 0.42rem 0.5rem;
+      border: 1px dashed var(--border);
+      border-radius: 6px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-settings-add-page:hover {
+      border-color: var(--accent-dim);
+      color: var(--text);
+      background: var(--btn-ghost-hover-bg);
+    }
+
+    .settings-shortcuts-dl {
+      margin: 0;
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .settings-shortcuts-dl dt {
+      margin: 0.35rem 0 0.08rem;
+      font-weight: 500;
+      color: var(--text);
+      font-size: 0.76rem;
+    }
+
+    .settings-shortcuts-dl dt:first-child {
+      margin-top: 0;
+    }
+
+    .settings-shortcuts-dl dd {
+      margin: 0;
+      padding-left: 0.65rem;
+    }
+
+    .composer-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0.5rem 0.48rem;
+      align-items: start;
+    }
+
+    /**
+     * 工作站横向铺满：解除 .app 最大宽度，组装列占更大比例，随视口/缩放使用可用宽度。
+     */
+    /* 与默认 .app 左右内边距一致（0.14rem），避免全宽模式反而比缩放后更「空」 */
+    html[data-workstation-full-width="on"] .app {
+      max-width: 100%;
+      padding-left: max(0.14rem, env(safe-area-inset-left, 0px));
+      padding-right: max(0.14rem, env(safe-area-inset-right, 0px));
+    }
+
+    html[data-workstation-full-width="on"] .composer-row {
+      grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr);
+    }
+
+    .composer-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .quick-col {
+      position: relative;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: visible;
+      align-items: stretch;
+    }
+
+    /**
+     * 分页标题：底边对齐本列顶边再向上展开。1fr | 标题 | 1fr 使标题几何居中，[n] 在左列右对齐紧挨标题左侧。
+     */
+    .quick-bar-page-head {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 100%;
+      z-index: 4;
+      margin-bottom: 0.28rem;
+      padding: 0 0.15rem;
+      box-sizing: border-box;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      column-gap: 0.32rem;
+      min-height: 1.15rem;
+    }
+
+    .quick-bar-page-num {
+      grid-column: 1;
+      justify-self: end;
+      align-self: center;
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      opacity: 0.48;
+      line-height: 1.2;
+    }
+
+    .quick-bar-page-name {
+      grid-column: 2;
+      justify-self: center;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0;
+      line-height: 1.25;
+      max-width: 100%;
+      text-align: center;
+    }
+
+    .quick-bar-inner {
+      position: relative;
+      min-width: 0;
+      flex: 1 1 auto;
+      min-height: 0;
+      margin-top: 0;
+    }
+
+    .quick-bar-hover-title {
+      position: absolute;
+      left: 0;
+      top: -0.72rem;
+      z-index: 3;
+      pointer-events: none;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      opacity: 0.4;
+      max-width: calc(100% - 0.15rem);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    .quick-bar-hover-title[hidden] {
+      display: none !important;
+    }
+
+    /**
+     * 组装区：外框一层；输入与译文共用，不再各套一层圆角框。
+     */
+    .composer-field {
+      --composer-font-size: 0.85rem;
+      width: 100%;
+      margin-bottom: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--bg);
+    }
+
+    .composer-field:focus-within {
+      border-color: var(--accent-dim);
+    }
+
+    .composer-textarea {
+      width: 100%;
+      min-height: 6.25rem;
+      margin: 0;
+      padding: 0.32rem 0.38rem;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: var(--composer-font-size);
+      line-height: 1.45;
+      resize: none;
+      overflow: hidden;
+      overflow-y: hidden;
+      box-sizing: border-box;
+    }
+
+    /**
+     * 输入框下方的只读译文区：与输入共用 .composer-field 外框，仅用顶部分隔线区分。
+     */
+    .composer-trans-preview {
+      margin-top: 0;
+      padding: 0.28rem 0.38rem 0.36rem;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      background: var(--words-container-tint);
+      font: inherit;
+      /* 与原先 0.8/0.85 比例一致，随输入栏字号联动 */
+      font-size: calc(var(--composer-font-size) * 16 / 17);
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .composer-trans-preview-line + .composer-trans-preview-line {
+      margin-top: 0.35rem;
+    }
+
+    .composer-trans-preview-comma {
+      color: var(--muted);
+      user-select: none;
+      pointer-events: none;
+    }
+
+    .composer-trans-preview-chip {
+      display: inline;
+      margin: 0;
+      padding: 0.06rem 0.2rem;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      font: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: var(--muted);
+      cursor: pointer;
+      vertical-align: baseline;
+      text-align: left;
+    }
+
+    .composer-trans-preview-chip:hover {
+      color: var(--text);
+      background: var(--btn-ghost-hover-bg);
+    }
+
+    .composer-trans-preview-chip.is-active {
+      color: var(--accent);
+    }
+
+    .composer-trans-preview-chip.is-active:hover {
+      color: var(--accent);
+      background: var(--btn-ghost-hover-bg);
+    }
+
+    /** 按住 ⌘/Ctrl 悬停译文：提示将删除 */
+    body.composer-trans-delete-hint .composer-trans-preview .composer-trans-preview-chip:hover {
+      text-decoration: line-through;
+      text-decoration-color: var(--muted);
+      color: var(--muted);
+      background: transparent;
+    }
+
+    .composer-trans-preview-empty {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .composer-textarea:focus {
+      outline: none;
+    }
+
+    .composer-textarea.composer-textarea--mono {
+      font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    }
+
+    .quick-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .quick-bar-empty {
+      padding: 0.35rem 0.15rem;
+      border: none;
+      border-radius: 0;
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.35;
+    }
+
+    .quick-bar-block {
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      padding: 0.12rem 0 0;
+      margin: 0;
+    }
+
+    .quick-bar-block + .quick-bar-block {
+      margin-top: 0.35rem;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .quick-bar-list-title-row {
+      width: 100%;
+      margin: 0 0 0.18rem;
+      padding: 0;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+      opacity: 0.85;
+      line-height: 1.25;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quick-bar-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.18rem 0.22rem;
+      align-items: center;
+    }
+
+    .quick-chip {
+      max-width: 100%;
+      padding: 0.12rem 0.38rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface2);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.72rem;
+      line-height: 1.2;
+      cursor: pointer;
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.08rem 0.2rem;
+      text-align: left;
+    }
+
+    .quick-chip--both {
+      gap: 0;
+    }
+
+    .quick-chip--both .quick-chip-tr {
+      margin-left: 0.35em;
+    }
+
+    .quick-chip-tr {
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: var(--translation-fg);
+    }
+
+    .quick-chip:hover {
+      border-color: var(--accent-dim);
+      background: var(--btn-ghost-hover-bg);
+    }
+
+    .quick-chip:focus-visible {
+      outline: 2px solid var(--accent-dim);
+      outline-offset: 1px;
+    }
+
+    .quick-chip-hover-tooltip {
+      position: fixed;
+      z-index: 10050;
+      max-width: min(320px, calc(100vw - 24px));
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.78rem;
+      line-height: 1.35;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+      pointer-events: none;
+      word-wrap: break-word;
+      white-space: pre-line;
+    }
+
+    .quick-chip-hover-tooltip.quick-chip-hover-tooltip--tr {
+      color: var(--translation-fg);
+    }
+
+    .quick-chip-wiki-hint {
+      position: fixed;
+      z-index: 10051;
+      padding: 0.2rem 0.45rem;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      line-height: 1.2;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .list-nav-item-inner {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .list-nav-item-label {
+      min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* 所有按钮：无过渡，悬停/按下状态瞬间切换 */
+    button,
+    .btn,
+    .btn-theme,
+    #btnSettings,
+    .btn-new-list-icon,
+    .list-nav-item,
+    .btn-icon-ghost,
+    .btn-translate-icon,
+    .btn-layout,
+    #btnAppScreenToggle,
+    .word-item .word-remove,
+    .composer-trans-preview-chip,
+    .quick-chip {
+      transition: none;
     }
   </style>
 </head>
@@ -939,14 +1840,44 @@
     <header>
       <div class="header-top">
         <div class="header-copy">
-          <h1>PromptWiz</h1>
-          <p>管理多组提示词词表（SD / ComfyUI）。不同列表之间可以包含相同词语。</p>
+          <div class="header-toolbar-tools">
+            <button type="button" class="btn-theme" id="btnSettings" aria-label="设置" aria-expanded="false" aria-controls="settingsPopover" aria-haspopup="dialog" title="设置">⚙️</button>
+            <button type="button" class="btn-theme" id="btnThemeCycle" aria-label="切换外观：自动、日间、夜间">🌓</button>
+          </div>
+          <h1 id="appTitle">PromptWiz</h1>
         </div>
-        <button type="button" class="btn-theme" id="btnThemeCycle" aria-label="切换外观：自动、日间、夜间">🌓</button>
+        <div class="header-actions">
+          <button type="button" class="btn-theme" id="btnAppScreenToggle" aria-label="切换到词典" title="切换到词典">📘</button>
+        </div>
       </div>
     </header>
 
-    <div class="layout">
+    <section class="composer-row" id="screenWorkstation" aria-label="工作站：提示词组装与快捷栏">
+      <div class="composer-col">
+        <div class="composer-field" id="composerField">
+          <textarea
+            id="composerPrompt"
+            class="composer-textarea"
+            rows="7"
+            placeholder="在此编辑提示词，或点右侧快捷栏中的词插入到光标处…"
+            spellcheck="false"
+          ></textarea>
+          <div id="composerTransPreview" class="composer-trans-preview" hidden aria-label="词条译文对照"></div>
+        </div>
+      </div>
+      <div class="quick-col" id="quickCol">
+        <div class="quick-bar-page-head" role="status" aria-live="polite" aria-atomic="true">
+          <span id="quickBarPageNum" class="quick-bar-page-num" hidden></span>
+          <span id="quickBarPageName" class="quick-bar-page-name">—</span>
+        </div>
+        <div class="quick-bar-inner">
+          <div id="quickBarHoverTitle" class="quick-bar-hover-title" hidden aria-hidden="true"></div>
+          <div id="quickBar" class="quick-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="layout" id="screenDictionary" hidden aria-label="词典：词组列表与编辑">
       <aside class="panel">
         <div class="words-panel-head">
           <h2>词组列表</h2>
@@ -962,10 +1893,70 @@
 
         <div id="editor" hidden>
           <div class="editor-head">
-            <h2 class="editor-title-head">
-              <input type="text" class="rename-input" id="renameInput" maxlength="80" aria-label="列表标题" />
-            </h2>
-          <div class="editor-actions">
+            <button type="button" class="btn-layout" id="btnLayoutMode" title="切换布局" aria-label="切换列表布局"></button>
+            <div class="editor-title-inline">
+              <h2 class="editor-title-head">
+                <input type="text" class="rename-input" id="renameInput" maxlength="80" aria-label="列表标题" />
+                <select id="quickbarPageSelect" class="editor-title-quickbar-select" aria-label="快捷栏默认分页" title="快捷栏默认分页"></select>
+                <select
+                  id="listDefaultParagraph"
+                  class="editor-title-quickbar-select editor-title-paragraph-select"
+                  aria-label="Alt+点击上屏默认段落"
+                  title="段落以双换行分隔；Alt+点击快捷词插入到该段末尾（-1=最后一段）"
+                ></select>
+              </h2>
+            </div>
+            <span class="editor-head-fill" aria-hidden="true"></span>
+            <div class="editor-head-actions">
+              <button
+                type="button"
+                class="btn-translate-icon btn-add-draft-toggle"
+                id="btnToggleAddDraft"
+                title="添加/导入词语"
+                aria-label="添加词语"
+                aria-expanded="false"
+                aria-controls="addDraftRow"
+              >
+                <span aria-hidden="true">+</span>
+              </button>
+              <button
+                type="button"
+                class="btn-translate-icon"
+                id="btnTranslateAll"
+                title="批量翻译尚无译文的词条（英→中，已有译文的不变）"
+                aria-label="翻译全部"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="2" y1="12" x2="22" y2="12" />
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="add-row" id="addDraftRow" hidden>
+            <div class="add-draft-wrap">
+              <textarea
+                id="addWordInput"
+                rows="1"
+                maxlength="50000"
+                spellcheck="false"
+                autocomplete="off"
+                aria-label="输入待导入的词语"
+                placeholder="一行一词；换行可多条"
+              ></textarea>
+              <button type="button" class="btn btn-ghost" id="btnImportDraft">导入</button>
+            </div>
+          </div>
+          <div class="words-container empty" id="wordsContainer" data-layout="single">暂无词语，请导入或手动添加。</div>
+          <div class="editor-list-footer">
+            <button type="button" class="btn-icon-ghost" id="btnDuplicateList" title="复制当前列表（含全部词条）" aria-label="复制列表">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            </button>
             <button type="button" class="btn-icon-ghost" id="btnClearList" title="清空列表" aria-label="清空列表">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 21-4.3-4.3c-1-1-1-2.5 0-3.4l9.6-9.6c1-1 2.5-1 3.4 0l5.6 5.6c1 1 1 2.5 0 3.4L13 21"/><path d="M22 21H7"/><path d="m5 11 9 9"/></svg>
             </button>
@@ -973,46 +1964,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></svg>
             </button>
           </div>
-          </div>
-
-          <div class="add-row">
-            <div class="add-inline">
-              <input type="text" id="addWordInput" placeholder="手动添加一个词，回车加入列表最前…" maxlength="2000" autocomplete="off" />
-            </div>
-            <div class="import-block" id="importBlock">
-              <button type="button" class="btn btn-ghost" id="btnImport">导入多个词</button>
-              <div id="importPopover" class="import-popover" hidden>
-                <textarea
-                  id="importAreaTemp"
-                  placeholder="每行一个词。空行忽略；已在列表中的词会跳过并提示。"
-                ></textarea>
-                <div class="import-popover-actions">
-                  <button type="button" class="btn btn-ghost" id="btnImportApply">完成</button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="words-heading">
-            <div class="words-heading-left">
-              <span class="words-label">当前列表中的词（<span id="wordCount">0</span>）</span>
-              <button type="button" class="btn-layout" id="btnLayoutMode" title="切换布局" aria-label="切换列表布局"></button>
-            </div>
-            <button
-              type="button"
-              class="btn-translate-icon"
-              id="btnTranslateAll"
-              title="批量翻译尚无译文的词条（英→中，已有译文的不变）"
-              aria-label="翻译全部"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <line x1="2" y1="12" x2="22" y2="12" />
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-              </svg>
-            </button>
-          </div>
-          <div class="words-container empty" id="wordsContainer" data-layout="single">暂无词语，请导入或手动添加。</div>
         </div>
       </main>
     </div>
@@ -1021,11 +1972,139 @@
   <div id="wordContextMenu" class="word-context-menu" hidden></div>
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <div id="settingsPopover" class="settings-screen" hidden role="dialog" aria-labelledby="settingsPopoverTitle" aria-modal="true">
+    <div class="settings-screen-inner">
+      <header class="settings-screen-head">
+        <h2 id="settingsPopoverTitle" class="settings-screen-title">设置</h2>
+        <button type="button" class="btn-settings-close" id="btnSettingsClose" aria-label="关闭">×</button>
+      </header>
+
+      <div class="settings-screen-columns">
+        <div class="settings-screen-col settings-screen-col--main">
+          <section class="settings-section" aria-labelledby="settingsHeadingDisplay">
+            <h3 id="settingsHeadingDisplay" class="settings-section-heading">显示</h3>
+            <div class="settings-panel">
+              <div class="settings-field">
+                <span class="settings-field-label">快捷栏词语</span>
+                <div class="settings-radio-row">
+                  <label><input type="radio" name="settingQuickBarTrans" value="word" /> 仅原文</label>
+                  <label><input type="radio" name="settingQuickBarTrans" value="tr" /> 仅译文（无译时显示原文）</label>
+                  <label><input type="radio" name="settingQuickBarTrans" value="both" /> 原文 + 译文</label>
+                </div>
+              </div>
+              <div class="settings-field settings-checkbox-row">
+                <label>
+                  <input type="checkbox" id="settingComposerInputTrans" />
+                  <span>组装栏内显示译文对照（开启后可在译文区点击跳转、⌘/Ctrl+点击替换、⌘/Ctrl+点击或中键删词）</span>
+                </label>
+              </div>
+              <div class="settings-field settings-checkbox-row">
+                <label>
+                  <input type="checkbox" id="settingComposerMonospace" />
+                  <span>组装栏使用等宽字体</span>
+                </label>
+              </div>
+              <div class="settings-field">
+                <div class="settings-font-size-row">
+                  <label class="settings-field-label" for="settingComposerFontSize">组装栏字号</label>
+                  <span id="settingComposerFontSizeReadout" class="settings-font-size-readout" aria-live="polite">0.85rem</span>
+                </div>
+                <input
+                  type="range"
+                  id="settingComposerFontSize"
+                  class="settings-range"
+                  min="0.62"
+                  max="1.32"
+                  step="0.01"
+                  value="0.85"
+                  aria-label="组装栏字号"
+                  aria-describedby="settingComposerFontSizeReadout"
+                />
+              </div>
+              <div class="settings-field settings-checkbox-row">
+                <label>
+                  <input type="checkbox" id="settingComposerWorkspaceFullWidth" />
+                  <span>工作站横向铺满视窗（组装栏优先占满左侧可用宽度；随浏览器缩放使用整行宽度）</span>
+                </label>
+              </div>
+              <div class="settings-field settings-checkbox-row">
+                <label>
+                  <input type="checkbox" id="settingQuickBarListTitlesInline" />
+                  <span>在快捷栏内显示各列表标题（每列表首行；关闭时仅在悬停词组时在左上角显示当前列表名）</span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" aria-labelledby="settingsHeadingKeys">
+            <h3 id="settingsHeadingKeys" class="settings-section-heading">快捷键参考</h3>
+            <div class="settings-panel settings-panel--shortcuts">
+              <dl class="settings-shortcuts-dl">
+                <dt>界面</dt>
+                <dd>Alt+M — 工作站 ↔ 词典</dd>
+                <dt>组装栏</dt>
+                <dd>Alt+点击快捷词 — 按该列表「默认段落」插入（词典标题栏可设；段落以双换行分隔）</dd>
+                <dd>Alt+C、组装栏中键 — 复制当前组装内容</dd>
+                <dd>Alt+T — 开关栏内译文对照</dd>
+                <dd>Alt+P — 开关「工作站横向铺满视窗」</dd>
+                <dd>Alt+X — 删除光标处一词；有选区时删除选区内各逗号段</dd>
+                <dd>Alt+B — 插入 BREAK</dd>
+                <dd>Alt+L — 权重 +0.1；Alt+J — −0.1；Alt+K — 权重归 1</dd>
+                <dt>快捷栏分页（焦点不在输入框时）</dt>
+                <dd>数字键 1–9 — 第 1–9 个分页；数字键 0 — 第 10 个分页</dd>
+                <dd>Alt+= — 将光标所在逗号段加入当前选中列表首位（括号加权时存词干；选区跨多个逗号段时整段存为词组；重复则提示）</dd>
+                <dd>⌘/Ctrl+Z、⌘/Ctrl+Shift+Z — 撤销 / 重做</dd>
+                <dt>词条行内（词语输入框聚焦时）</dt>
+                <dd>Alt+↑ / Alt+↓ — 与相邻词条交换顺序</dd>
+                <dd>Alt+D — 复制当前词条为新行</dd>
+              </dl>
+            </div>
+          </section>
+        </div>
+
+        <div class="settings-screen-col settings-screen-col--pages">
+          <section class="settings-section" aria-labelledby="settingsHeadingPages">
+            <h3 id="settingsHeadingPages" class="settings-section-heading">快捷栏分页</h3>
+            <div class="settings-panel">
+              <p class="settings-hint">自上而下为第 1、2、3… 页，对应数字键 1–9、0。至少保留一页。</p>
+              <ul id="settingsQuickBarPagesList" class="settings-page-list"></ul>
+              <button type="button" class="btn-settings-add-page" id="settingsPageAddBtn">+ 新建分页</button>
+              <div class="settings-field settings-checkbox-row settings-panel-loop-wrap">
+                <label>
+                  <input type="checkbox" id="settingQuickBarPageLoop" />
+                  <span>滚轮切换分页时首尾循环</span>
+                </label>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = "promptwiz_wordlists_v1";
       const LAYOUT_KEY = "promptwiz_word_layout_v1";
       const THEME_KEY = "promptwiz_color_mode_v1";
+      const APP_SCREEN_KEY = "promptwiz_app_screen_v1";
+      const QUICKBAR_KEY_LEGACY = "promptwiz_quickbar_v1";
+      const QUICKBAR_PAGES_KEY = "promptwiz_quickbar_pages_v1";
+      const QUICKBAR_CURRENT_PAGE_KEY = "promptwiz_quickbar_current_page_v1";
+      const QUICKBAR_PAGE_LOOP_KEY = "promptwiz_quickbar_page_loop_v1";
+      const QUICKBAR_LIST_TITLES_INLINE_KEY = "promptwiz_quickbar_list_titles_inline_v1";
+      const COMPOSER_TEXT_KEY = "promptwiz_composer_text_v1";
+      /** @typedef {'word' | 'tr' | 'both'} QuickBarTransMode */
+      const QUICKBAR_TRANS_MODE_KEY = "promptwiz_quickbar_trans_mode_v1";
+      const QUICKBAR_TRANS_MODE_LEGACY_KEY = "promptwiz_quickbar_show_trans_v1";
+      const COMPOSER_INPUT_TRANS_KEY = "promptwiz_composer_input_trans_v1";
+      const COMPOSER_MONOSPACE_KEY = "promptwiz_composer_monospace_v1";
+      const COMPOSER_FONT_SIZE_KEY = "promptwiz_composer_font_size_v1";
+      /** rem，与滑块 min/max 一致；译文区用 calc(var(--composer-font-size) * 16/17) 联动 */
+      const COMPOSER_FONT_SIZE_MIN = 0.62;
+      const COMPOSER_FONT_SIZE_MAX = 1.32;
+      const COMPOSER_FONT_SIZE_DEFAULT = 0.85;
+      const WORKSTATION_FULL_WIDTH_KEY = "promptwiz_workstation_full_width_v1";
       /** 自动翻译固定为英→中 */
       const LANGPAIR_EN_ZH = "en|zh-CN";
       /** 编号列表整段翻译时单块最大字符数（避免 URL/配额问题） */
@@ -1037,17 +2116,23 @@
       /** Lingva GET 整段不超过此长度时优先 Lingva */
       const LINGVA_MAX_CHARS = 4500;
       const THEME_CYCLE = /** @type {const} */ (["auto", "light", "dark"]);
-      const LAYOUT_CYCLE = /** @type {const} */ (["single", "two", "three"]);
+      const LAYOUT_CYCLE = /** @type {const} */ (["single", "two", "three", "four"]);
 
       /** @type {ReturnType<typeof setTimeout> | null} */
       let toastTimer = null;
 
-      /** @param {string} text @param {number} [durationMs] */
-      function showToast(text, durationMs = 2400) {
+      /**
+       * @param {string} text
+       * @param {number} [durationMs]
+       */
+      function showToast(text, durationMs = 1800) {
         const el = document.getElementById("toast");
         if (!el) return;
         el.textContent = text;
         el.hidden = false;
+        el.style.animation = "none";
+        void el.offsetWidth;
+        el.style.removeProperty("animation");
         if (toastTimer) clearTimeout(toastTimer);
         toastTimer = setTimeout(() => {
           el.hidden = true;
@@ -1111,8 +2196,99 @@
         btnThemeCycle.setAttribute("aria-label", "外观：" + themeTitle(colorMode));
       });
 
+      /** @typedef {'workstation' | 'dictionary'} AppScreenMode */
+
+      const screenWorkstationEl = document.getElementById("screenWorkstation");
+      const quickColEl = document.getElementById("quickCol");
+      const screenDictionaryEl = document.getElementById("screenDictionary");
+      const btnAppScreenToggle = document.getElementById("btnAppScreenToggle");
+      const appTitleEl = document.getElementById("appTitle");
+
+      /** @returns {AppScreenMode} */
+      function loadAppScreen() {
+        try {
+          const v = localStorage.getItem(APP_SCREEN_KEY);
+          if (v === "workstation" || v === "dictionary") return v;
+        } catch {
+          /* ignore */
+        }
+        return "workstation";
+      }
+
+      /** @param {AppScreenMode} mode */
+      function saveAppScreen(mode) {
+        try {
+          localStorage.setItem(APP_SCREEN_KEY, mode);
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** @param {AppScreenMode} mode */
+      function applyAppScreen(mode) {
+        const ws = screenWorkstationEl;
+        const dict = screenDictionaryEl;
+        const btn = btnAppScreenToggle;
+        if (!ws || !dict || !btn) return;
+        if (mode === "workstation") {
+          ws.hidden = false;
+          dict.hidden = true;
+          ws.removeAttribute("aria-hidden");
+          dict.setAttribute("aria-hidden", "true");
+          btn.textContent = "📘";
+          btn.title = "切换到词典";
+          btn.setAttribute("aria-label", "切换到词典");
+        } else {
+          ws.hidden = true;
+          dict.hidden = false;
+          ws.setAttribute("aria-hidden", "true");
+          dict.removeAttribute("aria-hidden");
+          btn.textContent = "🗂️";
+          btn.title = "切换到工作站";
+          btn.setAttribute("aria-label", "切换到工作站");
+        }
+        if (appTitleEl) {
+          appTitleEl.textContent = mode === "dictionary" ? "Dictionary" : "PromptWiz";
+        }
+        if (mode === "workstation") {
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              renderComposerTransPreview();
+              adjustComposerHeight();
+            });
+          });
+        }
+      }
+
+      /** @type {AppScreenMode} */
+      let appScreen = loadAppScreen();
+      applyAppScreen(appScreen);
+      btnAppScreenToggle.addEventListener("click", () => {
+        appScreen = appScreen === "workstation" ? "dictionary" : "workstation";
+        saveAppScreen(appScreen);
+        applyAppScreen(appScreen);
+        if (appScreen === "dictionary") {
+          if (lastQuickBarChipListId != null && lists.some((l) => l.id === lastQuickBarChipListId)) {
+            activeId = lastQuickBarChipListId;
+          }
+          render();
+        }
+      });
+
       /** @typedef {{ word: string, translation: string }} WordEntry */
-      /** @typedef {{ id: string, name: string, words: WordEntry[] }} WordList */
+      /** @typedef {{ id: string, name: string, words: WordEntry[], quickBarPageId?: string | null, defaultParagraphIndex?: number }} WordList */
+      /** @typedef {{ id: string, name: string }} QuickBarPage */
+
+      function qpUid() {
+        return "qp_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+      }
+
+      /** @param {unknown} raw @returns {string | null} */
+      function normalizeQuickBarPageIdOnList(raw) {
+        if (raw === null || raw === undefined || raw === "") return null;
+        if (typeof raw === "string") return raw;
+        return null;
+      }
 
       /** @param {unknown} raw @returns {WordEntry} */
       function normalizeWordEntry(raw) {
@@ -1128,7 +2304,8 @@
 
       /** @param {WordEntry} e */
       function entryToStore(e) {
-        return { word: e.word, translation: e.translation ? e.translation : "" };
+        const n = normalizeWordEntry(e);
+        return { word: n.word, translation: n.translation };
       }
 
       /** @param {string} line */
@@ -1151,7 +2328,72 @@
       function hasTranslation(e) {
         return normalizeWordEntry(e).translation.length > 0;
       }
-      /** @typedef {'single' | 'two' | 'three'} LayoutMode */
+
+      /** 含英文逗号或换行的词条视为「词组」，列表中折叠显示为 … */
+      function isPhraseGroupWord(word) {
+        return typeof word === "string" && (word.includes(",") || word.includes("\n"));
+      }
+
+      /** 词组：首行第一个逗号段（词典折叠 / 快捷栏原文共用） */
+      function firstPhraseWordPreviewForQuickBar(word) {
+        const t = (word || "").trim();
+        if (!t) return "";
+        const firstLine = (t.split("\n")[0] || "").trim();
+        const firstSeg = firstLine.split(",")[0].trim();
+        return firstSeg || firstLine;
+      }
+
+      /** 词典折叠与快捷栏原文：首词 + 「...」 */
+      function phraseWordCollapsedLabel(word) {
+        return firstPhraseWordPreviewForQuickBar(word) + "...";
+      }
+
+      /** 快捷栏：词组译文用前后「•」标出 */
+      function phraseTranslationQuickBarDisplay(translation) {
+        const t = (translation || "").trim();
+        if (!t) return "";
+        return "•" + t + "•";
+      }
+
+      /** 词组/含换行词条在单行输入中用 / 与 // 表示换行（// = 连续两个换行） */
+      function encodeNewlinesForInput(stored) {
+        if (!stored) return "";
+        return stored.replace(/\n/g, "/");
+      }
+
+      function decodeNewlinesFromInput(edited) {
+        if (!edited) return edited;
+        return edited.replace(/\/\//g, "\n\n").replace(/\//g, "\n");
+      }
+
+      /**
+       * @param {number} index
+       * @param {string} resolvedDisplay resolveWordInputValue 的结果（单行内的 / 表示）
+       */
+      function decodeWordFieldForCommit(index, resolvedDisplay) {
+        const list = getActiveList();
+        if (!list || index < 0 || index >= list.words.length) return resolvedDisplay;
+        const prevW = normalizeWordEntry(list.words[index]).word;
+        if (isPhraseGroupWord(prevW) || prevW.includes("\n") || resolvedDisplay.includes("/")) {
+          return decodeNewlinesFromInput(resolvedDisplay);
+        }
+        return resolvedDisplay;
+      }
+
+      /**
+       * @param {number} index
+       * @param {HTMLInputElement} inputEl
+       */
+      function resolveWordInputValue(index, inputEl) {
+        const list = getActiveList();
+        if (!list || index < 0 || index >= list.words.length) return inputEl.value.trim();
+        const stored = normalizeWordEntry(list.words[index]).word;
+        const v = inputEl.value.trim();
+        if (isPhraseGroupWord(stored) && v === phraseWordCollapsedLabel(stored)) return stored;
+        return v;
+      }
+
+      /** @typedef {'single' | 'two' | 'three' | 'four'} LayoutMode */
 
       /** @param {WordEntry[]} words */
       function dedupeWordsInPlace(words) {
@@ -1197,6 +2439,8 @@
           lists.forEach((list) => {
             list.words = list.words.map((w) => entryToStore(normalizeWordEntry(w)));
             dedupeWordsInPlace(list.words);
+            list.quickBarPageId = normalizeQuickBarPageIdOnList(list.quickBarPageId);
+            if (list.defaultParagraphIndex === undefined) list.defaultParagraphIndex = -1;
           });
           return lists;
         } catch {
@@ -1209,7 +2453,7 @@
         try {
           const v = localStorage.getItem(LAYOUT_KEY);
           if (v === "wrap") return "single";
-          if (v === "single" || v === "two" || v === "three") return v;
+          if (v === "single" || v === "two" || v === "three" || v === "four") return v;
         } catch {
           /* ignore */
         }
@@ -1232,6 +2476,79 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(lists));
       }
 
+      /** @returns {QuickBarPage[]} */
+      function loadQuickBarPages() {
+        try {
+          const raw = localStorage.getItem(QUICKBAR_PAGES_KEY);
+          if (!raw) {
+            const def = [{ id: qpUid(), name: "分页 1" }];
+            try {
+              localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(def));
+            } catch {
+              /* ignore */
+            }
+            return def;
+          }
+          const data = JSON.parse(raw);
+          if (!Array.isArray(data)) {
+            const def = [{ id: qpUid(), name: "分页 1" }];
+            try {
+              localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(def));
+            } catch {
+              /* ignore */
+            }
+            return def;
+          }
+          /** @type {QuickBarPage[]} */
+          const out = [];
+          for (const x of data) {
+            if (x && typeof x.id === "string" && typeof x.name === "string" && String(x.name).trim()) {
+              out.push({ id: x.id, name: String(x.name).trim() });
+            }
+          }
+          if (out.length === 0) {
+            const def = [{ id: qpUid(), name: "分页 1" }];
+            try {
+              localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(def));
+            } catch {
+              /* ignore */
+            }
+            return def;
+          }
+          return out;
+        } catch {
+          return [{ id: qpUid(), name: "分页 1" }];
+        }
+      }
+
+      /** @param {QuickBarPage[]} pages */
+      function saveQuickBarPagesToStorage(pages) {
+        try {
+          localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(pages));
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadCurrentQuickBarPageIdFromStorage() {
+        try {
+          const raw = localStorage.getItem(QUICKBAR_CURRENT_PAGE_KEY);
+          if (typeof raw === "string" && raw.length) return raw;
+        } catch {
+          /* ignore */
+        }
+        return null;
+      }
+
+      /** @param {string} id */
+      function saveCurrentQuickBarPageIdToStorage(id) {
+        try {
+          localStorage.setItem(QUICKBAR_CURRENT_PAGE_KEY, id);
+        } catch {
+          /* ignore */
+        }
+      }
+
       function uid() {
         return "wl_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
       }
@@ -1244,32 +2561,166 @@
           .filter((line) => line.length > 0);
       }
 
+      /**
+       * 无换行：整段作为一行解析；含换行：按行解析（空行忽略）。
+       * @param {string} raw
+       * @returns {WordEntry[]}
+       */
+      function parseDraftToEntries(raw) {
+        const s = raw.replace(/\r\n/g, "\n");
+        if (!s.trim()) return [];
+        if (s.includes(",")) {
+          const e = normalizeWordEntry({ word: decodeNewlinesFromInput(s.trim()), translation: "" });
+          return e.word ? [e] : [];
+        }
+        if (!/\n/.test(s)) {
+          const e = parseLineToEntry(s.trim());
+          if (!e.word) return [];
+          e.word = decodeNewlinesFromInput(e.word);
+          return e.word ? [entryToStore(e)] : [];
+        }
+        const lines = parseImportLines(s);
+        const out = [];
+        for (const line of lines) {
+          const e = parseLineToEntry(line);
+          if (e.word) {
+            e.word = decodeNewlinesFromInput(e.word);
+            out.push(entryToStore(e));
+          }
+        }
+        return out;
+      }
+
+      /** @param {WordList} list */
+      function computeDraftPreview(list) {
+        if (!addDraftRow || addDraftRow.hidden) return null;
+        const entries = parseDraftToEntries(addWordInput.value);
+        if (entries.length === 0) return null;
+        const existing = new Set(list.words.map((w) => normalizeWordEntry(w).word));
+        const seenInDraft = new Set();
+        return entries.map((e) => {
+          const inList = existing.has(e.word);
+          const dupInDraft = seenInDraft.has(e.word);
+          if (e.word) seenInDraft.add(e.word);
+          return { entry: e, duplicate: inList || dupInDraft };
+        });
+      }
+
       const listNav = document.getElementById("listNav");
       const emptyState = document.getElementById("emptyState");
       const editor = document.getElementById("editor");
       const renameInput = document.getElementById("renameInput");
       let renameTitleEscape = false;
-      const importBlock = document.getElementById("importBlock");
-      const importPopover = document.getElementById("importPopover");
-      const importAreaTemp = document.getElementById("importAreaTemp");
-      const btnImport = document.getElementById("btnImport");
-      const btnImportApply = document.getElementById("btnImportApply");
+      const btnImportDraft = document.getElementById("btnImportDraft");
       const wordsContainer = document.getElementById("wordsContainer");
-      const wordCount = document.getElementById("wordCount");
       const btnNewListIcon = document.getElementById("btnNewListIcon");
       const addWordInput = document.getElementById("addWordInput");
+      const addDraftRow = document.getElementById("addDraftRow");
+      const btnToggleAddDraft = document.getElementById("btnToggleAddDraft");
       const btnLayoutMode = document.getElementById("btnLayoutMode");
       const wordContextMenu = document.getElementById("wordContextMenu");
       const btnTranslateAll = document.getElementById("btnTranslateAll");
+      const composerPrompt = document.getElementById("composerPrompt");
+      const composerTransPreview = document.getElementById("composerTransPreview");
+      const composerField = document.getElementById("composerField");
+      const quickBar = document.getElementById("quickBar");
+      const btnSettings = document.getElementById("btnSettings");
+      const settingsPopover = document.getElementById("settingsPopover");
+      const settingComposerInputTransEl = document.getElementById("settingComposerInputTrans");
+      const settingComposerMonospaceEl = document.getElementById("settingComposerMonospace");
+      const settingComposerFontSizeEl = document.getElementById("settingComposerFontSize");
+      const settingComposerWorkspaceFullWidthEl = document.getElementById("settingComposerWorkspaceFullWidth");
       /** 右键「编辑译文」时聚焦该行译文输入；与已有译文时的行内输入共用 */
       /** @type {number | null} */
       let translationEditRowIndex = null;
 
       /** @type {WordList[]} */
       let lists = loadLists();
+      /** @type {QuickBarPage[]} */
+      let quickBarPages = loadQuickBarPages();
+
+      function migratePinnedFromLegacy() {
+        try {
+          const raw = localStorage.getItem(QUICKBAR_KEY_LEGACY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          if (!Array.isArray(data) || data.length === 0) {
+            localStorage.removeItem(QUICKBAR_KEY_LEGACY);
+            return;
+          }
+          const firstId = quickBarPages[0].id;
+          for (const id of data) {
+            if (typeof id !== "string") continue;
+            const list = lists.find((l) => l.id === id);
+            if (list) list.quickBarPageId = firstId;
+          }
+        } catch {
+          /* ignore */
+        }
+        try {
+          localStorage.removeItem(QUICKBAR_KEY_LEGACY);
+        } catch {
+          /* ignore */
+        }
+      }
+
+      migratePinnedFromLegacy();
+
+      /** @type {string} */
+      let currentQuickBarPageId = loadCurrentQuickBarPageIdFromStorage() || quickBarPages[0].id;
+
+      function pruneListQuickBarPageIdsToValidPages() {
+        const ids = new Set(quickBarPages.map((p) => p.id));
+        let changed = false;
+        for (const list of lists) {
+          if (list.quickBarPageId && !ids.has(list.quickBarPageId)) {
+            list.quickBarPageId = null;
+            changed = true;
+          }
+        }
+        if (changed) saveLists(lists);
+      }
+
+      function ensureCurrentQuickBarPageValid() {
+        const ids = new Set(quickBarPages.map((p) => p.id));
+        if (!currentQuickBarPageId || !ids.has(currentQuickBarPageId)) {
+          currentQuickBarPageId = quickBarPages[0].id;
+        }
+        saveCurrentQuickBarPageIdToStorage(currentQuickBarPageId);
+      }
+
+      pruneListQuickBarPageIdsToValidPages();
+      ensureCurrentQuickBarPageValid();
       saveLists(lists);
+
       /** @type {string | null} */
       let activeId = lists.length ? lists[0].id : null;
+
+      /** 快捷栏最近一次点击词条所属列表（切换词典时自动选中） */
+      /** @type {string | null} */
+      let lastQuickBarChipListId = null;
+
+      /** @returns {WordList | undefined} */
+      function getActiveList() {
+        return lists.find((l) => l.id === activeId);
+      }
+
+      /** @returns {Map<string, string>} */
+      function buildWordTranslationMap() {
+        const map = new Map();
+        for (const list of lists) {
+          for (const raw of list.words) {
+            const e = normalizeWordEntry(raw);
+            if (e.word && e.translation) {
+              map.set(e.word, e.translation);
+            }
+          }
+        }
+        return map;
+      }
+
+      /** @type {string | null} */
+      let lastRenderedListId = null;
       /** @type {LayoutMode} */
       let layoutMode = loadLayoutMode();
       /** @type {number | null} */
@@ -1278,6 +2729,1837 @@
       let dragInsertBefore = null;
       /** @type {HTMLElement | null} */
       let dropLineEl = null;
+      /** @type {number | null} */
+      let dragListFromIndex = null;
+      /** @type {number | null} */
+      let dragListInsertBefore = null;
+      /** @type {HTMLElement | null} */
+      let listNavDropLineEl = null;
+
+      /** @returns {QuickBarTransMode} */
+      function loadQuickBarTransMode() {
+        try {
+          const raw = localStorage.getItem(QUICKBAR_TRANS_MODE_KEY);
+          if (raw === "word" || raw === "tr" || raw === "both") return raw;
+          const legacy = localStorage.getItem(QUICKBAR_TRANS_MODE_LEGACY_KEY);
+          if (legacy === "1") return "both";
+        } catch {
+          /* ignore */
+        }
+        return "word";
+      }
+
+      /** @param {QuickBarTransMode} mode */
+      function saveQuickBarTransMode(mode) {
+        try {
+          localStorage.setItem(QUICKBAR_TRANS_MODE_KEY, mode);
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadQuickBarPageLoop() {
+        try {
+          return localStorage.getItem(QUICKBAR_PAGE_LOOP_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      /** @param {boolean} on */
+      function saveQuickBarPageLoop(on) {
+        try {
+          localStorage.setItem(QUICKBAR_PAGE_LOOP_KEY, on ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadQuickBarListTitlesInline() {
+        try {
+          return localStorage.getItem(QUICKBAR_LIST_TITLES_INLINE_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      /** @param {boolean} on */
+      function saveQuickBarListTitlesInline(on) {
+        try {
+          localStorage.setItem(QUICKBAR_LIST_TITLES_INLINE_KEY, on ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** 快捷栏：仅原文 / 仅译文 / 原文+译文 */
+      let quickBarTransMode = loadQuickBarTransMode();
+
+      /** 滚轮切分页时是否在首尾循环 */
+      let quickBarPageLoopEnabled = loadQuickBarPageLoop();
+
+      /** 是否在快捷栏每列表首行显示列表标题（否则仅悬停时在左上角显示） */
+      let quickBarListTitlesInline = loadQuickBarListTitlesInline();
+
+      function loadComposerInputShowTranslations() {
+        try {
+          const raw = localStorage.getItem(COMPOSER_INPUT_TRANS_KEY);
+          if (raw === "1") return true;
+          if (raw === "0") return false;
+        } catch {
+          /* ignore */
+        }
+        return false;
+      }
+
+      function saveComposerInputShowTranslations(on) {
+        try {
+          localStorage.setItem(COMPOSER_INPUT_TRANS_KEY, on ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadComposerMonospace() {
+        try {
+          return localStorage.getItem(COMPOSER_MONOSPACE_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      /** @param {boolean} on */
+      function saveComposerMonospace(on) {
+        try {
+          localStorage.setItem(COMPOSER_MONOSPACE_KEY, on ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** @returns {number} rem */
+      function loadComposerFontSize() {
+        try {
+          const raw = localStorage.getItem(COMPOSER_FONT_SIZE_KEY);
+          if (raw === "sm") return 0.78;
+          if (raw === "md") return 0.85;
+          if (raw === "lg") return 0.92;
+          if (raw === "xl") return 1.0;
+          const n = parseFloat(raw);
+          if (Number.isFinite(n)) {
+            return Math.min(COMPOSER_FONT_SIZE_MAX, Math.max(COMPOSER_FONT_SIZE_MIN, n));
+          }
+        } catch {
+          /* ignore */
+        }
+        return COMPOSER_FONT_SIZE_DEFAULT;
+      }
+
+      /** @param {number} rem */
+      function saveComposerFontSize(rem) {
+        try {
+          const clamped = Math.min(COMPOSER_FONT_SIZE_MAX, Math.max(COMPOSER_FONT_SIZE_MIN, rem));
+          localStorage.setItem(COMPOSER_FONT_SIZE_KEY, String(Math.round(clamped * 100) / 100));
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadComposerWorkspaceFullWidth() {
+        try {
+          return localStorage.getItem(WORKSTATION_FULL_WIDTH_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      /** @param {boolean} on */
+      function saveComposerWorkspaceFullWidth(on) {
+        try {
+          localStorage.setItem(WORKSTATION_FULL_WIDTH_KEY, on ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** 输入框内叠加显示词典译文（不改变 textarea 内容） */
+      let showComposerInputTranslations = loadComposerInputShowTranslations();
+
+      /** 组装栏主输入是否使用等宽字体 */
+      let composerInputMonospace = loadComposerMonospace();
+
+      /** 组装栏输入与译文区基准字号（rem） */
+      let composerFontSizeRem = loadComposerFontSize();
+
+      /** 工作站是否横向铺满视窗（组装栏加宽） */
+      let composerWorkspaceFullWidth = loadComposerWorkspaceFullWidth();
+      applyComposerWorkspaceFullWidth();
+
+      function loadComposerText() {
+        try {
+          return localStorage.getItem(COMPOSER_TEXT_KEY) ?? "";
+        } catch {
+          return "";
+        }
+      }
+
+      function saveComposerText() {
+        try {
+          if (composerPrompt) localStorage.setItem(COMPOSER_TEXT_KEY, composerPrompt.value);
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function adjustComposerHeight() {
+        if (!composerPrompt) return;
+        const minPx = parseFloat(getComputedStyle(composerPrompt).minHeight) || 120;
+        composerPrompt.style.height = "auto";
+        const h = Math.max(composerPrompt.scrollHeight, minPx);
+        composerPrompt.style.height = h + "px";
+      }
+
+      /** @type {string[]} */
+      let composerUndoStack = [];
+      /** @type {string[]} */
+      let composerRedoStack = [];
+      let composerUndoRedoInternal = false;
+      /** 失焦前保留提示词框选区，供 Cmd+点击芯片替换时使用 */
+      let composerSavedSelection = { start: 0, end: 0 };
+      const COMPOSER_UNDO_MAX = 200;
+
+      /** Alt / Option（含 AltGraph）；不依赖 e.altKey（部分 WebKit 组合键下不可靠） */
+      function composerEventHasAltModifier(e) {
+        if (e.altKey) return true;
+        if (typeof e.getModifierState === "function") {
+          return e.getModifierState("Alt") || e.getModifierState("AltGraph");
+        }
+        return false;
+      }
+
+      /** 仅 Alt，不含 Ctrl/Meta：用于在 keydown 层整段拦截 Option 组合键 */
+      function composerKeyEventHasAltOnlyModifier(e) {
+        if (e.ctrlKey || e.metaKey) return false;
+        return composerEventHasAltModifier(e);
+      }
+
+      /**
+       * 物理 Alt 键按下计数（用于 beforeinput 无 alt 标记时的兜底，macOS 上偶发）
+       * @type {number}
+       */
+      let composerPhysicalAltKeyDepth = 0;
+
+      /** 阻止 Alt+键 产生的字符上屏 */
+      function composerBeforeInputIsAltTextInsertion(e) {
+        if (e.target !== composerPrompt) return false;
+        const onComposer = document.activeElement === composerPrompt;
+        const fromEvent = composerEventHasAltModifier(e);
+        const t = e.inputType;
+        const isTextInsert =
+          t === "insertText" ||
+          t === "insertCompositionText" ||
+          t === "insertReplacementText" ||
+          (!t && e.data);
+        if (fromEvent && isTextInsert) return true;
+        if (onComposer && composerPhysicalAltKeyDepth > 0 && isTextInsert) return true;
+        return false;
+      }
+
+      function composerPushUndoBefore() {
+        if (!composerPrompt || composerUndoRedoInternal) return;
+        composerUndoStack.push(composerPrompt.value);
+        composerRedoStack.length = 0;
+        if (composerUndoStack.length > COMPOSER_UNDO_MAX) composerUndoStack.shift();
+      }
+
+      function composerSaveAndAdjust() {
+        saveComposerText();
+        requestAnimationFrame(() => {
+          renderComposerTransPreview();
+          adjustComposerHeight();
+        });
+      }
+
+      function composerUndo() {
+        if (!composerPrompt || composerUndoStack.length === 0) return;
+        composerUndoRedoInternal = true;
+        composerRedoStack.push(composerPrompt.value);
+        composerPrompt.value = composerUndoStack.pop();
+        composerSaveAndAdjust();
+        composerUndoRedoInternal = false;
+      }
+
+      function composerRedo() {
+        if (!composerPrompt || composerRedoStack.length === 0) return;
+        composerUndoRedoInternal = true;
+        composerUndoStack.push(composerPrompt.value);
+        composerPrompt.value = composerRedoStack.pop();
+        composerSaveAndAdjust();
+        composerUndoRedoInternal = false;
+      }
+
+      /**
+       * @param {string} v
+       * @returns {{ start: number, end: number, trimStart: number, trimEnd: number }[]}
+       */
+      function getCommaSegments(v) {
+        const parts = [];
+        let start = 0;
+        for (let i = 0; i <= v.length; i++) {
+          if (i === v.length || v[i] === ",") {
+            const slice = v.slice(start, i);
+            const lead = slice.length - slice.trimStart().length;
+            const tr = slice.trim();
+            const trimStart = start + lead;
+            const trimEnd = trimStart + tr.length;
+            parts.push({ start, end: i, trimStart, trimEnd });
+            start = i + 1;
+          }
+        }
+        return parts;
+      }
+
+      /** @param {string} s */
+      function escapeHtml(s) {
+        return s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /**
+       * 光标落在哪一段逗号分词上（与 assemble 行、段下标一致）。
+       * @param {string} text
+       * @param {number} pos
+       * @returns {{ line: number, seg: number } | null}
+       */
+      function findComposerSegmentAtCursor(text, pos) {
+        pos = Math.max(0, Math.min(pos, text.length));
+        let lineStart = 0;
+        let lineIndex = 0;
+        for (;;) {
+          const nl = text.indexOf("\n", lineStart);
+          const lineEnd = nl === -1 ? text.length : nl;
+          const line = text.slice(lineStart, lineEnd);
+          if (pos > lineEnd) {
+            if (nl === -1) return null;
+            lineStart = nl + 1;
+            lineIndex += 1;
+            continue;
+          }
+          const relPos = pos - lineStart;
+          const segs = getCommaSegments(line);
+          if (segs.length === 0) return null;
+          if (relPos >= line.length) {
+            return { line: lineIndex, seg: segs.length - 1 };
+          }
+          for (let k = 0; k < segs.length; k++) {
+            const s = segs[k];
+            if (relPos >= s.start && relPos <= s.end) {
+              return { line: lineIndex, seg: k };
+            }
+          }
+          return null;
+        }
+      }
+
+      /**
+       * 选区 [lo,hi) 与各逗号分段相交时收集词条：同行多段用「, 」连接，换行处用「\\n」连接。
+       * @param {string} v
+       * @param {number} lo
+       * @param {number} hi
+       * @returns {{ word: string, segmentCount: number } | null}
+       */
+      function buildPhraseFromComposerRange(v, lo, hi) {
+        lo = Math.max(0, Math.min(lo, v.length));
+        hi = Math.max(0, Math.min(hi, v.length));
+        const a = Math.min(lo, hi);
+        const b = Math.max(lo, hi);
+        if (a >= b) return null;
+        /** @type {{ line: number, word: string }[]} */
+        const parts = [];
+        let lineStart = 0;
+        let lineIndex = 0;
+        for (;;) {
+          const nl = v.indexOf("\n", lineStart);
+          const lineEnd = nl === -1 ? v.length : nl;
+          const line = v.slice(lineStart, lineEnd);
+          const globalBase = lineStart;
+          const segs = getCommaSegments(line);
+          for (const s of segs) {
+            const gTrimStart = globalBase + s.trimStart;
+            const gTrimEnd = globalBase + s.trimEnd;
+            if (gTrimEnd <= a || gTrimStart >= b) continue;
+            const w = line.slice(s.trimStart, s.trimEnd).trim();
+            if (!w) continue;
+            parts.push({ line: lineIndex, word: w });
+          }
+          if (nl === -1) break;
+          lineStart = nl + 1;
+          lineIndex++;
+        }
+        if (parts.length === 0) return null;
+        let word = parts[0].word;
+        for (let i = 1; i < parts.length; i++) {
+          if (parts[i].line !== parts[i - 1].line) {
+            word += "\n" + parts[i].word;
+          } else {
+            word += ", " + parts[i].word;
+          }
+        }
+        return { word, segmentCount: parts.length };
+      }
+
+      /**
+       * 该段后逗号前的全局偏移（光标落在逗号左侧，与 insert 语义一致）。
+       * @param {string} text
+       * @param {number} lineIndex
+       * @param {number} segIndex
+       */
+      function globalOffsetBeforeCommaAfterSegment(text, lineIndex, segIndex) {
+        const lines = text.split("\n");
+        let offset = 0;
+        for (let i = 0; i < lineIndex; i++) {
+          offset += lines[i].length + 1;
+        }
+        const line = lines[lineIndex] ?? "";
+        const segs = getCommaSegments(line);
+        const s = segs[segIndex];
+        if (!s) return offset;
+        return offset + s.end;
+      }
+
+      /** 去掉末尾仅由空白构成的行，对照区不重复画尾部空行（不改 textarea 内容） */
+      function stripTrailingBlankLines(lines) {
+        let end = lines.length;
+        while (end > 0 && lines[end - 1].trim() === "") {
+          end -= 1;
+        }
+        return lines.slice(0, end);
+      }
+
+      /**
+       * 反复剥掉最外层成对括号，用于加权词 `(cat)`、`(((cat)))` 等。
+       * @returns {{ core: string, layers: number }}
+       */
+      function stripAllOuterParens(s) {
+        let t = s.trim();
+        let layers = 0;
+        for (;;) {
+          const m = t.match(/^\(([\s\S]*)\)$/);
+          if (!m) break;
+          layers += 1;
+          t = m[1].trim();
+        }
+        return { core: t, layers };
+      }
+
+      /**
+       * 剥壳后的 core：显式 `词:权重` 与 `(词)` 默认 1.1 权重。
+       * @returns {{ base: string, weight: number, explicitWeight: boolean }}
+       */
+      function parseCoreWeightedForTransPreview(core) {
+        const t = core.trim();
+        const mColon = t.match(/^([^:]+):\s*([\d.]+)\s*$/);
+        if (mColon) {
+          return {
+            base: mColon[1].trim(),
+            weight: parseFloat(mColon[2]),
+            explicitWeight: true,
+          };
+        }
+        const p = parseWeightedTag("(" + t + ")");
+        return { base: p.base, weight: p.weight, explicitWeight: false };
+      }
+
+      /**
+       * 输入栏译文预览：保留括号层数与显式权重数字，仅替换词干为词典译文。
+       * @param {string} tr
+       * @param {number} weight
+       * @param {boolean} explicitWeight
+       */
+      function formatTranslatedWeightedSegment(tr, weight, explicitWeight) {
+        if (explicitWeight) {
+          const w = Math.round(weight * 10) / 10;
+          return "(" + tr + ":" + w.toFixed(1) + ")";
+        }
+        return formatWeightedTag(tr, weight);
+      }
+
+      /**
+       * @param {string} raw
+       * @param {Map<string, string>} map
+       * @returns {{ label: string, hasTr: boolean }}
+       */
+      function composeComposerTransLabel(raw, map) {
+        const t = raw.trim();
+        if (!t) return { label: "", hasTr: false };
+        const { core, layers } = stripAllOuterParens(t);
+        let base;
+        let weight;
+        let explicitWeight;
+        if (layers === 0) {
+          const mColon = t.match(/^([^:]+):\s*([\d.]+)\s*$/);
+          if (mColon) {
+            base = mColon[1].trim();
+            weight = parseFloat(mColon[2]);
+            explicitWeight = true;
+          } else {
+            const p = parseWeightedTag(t);
+            base = p.base;
+            weight = p.weight;
+            explicitWeight = false;
+          }
+        } else {
+          const pc = parseCoreWeightedForTransPreview(core);
+          base = pc.base;
+          weight = pc.weight;
+          explicitWeight = pc.explicitWeight;
+        }
+        const tr = map.get(base);
+        if (!tr) return { label: t, hasTr: false };
+        let inner = formatTranslatedWeightedSegment(tr, weight, explicitWeight);
+        for (let i = 1; i < layers; i++) {
+          inner = "(" + inner + ")";
+        }
+        return { label: inner, hasTr: true };
+      }
+
+      /**
+       * 译文对照：有译文只显示译文；无译文则显示原文便于补词典。
+       * @param {string} text
+       * @param {Map<string, string>} map
+       */
+      function buildComposerTransPreviewHtml(text, map) {
+        if (!text.trim().length) {
+          return "";
+        }
+        const lines = stripTrailingBlankLines(text.split("\n"));
+        if (lines.length === 0) {
+          return "";
+        }
+        const htmlLines = lines.map((line, li) => {
+          const segs = getCommaSegments(line);
+          let html = "";
+          for (let k = 0; k < segs.length; k++) {
+            const s = segs[k];
+            const rawW = line.slice(s.trimStart, s.trimEnd);
+            const key = rawW.trim();
+            if (!key) {
+              if (k < segs.length - 1 && s.end < line.length && line[s.end] === ",") {
+                html += '<span class="composer-trans-preview-comma">, </span>';
+              }
+              continue;
+            }
+            const { label, hasTr } = composeComposerTransLabel(key, map);
+            html +=
+              '<button type="button" class="composer-trans-preview-chip" data-line="' +
+              li +
+              '" data-seg="' +
+              k +
+              '">' +
+              escapeHtml(label) +
+              "</button>";
+            if (k < segs.length - 1 && s.end < line.length && line[s.end] === ",") {
+              html += '<span class="composer-trans-preview-comma">, </span>';
+            }
+          }
+          return '<div class="composer-trans-preview-line">' + html + "</div>";
+        });
+        return htmlLines.join("");
+      }
+
+      /**
+       * 逗号分段：段首前插入；段内词中间则插在该词后；光标紧贴词尾/逗号/逗号后空白则插在本行末尾。
+       * @param {string} v
+       * @param {number} pos
+       */
+      function computeSmartInsertAt(v, pos) {
+        const n = v.length;
+        pos = Math.max(0, Math.min(pos, n));
+        if (n === 0) return 0;
+        const lineStart = v.lastIndexOf("\n", pos - 1) + 1;
+        const nl = v.indexOf("\n", pos);
+        const lineEnd = nl === -1 ? v.length : nl;
+        const line = v.slice(lineStart, lineEnd);
+        const relPos = pos - lineStart;
+        const segs = getCommaSegments(line);
+        for (let k = 0; k < segs.length; k++) {
+          const s = segs[k];
+          if (relPos < s.start) return lineStart + s.trimStart;
+          if (relPos === s.end) return lineEnd;
+          if (relPos > s.end) continue;
+          if (relPos >= s.start && relPos < s.end) {
+            if (relPos <= s.trimStart) return lineStart + s.trimStart;
+            if (relPos < s.trimEnd) return lineStart + s.trimEnd;
+            if (relPos === s.trimEnd) return lineEnd;
+            if (relPos > s.trimEnd) return lineEnd;
+          }
+        }
+        return lineEnd;
+      }
+
+      /** 词典「默认段落」选单：段末 + 第 1–10 段 */
+      const LIST_DEFAULT_PARAGRAPH_MAX = 10;
+
+      function normalizeComposerNewlines(v) {
+        return v.replace(/\r\n/g, "\n");
+      }
+
+      /** 段落以双换行 \\n\\n 分隔（与组装栏习惯一致） */
+      function splitComposerParagraphs(v) {
+        const s = normalizeComposerNewlines(v);
+        if (s.length === 0) return [""];
+        return s.split(/\n\n/);
+      }
+
+      function joinComposerParagraphs(parts) {
+        return parts.join("\n\n");
+      }
+
+      /** @param {string[]} parts @param {number} pi */
+      function paragraphStartOffset(parts, pi) {
+        let off = 0;
+        for (let i = 0; i < pi; i++) {
+          off += parts[i].length + 2;
+        }
+        return off;
+      }
+
+      /** @param {unknown} x 1=第一段；-1=最后一段 */
+      function normalizeDefaultParagraphIndex(x) {
+        if (x === null || x === undefined) return -1;
+        const n = typeof x === "number" ? x : parseInt(String(x), 10);
+        if (!Number.isFinite(n)) return -1;
+        if (n === -1) return -1;
+        if (n < 1) return -1;
+        return Math.min(LIST_DEFAULT_PARAGRAPH_MAX, n);
+      }
+
+      /**
+       * @param {string} fragment
+       * @param {number} insertAtHint 参考位置（经 computeSmartInsertAt 校正）
+       * @param {{ skipUndo?: boolean }} [opts]
+       */
+      function insertFragmentAtComposerSmart(fragment, insertAtHint, opts) {
+        const skipUndo = opts && opts.skipUndo;
+        let raw = fragment.trim();
+        if (!composerPrompt || !raw) return;
+        raw = raw.replace(/(?:,\s*)+$/g, "").trim();
+        if (!raw) return;
+        if (!skipUndo) composerPushUndoBefore();
+        const v = composerPrompt.value;
+        const insertAt = computeSmartInsertAt(v, insertAtHint);
+        let before = v.slice(0, insertAt);
+        let after = v.slice(insertAt);
+        if (after.startsWith(",")) {
+          after = after.replace(/^,\s*/, "");
+        }
+        let insertText = raw + ", ";
+        if (after.length > 0 && /^\s/.test(after)) {
+          insertText = raw + ",";
+        }
+        const tb = before.trimEnd();
+        if (tb.length > 0 && !/[,\n]$/.test(tb)) {
+          insertText = ", " + insertText;
+        }
+        if (before.length > 0 && before.endsWith(",") && !before.endsWith(", ")) {
+          insertText = " " + insertText;
+        }
+        const next = before + insertText + after;
+        const newPos = before.length + insertText.length;
+        composerPrompt.value = next;
+        composerPrompt.setSelectionRange(newPos, newPos);
+        composerPrompt.focus();
+        composerSaveAndAdjust();
+      }
+
+      /**
+       * 按列表「默认段落」插入：段落不足则自动补空段（仅换行）。默认 -1=最后一段。
+       * @param {string} fragment
+       * @param {WordList} list
+       */
+      function insertAtComposerDefaultParagraph(fragment, list) {
+        if (!composerPrompt || !list) return;
+        let raw = fragment.trim();
+        if (!raw) return;
+        raw = raw.replace(/(?:,\s*)+$/g, "").trim();
+        if (!raw) return;
+        const pIdx = normalizeDefaultParagraphIndex(list.defaultParagraphIndex);
+        composerPushUndoBefore();
+        let v = normalizeComposerNewlines(composerPrompt.value);
+        let parts = splitComposerParagraphs(v);
+        let targetIndex0;
+        if (pIdx === -1) {
+          if (parts.length === 0) parts = [""];
+          targetIndex0 = parts.length - 1;
+        } else {
+          while (parts.length < pIdx) {
+            parts.push("");
+          }
+          targetIndex0 = pIdx - 1;
+        }
+        const v2 = joinComposerParagraphs(parts);
+        composerPrompt.value = v2;
+        parts = splitComposerParagraphs(composerPrompt.value);
+        const endOff = paragraphStartOffset(parts, targetIndex0) + parts[targetIndex0].length;
+        insertFragmentAtComposerSmart(fragment, endOff, { skipUndo: true });
+      }
+
+      /** @param {string} fragment */
+      function insertAtComposerCursor(fragment) {
+        if (!composerPrompt) return;
+        const v = composerPrompt.value;
+        const selStart = composerPrompt.selectionStart;
+        const selEnd = composerPrompt.selectionEnd;
+        const pos = Math.min(selStart, selEnd);
+        insertFragmentAtComposerSmart(fragment, pos);
+      }
+
+      /**
+       * 根据光标在当前行内的位置，决定要删除的逗号段下标。
+       * relPos === line.length：删本行最后一个**非空**段（避免只删掉尾随空段/逗号）。
+       * @param {string} line
+       * @param {number} relPos
+       */
+      function segmentIndexToDelete(line, relPos) {
+        const segs = getCommaSegments(line);
+        if (segs.length === 0) return -1;
+        if (relPos >= line.length) {
+          for (let i = segs.length - 1; i >= 0; i--) {
+            const w = line.slice(segs[i].trimStart, segs[i].trimEnd).trim();
+            if (w.length > 0) return i;
+          }
+          return segs.length - 1;
+        }
+        for (let k = 0; k < segs.length; k++) {
+          const s = segs[k];
+          if (relPos < s.start) return Math.max(0, k - 1);
+          if (relPos > s.end) continue;
+          if (relPos <= s.trimStart) return k;
+          if (relPos <= s.trimEnd) return k;
+          return k;
+        }
+        return segs.length - 1;
+      }
+
+      /**
+       * 删除第 k 个逗号段：删词时只删「前导逗号+词」或「词+后随逗号」，不破坏其它逗号。
+       * k>0：从上一段后的逗号删到本词末尾；k===0：从词首删到词后逗号（若有）。
+       * caretRel：删完后光标应落在删除区间起点（与被删词同一「槽位」）。
+       * @param {string} line
+       * @param {number} k
+       * @returns {{ newLine: string, caretRel: number }}
+       */
+      function deleteCommaSegmentFromLine(line, k) {
+        const segs = getCommaSegments(line);
+        if (k < 0 || k >= segs.length) return { newLine: line, caretRel: 0 };
+        const s = segs[k];
+        const word = line.slice(s.trimStart, s.trimEnd).trim();
+        if (word.length === 0) return { newLine: line, caretRel: 0 };
+        let delStart;
+        let delEnd;
+        if (k > 0) {
+          delStart = segs[k - 1].end;
+          delEnd = s.trimEnd;
+        } else {
+          delStart = s.trimStart;
+          if (s.end < line.length && line[s.end] === ",") {
+            delEnd = s.end + 1;
+          } else {
+            delEnd = s.trimEnd;
+          }
+        }
+        const newLine = line.slice(0, delStart) + line.slice(delEnd);
+        return { newLine, caretRel: delStart };
+      }
+
+      /**
+       * join 删除后光标落在第一个被删段的「槽位」：等于保留段中、下标小于 firstK 的词按 ", " 拼成的前缀长度
+       *（与 deleteCommaSegmentFromLine 单删时的 delStart 语义一致）。
+       * @param {string} lineText
+       * @param {number[]} ks
+       */
+      function caretRelAfterDeleteSegmentsInLine(lineText, ks) {
+        if (ks.length === 0) return 0;
+        const remove = new Set(ks);
+        const segs = getCommaSegments(lineText);
+        const firstK = Math.min(...ks);
+        let prefix = "";
+        for (let k = 0; k < segs.length; k++) {
+          const s = segs[k];
+          const w = lineText.slice(s.trimStart, s.trimEnd).trim();
+          if (!w.length) continue;
+          if (remove.has(k)) {
+            if (k === firstK) return prefix.length;
+            continue;
+          }
+          if (prefix.length > 0) prefix += ", ";
+          prefix += w;
+        }
+        return prefix.length;
+      }
+
+      /**
+       * 删词后光标落在槽位后的 `, ` 之后（若该处正好是逗号+空格），便于继续输入。
+       * @param {string} newLine
+       * @param {number} slotRel
+       */
+      function caretAfterCommaSpaceAfterSlot(newLine, slotRel) {
+        const i = Math.max(0, Math.min(slotRel, newLine.length));
+        if (newLine.slice(i, i + 2) === ", ") return i + 2;
+        return i;
+      }
+
+      /**
+       * 删除一行中多个逗号段（按原始下标，用 join 重拼）。
+       * @param {string} line
+       * @param {number[]} ks
+       */
+      function deleteSegmentsFromLineByIndices(line, ks) {
+        const hadTrailingComma = /,\s*$/.test(line);
+        const remove = new Set(ks);
+        const segs = getCommaSegments(line);
+        const keep = [];
+        for (let k = 0; k < segs.length; k++) {
+          if (remove.has(k)) continue;
+          const w = line.slice(segs[k].trimStart, segs[k].trimEnd).trim();
+          if (w.length) keep.push(w);
+        }
+        let out = keep.join(", ");
+        if (hadTrailingComma && out.length > 0) {
+          out = out.replace(/\s*$/, "") + ",";
+        }
+        return out;
+      }
+
+      /**
+       * 选区 [relA, relB) 与某非空段有交集则纳入删除。
+       * @param {string} line
+       * @param {number} relA
+       * @param {number} relB
+       */
+      function segmentIndicesTouchingRange(line, relA, relB) {
+        const segs = getCommaSegments(line);
+        const ks = [];
+        for (let k = 0; k < segs.length; k++) {
+          const s = segs[k];
+          const w = line.slice(s.trimStart, s.trimEnd).trim();
+          if (!w.length) continue;
+          const lo = s.trimStart;
+          const hi = s.trimEnd;
+          if (hi <= relA || lo >= relB) continue;
+          ks.push(k);
+        }
+        return ks;
+      }
+
+      /**
+       * 将一行内下标 [firstK, lastK] 的逗号段整体替换为单个新词（与 join 规则一致）。
+       * @param {string} line
+       * @param {number[]} ks
+       * @param {string} newWordRaw
+       */
+      function replaceSegmentsInLineWithWord(line, ks, newWordRaw) {
+        const raw = newWordRaw.trim();
+        if (!raw || ks.length === 0) return line;
+        const segs = getCommaSegments(line);
+        const firstK = Math.min(...ks);
+        const lastK = Math.max(...ks);
+        const parts = [];
+        for (let k = 0; k < segs.length; k++) {
+          if (k >= firstK && k <= lastK) {
+            if (k === firstK) parts.push(raw);
+            continue;
+          }
+          const w = line.slice(segs[k].trimStart, segs[k].trimEnd).trim();
+          if (!w.length) continue;
+          parts.push(w);
+        }
+        let out = parts.join(", ");
+        const hadTrailingComma = /,\s*$/.test(line);
+        if (hadTrailingComma && out.length > 0) {
+          out = out.replace(/\s*$/, "") + ",";
+        }
+        return out;
+      }
+
+      /**
+       * 替换后光标落在新词最后一个字符之后、逗号之前（若该行后续还有段则有逗号）。
+       * @param {string} line
+       * @param {number[]} ks
+       * @param {string} raw
+       */
+      function caretEndOfReplacedWordInLine(line, ks, raw) {
+        const r = raw.trim();
+        if (!r) return 0;
+        const segs = getCommaSegments(line);
+        const firstK = Math.min(...ks);
+        let prefix = "";
+        for (let k = 0; k < firstK; k++) {
+          const w = line.slice(segs[k].trimStart, segs[k].trimEnd).trim();
+          if (!w.length) continue;
+          if (prefix.length > 0) prefix += ", ";
+          prefix += w;
+        }
+        if (prefix.length > 0) prefix += ", ";
+        return prefix.length + r.length;
+      }
+
+      /**
+       * Cmd/Ctrl+点击上屏：用新词替换光标所在段，或选区内触及的所有段（每行内合并为一个新词）。
+       * 失败时返回 false，由调用方走普通插入。
+       * @param {string} fragment
+       */
+      function tryReplaceComposerSegments(fragment) {
+        const raw = fragment.trim();
+        if (!composerPrompt || !raw) return false;
+        const v = composerPrompt.value;
+        const selStart =
+          document.activeElement === composerPrompt
+            ? composerPrompt.selectionStart
+            : composerSavedSelection.start;
+        const selEnd =
+          document.activeElement === composerPrompt
+            ? composerPrompt.selectionEnd
+            : composerSavedSelection.end;
+        const a = Math.min(selStart, selEnd);
+        const b = Math.max(selStart, selEnd);
+
+        if (a !== b) {
+          const blocks = [];
+          let lineStart = 0;
+          for (let i = 0; i <= v.length; i++) {
+            if (i === v.length || v[i] === "\n") {
+              const lineText = v.slice(lineStart, i);
+              const lineEnd = i;
+              const relA = Math.max(0, a - lineStart);
+              const relB = Math.min(lineText.length, b - lineStart);
+              if (relA < relB && lineText.length > 0) {
+                const ks = segmentIndicesTouchingRange(lineText, relA, relB);
+                if (ks.length > 0) blocks.push({ lineStart, lineEnd, lineText, ks });
+              }
+              lineStart = i + 1;
+            }
+          }
+          if (blocks.length === 0) return false;
+          const firstBlock = [...blocks].sort((x, y) => x.lineStart - y.lineStart)[0];
+          const caretInFirst = caretEndOfReplacedWordInLine(firstBlock.lineText, firstBlock.ks, raw);
+          let newCursorPos = firstBlock.lineStart + caretInFirst;
+          let nv = v;
+          const ordered = [...blocks].sort((x, y) => y.lineStart - x.lineStart);
+          for (const { lineStart: ls, lineEnd: le, lineText, ks } of ordered) {
+            const newLine = replaceSegmentsInLineWithWord(lineText, ks, raw);
+            nv = nv.slice(0, ls) + newLine + nv.slice(le);
+          }
+          composerPushUndoBefore();
+          composerPrompt.value = nv;
+          newCursorPos = Math.min(newCursorPos, nv.length);
+          composerPrompt.setSelectionRange(newCursorPos, newCursorPos);
+          composerPrompt.focus();
+          composerSavedSelection = { start: newCursorPos, end: newCursorPos };
+          composerSaveAndAdjust();
+          return true;
+        }
+
+        const lineStart = v.lastIndexOf("\n", a - 1) + 1;
+        const nl = v.indexOf("\n", a);
+        const lineEnd = nl === -1 ? v.length : nl;
+        const line = v.slice(lineStart, lineEnd);
+        const relPos = a - lineStart;
+        let k = segmentIndexToDelete(line, relPos);
+        if (k < 0) return false;
+        const segs = getCommaSegments(line);
+        if (segs.length === 0) return false;
+        if (k >= segs.length) k = segs.length - 1;
+        const segWord = line.slice(segs[k].trimStart, segs[k].trimEnd).trim();
+        if (!segWord.length) return false;
+        const newLine = replaceSegmentsInLineWithWord(line, [k], raw);
+        const next = v.slice(0, lineStart) + newLine + v.slice(lineEnd);
+        const caretInLine = caretEndOfReplacedWordInLine(line, [k], raw);
+        const newPos = Math.min(lineStart + caretInLine, next.length);
+        composerPushUndoBefore();
+        composerPrompt.value = next;
+        composerPrompt.setSelectionRange(newPos, newPos);
+        composerPrompt.focus();
+        composerSavedSelection = { start: newPos, end: newPos };
+        composerSaveAndAdjust();
+        return true;
+      }
+
+      /** @param {string} raw */
+      function parseWeightedTag(raw) {
+        const t = raw.trim();
+        if (!t) return { base: "", weight: 1 };
+        const mParen = t.match(/^\(([\s\S]*)\)$/);
+        if (!mParen) return { base: t, weight: 1 };
+        const inner = mParen[1].trim();
+        const mColon = inner.match(/^([^:]+):\s*([\d.]+)\s*$/);
+        if (mColon) {
+          return { base: mColon[1].trim(), weight: parseFloat(mColon[2]) };
+        }
+        return { base: inner, weight: 1.1 };
+      }
+
+      /** @param {string} base @param {number} weight */
+      function formatWeightedTag(base, weight) {
+        const w = Math.round(weight * 10) / 10;
+        if (w <= 1.0001 && w >= 0.999) return base;
+        if (Math.abs(w - 1.1) < 0.02) return "(" + base + ")";
+        return "(" + base + ":" + w.toFixed(1) + ")";
+      }
+
+      /** 光标所在逗号段下标（单点） */
+      function segmentIndexAtCursor(line, relPos) {
+        return segmentIndexToDelete(line, relPos);
+      }
+
+      /**
+       * delta: +0.1 / -0.1 / 0 表示重置为 1
+       * @param {number} delta
+       */
+      function adjustComposerWeightAtCursor(delta) {
+        if (!composerPrompt) return;
+        composerPushUndoBefore();
+        const v = composerPrompt.value;
+        const pos = composerPrompt.selectionStart;
+        const lineStart = v.lastIndexOf("\n", pos - 1) + 1;
+        const nl = v.indexOf("\n", pos);
+        const lineEnd = nl === -1 ? v.length : nl;
+        const line = v.slice(lineStart, lineEnd);
+        const relPos = pos - lineStart;
+        const k = segmentIndexAtCursor(line, relPos);
+        if (k < 0) return;
+        const segs = getCommaSegments(line);
+        if (k >= segs.length) return;
+        const s = segs[k];
+        const raw = line.slice(s.trimStart, s.trimEnd).trim();
+        if (!raw) return;
+        let { base, weight } = parseWeightedTag(raw);
+        if (!base) return;
+        if (delta === 0) {
+          weight = 1;
+        } else {
+          weight = Math.round((weight + delta) * 10) / 10;
+          if (weight < 0.1) weight = 0.1;
+        }
+        const out = formatWeightedTag(base, weight);
+        const newLine = line.slice(0, s.trimStart) + out + line.slice(s.trimEnd);
+        const next = v.slice(0, lineStart) + newLine + v.slice(lineEnd);
+        composerPrompt.value = next;
+        const np = lineStart + s.trimStart + out.length;
+        composerPrompt.setSelectionRange(np, np);
+        composerPrompt.focus();
+        composerSaveAndAdjust();
+      }
+
+      /** @param {string} text @param {number} lineIndex */
+      function lineStartOffsetInText(text, lineIndex) {
+        const lines = text.split("\n");
+        let o = 0;
+        for (let i = 0; i < lineIndex; i++) {
+          o += lines[i].length + 1;
+        }
+        return o;
+      }
+
+      /** 删除指定行、指定逗号段（与 Alt+X 单行删词规则一致） */
+      function deleteComposerSegmentAtLineSeg(lineIndex, segIndex) {
+        if (!composerPrompt) return;
+        const v = composerPrompt.value;
+        const lines = v.split("\n");
+        const line = lines[lineIndex];
+        if (line === undefined) return;
+        const segs = getCommaSegments(line);
+        if (segIndex < 0 || segIndex >= segs.length) return;
+        const s = segs[segIndex];
+        const w = line.slice(s.trimStart, s.trimEnd).trim();
+        if (!w.length) return;
+        composerPushUndoBefore();
+        const { newLine, caretRel } = deleteCommaSegmentFromLine(line, segIndex);
+        lines[lineIndex] = newLine;
+        const next = lines.join("\n");
+        const lineStart = lineStartOffsetInText(v, lineIndex);
+        const newPos = Math.min(lineStart + caretAfterCommaSpaceAfterSlot(newLine, caretRel), next.length);
+        composerPrompt.value = next;
+        composerPrompt.setSelectionRange(newPos, newPos);
+        composerPrompt.focus();
+        composerSaveAndAdjust();
+      }
+
+      /** Alt+X：无选区删一词；有选区删选区内所有完整逗号段 */
+      function deleteComposerWordAtCursor() {
+        if (!composerPrompt) return;
+        composerPushUndoBefore();
+        const v = composerPrompt.value;
+        const pos = composerPrompt.selectionStart;
+        const end = composerPrompt.selectionEnd;
+        const a = Math.min(pos, end);
+        const b = Math.max(pos, end);
+        if (a !== b) {
+          const blocks = [];
+          let lineStart = 0;
+          for (let i = 0; i <= v.length; i++) {
+            if (i === v.length || v[i] === "\n") {
+              const lineText = v.slice(lineStart, i);
+              const lineEnd = i;
+              const relA = Math.max(0, a - lineStart);
+              const relB = Math.min(lineText.length, b - lineStart);
+              if (relA < relB && lineText.length > 0) {
+                const ks = segmentIndicesTouchingRange(lineText, relA, relB);
+                if (ks.length > 0) blocks.push({ lineStart, lineEnd, lineText, ks });
+              }
+              lineStart = i + 1;
+            }
+          }
+          if (blocks.length === 0) return;
+          const firstBlock = [...blocks].sort((x, y) => x.lineStart - y.lineStart)[0];
+          const ordered = [...blocks].sort((x, y) => y.lineStart - x.lineStart);
+          let nv = v;
+          let newPos = Math.min(a, v.length);
+          for (const { lineStart: ls, lineEnd: le, lineText, ks } of ordered) {
+            const newLine = deleteSegmentsFromLineByIndices(lineText, ks);
+            if (ls === firstBlock.lineStart) {
+              const slot = caretRelAfterDeleteSegmentsInLine(lineText, ks);
+              newPos = ls + caretAfterCommaSpaceAfterSlot(newLine, slot);
+            }
+            nv = nv.slice(0, ls) + newLine + nv.slice(le);
+          }
+          composerPrompt.value = nv;
+          newPos = Math.min(newPos, nv.length);
+          composerPrompt.setSelectionRange(newPos, newPos);
+          composerPrompt.focus();
+          composerSaveAndAdjust();
+          return;
+        }
+        const lineStart = v.lastIndexOf("\n", pos - 1) + 1;
+        const nl = v.indexOf("\n", pos);
+        const lineEnd = nl === -1 ? v.length : nl;
+        const line = v.slice(lineStart, lineEnd);
+        const relPos = pos - lineStart;
+        let k = segmentIndexToDelete(line, relPos);
+        if (k < 0) return;
+        const segs = getCommaSegments(line);
+        if (segs.length === 0) return;
+        if (k >= segs.length) k = segs.length - 1;
+        const { newLine, caretRel } = deleteCommaSegmentFromLine(line, k);
+        const next = v.slice(0, lineStart) + newLine + v.slice(lineEnd);
+        composerPrompt.value = next;
+        const newPos =
+          newLine === line
+            ? pos
+            : Math.min(lineStart + caretAfterCommaSpaceAfterSlot(newLine, caretRel), next.length);
+        composerPrompt.setSelectionRange(newPos, newPos);
+        composerPrompt.focus();
+        composerSaveAndAdjust();
+      }
+
+      /** @returns {WordList[]} */
+      function orderedListsForCurrentQuickBarPage() {
+        /** @type {WordList[]} */
+        const out = [];
+        for (const list of lists) {
+          if (list.quickBarPageId === currentQuickBarPageId) out.push(list);
+        }
+        return out;
+      }
+
+      /** @param {string} pageId */
+      function setCurrentQuickBarPage(pageId) {
+        if (!quickBarPages.some((p) => p.id === pageId)) return;
+        currentQuickBarPageId = pageId;
+        saveCurrentQuickBarPageIdToStorage(currentQuickBarPageId);
+        renderQuickBar();
+        syncQuickBarPageSelect();
+      }
+
+      /** @param {number} indexZeroBased 0 = first page, 9 = 10th page */
+      function goToQuickBarPageByIndex(indexZeroBased) {
+        if (indexZeroBased < 0 || indexZeroBased >= quickBarPages.length) return;
+        setCurrentQuickBarPage(quickBarPages[indexZeroBased].id);
+      }
+
+      function syncQuickBarTranslationToggle() {
+        const el = document.querySelector(`input[name="settingQuickBarTrans"][value="${quickBarTransMode}"]`);
+        if (el instanceof HTMLInputElement) el.checked = true;
+      }
+
+      function syncComposerInputTransToggle() {
+        if (settingComposerInputTransEl instanceof HTMLInputElement) {
+          settingComposerInputTransEl.checked = showComposerInputTranslations;
+        }
+      }
+
+      function applyComposerMonospaceFont() {
+        if (!composerPrompt) return;
+        composerPrompt.classList.toggle("composer-textarea--mono", composerInputMonospace);
+      }
+
+      function syncComposerMonospaceToggle() {
+        if (settingComposerMonospaceEl instanceof HTMLInputElement) {
+          settingComposerMonospaceEl.checked = composerInputMonospace;
+        }
+        applyComposerMonospaceFont();
+      }
+
+      function applyComposerFontSize() {
+        if (!composerField) return;
+        const r = Math.min(
+          COMPOSER_FONT_SIZE_MAX,
+          Math.max(COMPOSER_FONT_SIZE_MIN, composerFontSizeRem)
+        );
+        composerField.style.setProperty("--composer-font-size", r + "rem");
+      }
+
+      function updateComposerFontSizeReadout() {
+        const el = document.getElementById("settingComposerFontSizeReadout");
+        if (el) {
+          const r = Math.min(
+            COMPOSER_FONT_SIZE_MAX,
+            Math.max(COMPOSER_FONT_SIZE_MIN, composerFontSizeRem)
+          );
+          el.textContent = r.toFixed(2) + "rem";
+        }
+      }
+
+      function syncComposerFontSizeSlider() {
+        if (settingComposerFontSizeEl instanceof HTMLInputElement && settingComposerFontSizeEl.type === "range") {
+          const r = Math.min(
+            COMPOSER_FONT_SIZE_MAX,
+            Math.max(COMPOSER_FONT_SIZE_MIN, composerFontSizeRem)
+          );
+          settingComposerFontSizeEl.value = String(r);
+        }
+        updateComposerFontSizeReadout();
+        applyComposerFontSize();
+      }
+
+      function applyComposerWorkspaceFullWidth() {
+        if (composerWorkspaceFullWidth) {
+          document.documentElement.setAttribute("data-workstation-full-width", "on");
+        } else {
+          document.documentElement.removeAttribute("data-workstation-full-width");
+        }
+      }
+
+      function syncComposerWorkspaceFullWidthToggle() {
+        if (settingComposerWorkspaceFullWidthEl instanceof HTMLInputElement) {
+          settingComposerWorkspaceFullWidthEl.checked = composerWorkspaceFullWidth;
+        }
+        applyComposerWorkspaceFullWidth();
+      }
+
+      function syncQuickBarPageLoopToggle() {
+        const el = document.getElementById("settingQuickBarPageLoop");
+        if (el instanceof HTMLInputElement) el.checked = quickBarPageLoopEnabled;
+      }
+
+      function syncQuickBarListTitlesInlineToggle() {
+        const el = document.getElementById("settingQuickBarListTitlesInline");
+        if (el instanceof HTMLInputElement) el.checked = quickBarListTitlesInline;
+      }
+
+      function renderSettingsQuickBarPagesList() {
+        const ul = document.getElementById("settingsQuickBarPagesList");
+        if (!ul) return;
+        ul.innerHTML = "";
+        quickBarPages.forEach((p, idx) => {
+          const li = document.createElement("li");
+          li.className = "settings-page-row";
+          const inp = document.createElement("input");
+          inp.type = "text";
+          inp.className = "settings-page-name-input";
+          inp.maxLength = 40;
+          inp.value = p.name;
+          inp.setAttribute("aria-label", "分页名称");
+          inp.addEventListener("blur", () => {
+            const page = quickBarPages.find((x) => x.id === p.id);
+            if (!page) return;
+            const nm = inp.value.trim();
+            if (nm) {
+              page.name = nm;
+              saveQuickBarPagesToStorage(quickBarPages);
+              render();
+            } else {
+              inp.value = page.name;
+            }
+          });
+          const actions = document.createElement("div");
+          actions.className = "settings-page-row-actions";
+          const up = document.createElement("button");
+          up.type = "button";
+          up.textContent = "↑";
+          up.title = "上移";
+          up.disabled = idx === 0;
+          up.addEventListener("click", () => {
+            if (idx <= 0) return;
+            const t = quickBarPages[idx - 1];
+            quickBarPages[idx - 1] = quickBarPages[idx];
+            quickBarPages[idx] = t;
+            saveQuickBarPagesToStorage(quickBarPages);
+            renderSettingsQuickBarPagesList();
+            render();
+          });
+          const down = document.createElement("button");
+          down.type = "button";
+          down.textContent = "↓";
+          down.title = "下移";
+          down.disabled = idx >= quickBarPages.length - 1;
+          down.addEventListener("click", () => {
+            if (idx >= quickBarPages.length - 1) return;
+            const t = quickBarPages[idx + 1];
+            quickBarPages[idx + 1] = quickBarPages[idx];
+            quickBarPages[idx] = t;
+            saveQuickBarPagesToStorage(quickBarPages);
+            renderSettingsQuickBarPagesList();
+            render();
+          });
+          const del = document.createElement("button");
+          del.type = "button";
+          del.textContent = "删";
+          del.title = "删除";
+          del.disabled = quickBarPages.length <= 1;
+          del.addEventListener("click", () => {
+            if (quickBarPages.length <= 1) return;
+            if (!confirm("删除此分页？使用该分页的列表将改为「无」。")) return;
+            const id = p.id;
+            quickBarPages = quickBarPages.filter((x) => x.id !== id);
+            for (const list of lists) {
+              if (list.quickBarPageId === id) list.quickBarPageId = null;
+            }
+            if (currentQuickBarPageId === id) {
+              currentQuickBarPageId = quickBarPages[0].id;
+              saveCurrentQuickBarPageIdToStorage(currentQuickBarPageId);
+            }
+            saveQuickBarPagesToStorage(quickBarPages);
+            persist();
+            renderSettingsQuickBarPagesList();
+            render();
+          });
+          actions.appendChild(up);
+          actions.appendChild(down);
+          actions.appendChild(del);
+          li.appendChild(inp);
+          li.appendChild(actions);
+          ul.appendChild(li);
+        });
+      }
+
+      /** @param {boolean} open */
+      function setSettingsOpen(open) {
+        if (!settingsPopover || !btnSettings) return;
+        settingsPopover.hidden = !open;
+        btnSettings.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+        if (open) {
+          renderSettingsQuickBarPagesList();
+          syncQuickBarPageLoopToggle();
+          syncQuickBarListTitlesInlineToggle();
+          syncComposerMonospaceToggle();
+          syncComposerFontSizeSlider();
+          syncComposerWorkspaceFullWidthToggle();
+        }
+      }
+
+      async function copyComposerToClipboard() {
+        if (!composerPrompt) return;
+        try {
+          await navigator.clipboard.writeText(composerPrompt.value);
+          showToast("✅ 已复制", 1200);
+        } catch {
+          showToast("复制失败", 2000);
+        }
+      }
+
+      function syncComposerTransPreviewActive() {
+        if (!composerTransPreview || !showComposerInputTranslations || !composerPrompt) return;
+        const chips = composerTransPreview.querySelectorAll(".composer-trans-preview-chip");
+        chips.forEach((el) => el.classList.remove("is-active"));
+        if (document.activeElement !== composerPrompt) return;
+        const v = composerPrompt.value;
+        const a = composerPrompt.selectionStart;
+        const b = composerPrompt.selectionEnd;
+        const lo = Math.min(a, b);
+        const hi = Math.max(a, b);
+        /** @type {{ line: number, seg: number }[]} */
+        const hits = [];
+        if (lo === hi) {
+          const one = findComposerSegmentAtCursor(v, lo);
+          if (one) hits.push(one);
+        } else {
+          let lineStart = 0;
+          let lineIndex = 0;
+          for (;;) {
+            const nl = v.indexOf("\n", lineStart);
+            const lineEnd = nl === -1 ? v.length : nl;
+            const line = v.slice(lineStart, lineEnd);
+            const relA = Math.max(0, lo - lineStart);
+            const relB = Math.min(line.length, hi - lineStart);
+            if (relA < relB) {
+              const ks = segmentIndicesTouchingRange(line, relA, relB);
+              for (const k of ks) {
+                hits.push({ line: lineIndex, seg: k });
+              }
+            }
+            if (nl === -1) break;
+            lineStart = nl + 1;
+            lineIndex += 1;
+          }
+        }
+        const seen = new Set();
+        for (const h of hits) {
+          const id = h.line + ":" + h.seg;
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const chip = composerTransPreview.querySelector(
+            '.composer-trans-preview-chip[data-line="' + h.line + '"][data-seg="' + h.seg + '"]'
+          );
+          if (chip) chip.classList.add("is-active");
+        }
+      }
+
+      function renderComposerTransPreview() {
+        if (!composerPrompt || !composerTransPreview) return;
+        if (!showComposerInputTranslations) {
+          composerTransPreview.innerHTML = "";
+          composerTransPreview.hidden = true;
+          return;
+        }
+        const v = composerPrompt.value;
+        const map = buildWordTranslationMap();
+        composerTransPreview.innerHTML = buildComposerTransPreviewHtml(v, map);
+        composerTransPreview.hidden = !v.trim().length;
+        syncComposerTransPreviewActive();
+      }
+
+      /** @type {HTMLDivElement | null} */
+      let quickChipHoverTooltipEl = null;
+      let quickChipHoverTooltipDismissBound = false;
+
+      function bindQuickChipHoverTooltipDismiss() {
+        if (quickChipHoverTooltipDismissBound) return;
+        quickChipHoverTooltipDismissBound = true;
+        window.addEventListener(
+          "scroll",
+          () => {
+            hideQuickChipHoverTooltip();
+            hideQuickChipWikiHint();
+          },
+          true
+        );
+        window.addEventListener("resize", () => {
+          hideQuickChipHoverTooltip();
+          hideQuickChipWikiHint();
+        });
+      }
+
+      function ensureQuickChipHoverTooltip() {
+        bindQuickChipHoverTooltipDismiss();
+        if (!quickChipHoverTooltipEl) {
+          const t = document.createElement("div");
+          t.id = "quickChipHoverTooltip";
+          t.className = "quick-chip-hover-tooltip";
+          t.setAttribute("role", "tooltip");
+          t.hidden = true;
+          document.body.appendChild(t);
+          quickChipHoverTooltipEl = t;
+        }
+        return quickChipHoverTooltipEl;
+      }
+
+      function hideQuickChipHoverTooltip() {
+        if (quickChipHoverTooltipEl) {
+          quickChipHoverTooltipEl.hidden = true;
+          quickChipHoverTooltipEl.style.visibility = "";
+          quickChipHoverTooltipEl.classList.remove("quick-chip-hover-tooltip--tr");
+        }
+      }
+
+      /**
+       * @param {string} text
+       * @param {HTMLElement} anchor
+       * @param {boolean} [translationColor] 为 true 时用词典译文色（仅原文悬停显示译文时）
+       */
+      function showQuickChipHoverTooltip(text, anchor, translationColor) {
+        if (!text || !anchor) return;
+        const t = ensureQuickChipHoverTooltip();
+        t.textContent = text;
+        t.classList.toggle("quick-chip-hover-tooltip--tr", Boolean(translationColor));
+        t.hidden = false;
+        t.style.visibility = "hidden";
+        requestAnimationFrame(() => {
+          if (!quickChipHoverTooltipEl || quickChipHoverTooltipEl.hidden) return;
+          const r = anchor.getBoundingClientRect();
+          const pad = 6;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const tw = t.offsetWidth;
+          const th = t.offsetHeight;
+          let left = r.left + r.width / 2 - tw / 2;
+          left = Math.max(8, Math.min(left, vw - tw - 8));
+          let top = r.top - th - pad;
+          if (top < 8) {
+            top = r.bottom + pad;
+          }
+          if (top + th > vh - 8) {
+            top = Math.max(8, vh - th - 8);
+          }
+          t.style.left = left + "px";
+          t.style.top = top + "px";
+          t.style.visibility = "visible";
+        });
+      }
+
+      /** @type {HTMLDivElement | null} */
+      let quickChipWikiHintEl = null;
+
+      function ensureQuickChipWikiHint() {
+        if (!quickChipWikiHintEl) {
+          const w = document.createElement("div");
+          w.id = "quickChipWikiHint";
+          w.className = "quick-chip-wiki-hint";
+          w.setAttribute("role", "tooltip");
+          w.textContent = "↗wiki";
+          w.hidden = true;
+          document.body.appendChild(w);
+          quickChipWikiHintEl = w;
+        }
+        return quickChipWikiHintEl;
+      }
+
+      function hideQuickChipWikiHint() {
+        if (quickChipWikiHintEl) {
+          quickChipWikiHintEl.hidden = true;
+          quickChipWikiHintEl.style.visibility = "";
+        }
+      }
+
+      /** @param {HTMLElement} anchor */
+      function showQuickChipWikiHint(anchor) {
+        if (!anchor) return;
+        const w = ensureQuickChipWikiHint();
+        w.hidden = false;
+        w.style.visibility = "hidden";
+        requestAnimationFrame(() => {
+          if (!quickChipWikiHintEl || quickChipWikiHintEl.hidden) return;
+          const r = anchor.getBoundingClientRect();
+          const pad = 6;
+          const vw = window.innerWidth;
+          const vh = window.innerHeight;
+          const tw = w.offsetWidth;
+          const th = w.offsetHeight;
+          let left = r.left + r.width / 2 - tw / 2;
+          left = Math.max(8, Math.min(left, vw - tw - 8));
+          let top = r.top - th - pad;
+          if (top < 8) {
+            top = r.bottom + pad;
+          }
+          if (top + th > vh - 8) {
+            top = Math.max(8, vh - th - 8);
+          }
+          w.style.left = left + "px";
+          w.style.top = top + "px";
+          w.style.visibility = "visible";
+        });
+      }
+
+      /** @param {string} tag */
+      function openDanbooruWikiForTag(tag) {
+        const t = String(tag || "").trim();
+        if (!t) return;
+        const slug = t.replace(/\s+/g, "_");
+        const url =
+          "https://danbooru.donmai.us/wiki_pages/" + encodeURIComponent(slug);
+        window.open(url, "_blank", "noopener,noreferrer");
+      }
+
+      /**
+       * 工作站下，指针的 X 落在快捷栏列（#quickCol）左右边界之间时：滚轮切换分页（下滚下一页、上滚上一页）。
+       * 纵向不限制在快捷栏 DOM 高度内，等同「该列宽度对应的整条竖带」贯穿当前视口上下，便于在全页任意高度操作。
+       * 在该竖带内拦截滚轮，不触发页面滚动；累计 delta 避免触控板一次滑过多页。
+       * 在首尾页：若开启「滚轮切换分页时首尾循环」且至少两页则跳转；否则只吞掉滚轮、不翻页。
+       */
+      function bindQuickColWheelPageSwitch() {
+        if (window._wheelQuickBarPageSwitchBound) return;
+        window._wheelQuickBarPageSwitchBound = true;
+        let acc = 0;
+        const threshold = 85;
+        window.addEventListener(
+          "wheel",
+          (e) => {
+            if (e.ctrlKey) return;
+            if (e.deltaY === 0) return;
+            if (!screenWorkstationEl || screenWorkstationEl.hidden) {
+              acc = 0;
+              return;
+            }
+            if (settingsPopover && !settingsPopover.hidden) {
+              acc = 0;
+              return;
+            }
+            if (!quickColEl) {
+              acc = 0;
+              return;
+            }
+            const r = quickColEl.getBoundingClientRect();
+            const inQuickColVerticalStrip =
+              e.clientX >= r.left && e.clientX <= r.right;
+            if (!inQuickColVerticalStrip) {
+              acc = 0;
+              return;
+            }
+            e.preventDefault();
+            acc += e.deltaY;
+            if (Math.abs(acc) < threshold) return;
+            const dir = acc > 0 ? 1 : -1;
+            acc = 0;
+            const idx = quickBarPages.findIndex((p) => p.id === currentQuickBarPageId);
+            if (idx < 0) return;
+            let next = idx + dir;
+            if (next < 0 || next >= quickBarPages.length) {
+              if (!quickBarPageLoopEnabled || quickBarPages.length < 2) {
+                acc = 0;
+                return;
+              }
+              next = next < 0 ? quickBarPages.length - 1 : 0;
+            }
+            setCurrentQuickBarPage(quickBarPages[next].id);
+          },
+          { passive: false, capture: true }
+        );
+      }
+
+      function bindQuickBarHoverTitle() {
+        if (!quickBar || quickBar._hoverTitleBound) return;
+        quickBar._hoverTitleBound = true;
+        const titleEl = document.getElementById("quickBarHoverTitle");
+        if (!titleEl) return;
+        quickBar.addEventListener("mouseover", (e) => {
+          if (quickBarListTitlesInline) {
+            titleEl.hidden = true;
+            return;
+          }
+          const t = e.target;
+          if (!(t instanceof Element)) return;
+          const block = t.closest(".quick-bar-block");
+          if (!block) {
+            titleEl.hidden = true;
+            return;
+          }
+          titleEl.textContent = block.dataset.listName || "（未命名）";
+          titleEl.hidden = false;
+        });
+        quickBar.addEventListener("mouseleave", () => {
+          titleEl.hidden = true;
+        });
+      }
+
+      function syncQuickBarPageSelect() {
+        const sel = document.getElementById("quickbarPageSelect");
+        if (!sel) return;
+        const list = getActiveList();
+        sel.innerHTML = "";
+        const optNone = document.createElement("option");
+        optNone.value = "";
+        optNone.textContent = "无";
+        sel.appendChild(optNone);
+        for (const p of quickBarPages) {
+          const o = document.createElement("option");
+          o.value = p.id;
+          o.textContent = p.name;
+          sel.appendChild(o);
+        }
+        if (list) sel.value = list.quickBarPageId || "";
+      }
+
+      function syncListDefaultParagraphSelect() {
+        const sel = document.getElementById("listDefaultParagraph");
+        if (!sel) return;
+        if (sel.dataset.paragraphOptionsVersion !== "2") {
+          sel.innerHTML = "";
+          const o0 = document.createElement("option");
+          o0.value = "-1";
+          o0.textContent = "段末";
+          sel.appendChild(o0);
+          for (let i = 1; i <= LIST_DEFAULT_PARAGRAPH_MAX; i++) {
+            const o = document.createElement("option");
+            o.value = String(i);
+            o.textContent = "第" + i + "段";
+            sel.appendChild(o);
+          }
+          sel.dataset.paragraphOptionsVersion = "2";
+        }
+        const list = getActiveList();
+        if (!list) {
+          sel.disabled = true;
+          return;
+        }
+        sel.disabled = false;
+        const p = normalizeDefaultParagraphIndex(list.defaultParagraphIndex);
+        if (p === -1) {
+          sel.value = "-1";
+        } else {
+          const clamped = Math.min(LIST_DEFAULT_PARAGRAPH_MAX, p);
+          sel.value = String(clamped);
+          if (p > LIST_DEFAULT_PARAGRAPH_MAX) {
+            list.defaultParagraphIndex = clamped;
+            persist();
+          }
+        }
+      }
+
+      function renderQuickBar() {
+        if (!quickBar) return;
+        const pageNumEl = document.getElementById("quickBarPageNum");
+        const pageNameEl = document.getElementById("quickBarPageName");
+        if (pageNumEl && pageNameEl) {
+          const idx = quickBarPages.findIndex((x) => x.id === currentQuickBarPageId);
+          const p = idx >= 0 ? quickBarPages[idx] : null;
+          if (p) {
+            pageNumEl.textContent = "[" + (idx + 1) + "]";
+            pageNumEl.hidden = false;
+            pageNameEl.textContent = p.name;
+          } else {
+            pageNumEl.textContent = "";
+            pageNumEl.hidden = true;
+            pageNameEl.textContent = "—";
+          }
+        }
+        quickBar.innerHTML = "";
+        const hoverTitleEl = document.getElementById("quickBarHoverTitle");
+        if (hoverTitleEl) hoverTitleEl.hidden = true;
+        const pageLists = orderedListsForCurrentQuickBarPage();
+        if (pageLists.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "quick-bar-empty";
+          empty.textContent =
+            "当前分页暂无词组列表。在词典中将列表的「快捷栏默认分页」设为本分页；选「无」则不在快捷栏显示。";
+          quickBar.appendChild(empty);
+          return;
+        }
+        for (const list of pageLists) {
+          const id = list.id;
+          const block = document.createElement("div");
+          block.className = "quick-bar-block";
+          block.dataset.listId = id;
+          block.dataset.listName = list.name || "（未命名）";
+
+          if (quickBarListTitlesInline) {
+            const listTitleRow = document.createElement("div");
+            listTitleRow.className = "quick-bar-list-title-row";
+            listTitleRow.textContent = block.dataset.listName;
+            block.appendChild(listTitleRow);
+          }
+
+          const chips = document.createElement("div");
+          chips.className = "quick-bar-chips";
+          if (list.words.length === 0) {
+            const em = document.createElement("span");
+            em.style.fontSize = "0.76rem";
+            em.style.color = "var(--muted)";
+            em.textContent = "（空列表）";
+            chips.appendChild(em);
+          } else {
+            list.words.forEach((raw) => {
+              const e = normalizeWordEntry(raw);
+              if (!e.word) return;
+              const btn = document.createElement("button");
+              btn.type = "button";
+              btn.className = "quick-chip";
+              const mode = quickBarTransMode;
+              const phraseLike = isPhraseGroupWord(e.word);
+              const wordCapsule =
+                phraseLike && e.word.trim() ? phraseWordCollapsedLabel(e.word) : e.word;
+              if (mode === "both" && e.translation) {
+                btn.classList.add("quick-chip--both");
+                const wSpan = document.createElement("span");
+                wSpan.className = "quick-chip-word";
+                wSpan.textContent = phraseLike ? wordCapsule : e.word;
+                btn.appendChild(wSpan);
+                const trSpan = document.createElement("span");
+                trSpan.className = "quick-chip-tr";
+                trSpan.textContent = phraseLike
+                  ? phraseTranslationQuickBarDisplay(e.translation)
+                  : e.translation;
+                btn.appendChild(trSpan);
+              } else if (mode === "tr") {
+                const trSpan = document.createElement("span");
+                trSpan.className = "quick-chip-tr";
+                trSpan.textContent =
+                  phraseLike && e.translation
+                    ? phraseTranslationQuickBarDisplay(e.translation)
+                    : e.translation || (phraseLike ? wordCapsule : e.word);
+                btn.appendChild(trSpan);
+              } else {
+                btn.textContent = phraseLike ? wordCapsule : e.word;
+              }
+              if (mode === "word" || mode === "tr") {
+                btn.removeAttribute("title");
+              } else {
+                btn.title = e.translation ? e.translation : e.word;
+              }
+
+              function updateQuickChipHover() {
+                if (document.body.classList.contains("composer-wiki-modifier")) {
+                  hideQuickChipHoverTooltip();
+                  showQuickChipWikiHint(btn);
+                  return;
+                }
+                hideQuickChipWikiHint();
+                if (mode === "word") {
+                  showQuickChipHoverTooltip(e.translation ? e.translation : e.word, btn, Boolean(e.translation));
+                } else if (mode === "tr") {
+                  showQuickChipHoverTooltip(e.word, btn, false);
+                }
+              }
+
+              btn.addEventListener("mouseenter", updateQuickChipHover);
+              btn.addEventListener("mousemove", () => {
+                if (document.body.classList.contains("composer-wiki-modifier")) {
+                  hideQuickChipHoverTooltip();
+                  showQuickChipWikiHint(btn);
+                } else {
+                  hideQuickChipWikiHint();
+                }
+              });
+              btn.addEventListener("mouseleave", () => {
+                hideQuickChipHoverTooltip();
+                hideQuickChipWikiHint();
+              });
+
+              btn.addEventListener("mousedown", (ev) => {
+                hideQuickChipHoverTooltip();
+                hideQuickChipWikiHint();
+                if (ev.button === 1) {
+                  ev.preventDefault();
+                  lastQuickBarChipListId = list.id;
+                  tryReplaceComposerSegments(e.word);
+                }
+              });
+              btn.addEventListener("click", (ev) => {
+                if (ev.button !== 0) return;
+                lastQuickBarChipListId = list.id;
+                if (ev.metaKey || ev.ctrlKey) {
+                  ev.preventDefault();
+                  openDanbooruWikiForTag(e.word);
+                  return;
+                }
+                if (ev.altKey) {
+                  ev.preventDefault();
+                  insertAtComposerDefaultParagraph(e.word, list);
+                  return;
+                }
+                insertAtComposerCursor(e.word);
+              });
+              chips.appendChild(btn);
+            });
+          }
+
+          block.appendChild(chips);
+          quickBar.appendChild(block);
+        }
+      }
 
       function persist() {
         saveLists(lists);
@@ -1286,13 +4568,15 @@
       function layoutButtonText(mode) {
         if (mode === "single") return "单列";
         if (mode === "two") return "双列";
-        return "三列";
+        if (mode === "three") return "三列";
+        return "四列";
       }
 
       function layoutButtonTitle(mode) {
         if (mode === "single") return "当前：单列。点击切换为双列（先填满左列上→下，再右列）";
         if (mode === "two") return "当前：双列。点击切换为三列（先左、中列上→下，再右列）";
-        return "当前：三列。点击切换为单列";
+        if (mode === "three") return "当前：三列。点击切换为四列";
+        return "当前：四列。点击切换为单列";
       }
 
       function syncLayoutButton() {
@@ -1348,6 +4632,30 @@
         return next;
       }
 
+      /** 将当前列表中仍显示在 DOM 里的词条/译文写回 list.words（避免仅存在于输入框、尚未 blur 的译文未进内存）。 */
+      function flushActiveListWordsFromDom() {
+        const list = getActiveList();
+        if (!list || !wordsContainer) return;
+        const items = [...wordsContainer.querySelectorAll(".word-item:not(.word-preview)")];
+        items.sort((a, b) => parseInt(a.dataset.index || "0", 10) - parseInt(b.dataset.index || "0", 10));
+        for (const item of items) {
+          const index = parseInt(item.dataset.index || "0", 10);
+          if (index < 0 || index >= list.words.length) continue;
+          const wordInp = item.querySelector(".word-input");
+          if (!(wordInp instanceof HTMLInputElement)) continue;
+          const trEdit = item.querySelector(".word-trans-edit");
+          let tr = normalizeWordEntry(list.words[index]).translation;
+          if (trEdit instanceof HTMLInputElement) {
+            tr = trEdit.value.trim();
+          }
+          let w = resolveWordInputValue(index, wordInp);
+          w = decodeWordFieldForCommit(index, w);
+          if (!w) continue;
+          const unique = makeUniqueInList(list.words, w, index);
+          list.words[index] = entryToStore({ word: unique, translation: tr });
+        }
+      }
+
       /**
        * 将词语输入框内容写回当前列表（与 input change 规则一致）。
        * @param {number} index
@@ -1355,9 +4663,10 @@
        * @returns {{ removed: boolean, insertAfterIndex: number } | null}
        */
       function commitWordInputFromDom(index, inputEl) {
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return null;
-        const w = inputEl.value.trim();
+        let w = resolveWordInputValue(index, inputEl);
+        w = decodeWordFieldForCommit(index, w);
         const keepTr = normalizeWordEntry(list.words[index]).translation;
         if (!w) {
           list.words.splice(index, 1);
@@ -1370,7 +4679,7 @@
 
       /** @param {number} index @param {number} delta -1 上移，+1 下移 */
       function swapWordNeighborAt(index, delta) {
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         const j = index + delta;
         if (j < 0 || j >= list.words.length) return;
@@ -1392,7 +4701,7 @@
 
       /** @param {number} index */
       function duplicateWordRowAt(index) {
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         const src = normalizeWordEntry(list.words[index] ?? { word: "", translation: "" });
         if (!src.word) return;
@@ -1413,9 +4722,6 @@
 
       document.addEventListener("click", (e) => {
         const t = /** @type {Node} */ (e.target);
-        if (!importPopover.hidden && importBlock && !importBlock.contains(t)) {
-          importPopover.hidden = true;
-        }
         if (!wordContextMenu.hidden && !wordContextMenu.contains(t)) {
           hideWordContextMenu();
         }
@@ -1424,7 +4730,7 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape") {
           hideWordContextMenu();
-          if (!importPopover.hidden) importPopover.hidden = true;
+          setSettingsOpen(false);
         }
       });
 
@@ -1442,7 +4748,7 @@
       /** @param {number} mouseX @param {number} mouseY @param {number} n */
       function getInsertBeforeFromPoint(mouseX, mouseY, n) {
         if (n <= 0) return 0;
-        const items = [...wordsContainer.querySelectorAll(".word-item")];
+        const items = [...wordsContainer.querySelectorAll(".word-item:not(.word-preview)")];
         let bestInsert = 0;
         let bestScore = Infinity;
         for (const el of items) {
@@ -1472,7 +4778,7 @@
       function getInsertLineHorizontalBounds(inner, insertBefore, n) {
         const ir = inner.getBoundingClientRect();
         const byIndex = new Map();
-        inner.querySelectorAll(".word-item").forEach((el) => {
+        inner.querySelectorAll(".word-item:not(.word-preview)").forEach((el) => {
           byIndex.set(parseInt(/** @type {HTMLElement} */ (el).dataset.index || "0", 10), el);
         });
         /** @param {HTMLElement} el */
@@ -1511,7 +4817,7 @@
         dropLineEl.style.width = hb.width + "px";
         const innerRect = inner.getBoundingClientRect();
         const byIndex = new Map();
-        inner.querySelectorAll(".word-item").forEach((el) => {
+        inner.querySelectorAll(".word-item:not(.word-preview)").forEach((el) => {
           byIndex.set(parseInt(/** @type {HTMLElement} */ (el).dataset.index || "0", 10), el);
         });
         let lineTop = 0;
@@ -1545,6 +4851,70 @@
         dragInsertBefore = null;
       }
 
+      /** @param {number} mouseX @param {number} mouseY @param {number} n */
+      function getListNavInsertBeforeFromPoint(mouseX, mouseY, n) {
+        if (n <= 0) return 0;
+        const items = [...listNav.querySelectorAll(".list-nav-item")];
+        let bestInsert = 0;
+        let bestScore = Infinity;
+        for (const el of items) {
+          const idx = parseInt(el.dataset.listIndex || "0", 10);
+          const r = el.getBoundingClientRect();
+          const cx = (r.left + r.right) / 2;
+          const beforeScore = Math.hypot(mouseX - cx, mouseY - r.top);
+          const afterScore = Math.hypot(mouseX - cx, mouseY - r.bottom);
+          if (beforeScore < bestScore) {
+            bestScore = beforeScore;
+            bestInsert = idx;
+          }
+          if (afterScore < bestScore) {
+            bestScore = afterScore;
+            bestInsert = idx + 1;
+          }
+        }
+        return Math.max(0, Math.min(n, bestInsert));
+      }
+
+      /** @param {number} insertBefore @param {number} n */
+      function positionListNavDropLine(insertBefore, n) {
+        if (!listNavDropLineEl || n <= 0) return;
+        const items = [...listNav.querySelectorAll(".list-nav-item")];
+        const byIndex = new Map();
+        items.forEach((el) => {
+          byIndex.set(parseInt(/** @type {HTMLElement} */ (el).dataset.listIndex || "0", 10), el);
+        });
+        const navRect = listNav.getBoundingClientRect();
+        let lineTop = 0;
+        if (insertBefore <= 0) {
+          const el0 = byIndex.get(0);
+          if (el0) {
+            const r = el0.getBoundingClientRect();
+            lineTop = r.top - navRect.top + listNav.scrollTop - 1;
+          }
+        } else if (insertBefore >= n) {
+          const elLast = byIndex.get(n - 1);
+          if (elLast) {
+            const r = elLast.getBoundingClientRect();
+            lineTop = r.bottom - navRect.top + listNav.scrollTop + 1;
+          }
+        } else {
+          const a = byIndex.get(insertBefore - 1);
+          const b = byIndex.get(insertBefore);
+          if (a && b) {
+            const ra = a.getBoundingClientRect();
+            const rb = b.getBoundingClientRect();
+            lineTop = (ra.bottom + rb.top) / 2 - navRect.top + listNav.scrollTop;
+          }
+        }
+        listNavDropLineEl.style.top = lineTop + "px";
+        listNavDropLineEl.classList.add("visible");
+      }
+
+      function hideListNavDropLine() {
+        if (listNavDropLineEl) listNavDropLineEl.classList.remove("visible");
+        dragListInsertBefore = null;
+      }
+
       /** @param {HTMLElement} container @param {number} n */
       function applyLayoutToContainer(container, n) {
         container.dataset.layout = layoutMode;
@@ -1554,12 +4924,15 @@
         } else if (layoutMode === "three" && n > 0) {
           const numRows = Math.max(1, Math.ceil(n / 3));
           container.style.setProperty("--rows", String(numRows));
+        } else if (layoutMode === "four" && n > 0) {
+          const numRows = Math.max(1, Math.ceil(n / 4));
+          container.style.setProperty("--rows", String(numRows));
         } else {
           container.style.removeProperty("--rows");
         }
       }
 
-      /** @param {2 | 3} cols @param {number} n @param {number} index */
+      /** @param {2 | 3 | 4} cols @param {number} n @param {number} index */
       function gridMajorOrderPlacement(cols, n, index) {
         const numRows = Math.max(1, Math.ceil(n / cols));
         const col = Math.floor(index / numRows);
@@ -1569,44 +4942,113 @@
 
       function renderNav() {
         listNav.innerHTML = "";
-        lists.forEach((list) => {
+        lists.forEach((list, listIndex) => {
           const row = document.createElement("div");
           row.className = "list-nav-item";
-          row.setAttribute("role", "button");
           row.tabIndex = 0;
+          row.draggable = true;
           row.dataset.id = list.id;
+          row.dataset.listIndex = String(listIndex);
           if (list.id === activeId) row.classList.add("active");
+
+          const inner = document.createElement("div");
+          inner.className = "list-nav-item-inner";
+
           const span = document.createElement("span");
-          span.textContent = list.name || "（未命名）";
-          const count = document.createElement("span");
-          count.className = "count";
-          count.textContent = String(list.words.length);
-          row.appendChild(span);
-          row.appendChild(count);
+          span.className = "list-nav-item-label";
+          span.appendChild(document.createTextNode(list.name || "（未命名）"));
+          const countInLabel = document.createElement("span");
+          countInLabel.className = "list-nav-item-count";
+          countInLabel.textContent = " (" + list.words.length + ")";
+          span.appendChild(countInLabel);
+          span.title = (list.name || "（未命名）") + " (" + list.words.length + ")";
+
+          inner.appendChild(span);
+
+          row.appendChild(inner);
+
           const activate = () => {
             translationEditRowIndex = null;
             activeId = list.id;
             render();
           };
-          row.addEventListener("click", activate);
+          row.addEventListener("click", () => {
+            activate();
+          });
           row.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
               e.preventDefault();
               activate();
             }
           });
+
+          row.addEventListener("dragstart", (e) => {
+            dragListFromIndex = listIndex;
+            dragListInsertBefore = null;
+            e.dataTransfer.effectAllowed = "move";
+            e.dataTransfer.setData("text/plain", String(listIndex));
+            row.classList.add("list-nav-item-dragging");
+          });
+
+          row.addEventListener("dragend", () => {
+            row.classList.remove("list-nav-item-dragging");
+            hideListNavDropLine();
+            dragListFromIndex = null;
+          });
+
           listNav.appendChild(row);
         });
+
+        const navLine = document.createElement("div");
+        navLine.className = "list-nav-drop-line";
+        navLine.setAttribute("aria-hidden", "true");
+        listNav.appendChild(navLine);
+        listNavDropLineEl = navLine;
       }
 
-      /** @param {WordEntry[]} words */
-      function renderWords(words) {
+      listNav.addEventListener("dragenter", (e) => {
+        if (dragListFromIndex === null) return;
+        e.preventDefault();
+      });
+
+      listNav.addEventListener("dragover", (e) => {
+        if (dragListFromIndex === null) return;
+        e.preventDefault();
+        e.dataTransfer.dropEffect = "move";
+        const n = lists.length;
+        dragListInsertBefore = getListNavInsertBeforeFromPoint(e.clientX, e.clientY, n);
+        positionListNavDropLine(dragListInsertBefore, n);
+      });
+
+      listNav.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (dragListFromIndex === null) return;
+        const n = lists.length;
+        const insertBefore =
+          dragListInsertBefore !== null
+            ? dragListInsertBefore
+            : getListNavInsertBeforeFromPoint(e.clientX, e.clientY, n);
+        const from = dragListFromIndex;
+        hideListNavDropLine();
+        dragListFromIndex = null;
+        moveToInsertBefore(lists, from, insertBefore);
+        persist();
+        render();
+      });
+
+      /**
+       * @param {WordEntry[]} words
+       * @param {{ entry: WordEntry, duplicate: boolean }[] | null} [previewRows]
+       */
+      function renderWords(words, previewRows) {
         wordsContainer.innerHTML = "";
         wordsContainer.removeAttribute("data-layout");
         dropLineEl = null;
-        wordCount.textContent = String(words.length);
 
-        if (words.length === 0) {
+        const pCount = previewRows && previewRows.length > 0 ? previewRows.length : 0;
+        const total = words.length + pCount;
+
+        if (total === 0) {
           wordsContainer.classList.add("empty");
           wordsContainer.textContent = "暂无词语，请导入或手动添加。";
           return;
@@ -1616,10 +5058,77 @@
 
         const inner = document.createElement("div");
         inner.className = "words-inner";
-        applyLayoutToContainer(inner, words.length);
+        applyLayoutToContainer(inner, total);
 
         const line = document.createElement("div");
         line.className = "words-drop-line";
+
+        if (previewRows && previewRows.length > 0) {
+          previewRows.forEach((row, pi) => {
+            const entry = row.entry;
+            const item = document.createElement("div");
+            item.className = "word-item word-preview";
+            item.dataset.preview = "1";
+
+            const drag = document.createElement("span");
+            drag.className = "word-drag word-drag-preview";
+            drag.setAttribute("aria-hidden", "true");
+
+            const textWrap = document.createElement("div");
+            textWrap.className = "word-text-wrap";
+
+            const cluster = document.createElement("div");
+            cluster.className = "word-inline-cluster";
+
+            const span = document.createElement("span");
+            span.className = "word-preview-text";
+            span.textContent = entry.word;
+
+            cluster.appendChild(span);
+
+            if (entry.translation) {
+              cluster.appendChild(document.createTextNode(" "));
+              const transSpan = document.createElement("span");
+              transSpan.className = "word-trans-display";
+              transSpan.textContent = "[" + entry.translation + "]";
+              cluster.appendChild(transSpan);
+            }
+
+            if (row.duplicate) {
+              cluster.appendChild(document.createTextNode(" "));
+              const dup = document.createElement("span");
+              dup.className = "word-preview-dup";
+              dup.textContent = "（已存在）";
+              cluster.appendChild(dup);
+            }
+
+            textWrap.appendChild(cluster);
+
+            const badge = document.createElement("span");
+            badge.className = "word-preview-badge";
+            badge.textContent = "预览";
+
+            item.appendChild(drag);
+            item.appendChild(textWrap);
+            item.appendChild(badge);
+
+            if (layoutMode === "two") {
+              const { col, row } = gridMajorOrderPlacement(2, total, pi);
+              item.style.gridColumn = String(col);
+              item.style.gridRow = String(row);
+            } else if (layoutMode === "three") {
+              const { col, row } = gridMajorOrderPlacement(3, total, pi);
+              item.style.gridColumn = String(col);
+              item.style.gridRow = String(row);
+            } else if (layoutMode === "four") {
+              const { col, row } = gridMajorOrderPlacement(4, total, pi);
+              item.style.gridColumn = String(col);
+              item.style.gridRow = String(row);
+            }
+
+            inner.appendChild(item);
+          });
+        }
 
         words.forEach((raw, index) => {
           const entry = normalizeWordEntry(raw);
@@ -1642,9 +5151,29 @@
           const input = document.createElement("input");
           input.type = "text";
           input.className = "word-input";
-          input.value = entry.word;
+          const fullWord = entry.word;
+          const phrase = isPhraseGroupWord(fullWord);
+          const nlEsc = !phrase && fullWord.includes("\n");
+          if (phrase) {
+            input.classList.add("word-input--phrase");
+            input.value = phraseWordCollapsedLabel(fullWord);
+            input.setAttribute("data-phrase-full", fullWord);
+            input.title = fullWord;
+          } else if (nlEsc) {
+            input.value = encodeNewlinesForInput(fullWord);
+            input.title = fullWord;
+            input.removeAttribute("data-phrase-full");
+          } else {
+            input.value = fullWord;
+            input.removeAttribute("data-phrase-full");
+            input.title = "";
+          }
           input.setAttribute("aria-label", "词语 " + (index + 1));
-          input.size = Math.max(4, Math.min(Math.max(entry.word.length, 1), 96));
+          const phraseCollapsedLen = phrase ? phraseWordCollapsedLabel(fullWord).length : 0;
+          const dispLen = phrase ? phraseCollapsedLen : nlEsc ? input.value.length : fullWord.length;
+          input.size = phrase
+            ? Math.max(3, phraseCollapsedLen)
+            : Math.max(4, Math.min(Math.max(dispLen, 1), 96));
 
           cluster.appendChild(input);
 
@@ -1674,7 +5203,7 @@
             cluster.appendChild(transInput);
 
             function commitTransInline() {
-              const list = lists.find((l) => l.id === activeId);
+              const list = getActiveList();
               if (!list) return;
               const tr = transInput.value.trim();
               const e = normalizeWordEntry(list.words[index]);
@@ -1693,12 +5222,54 @@
             transInput.addEventListener("keydown", (e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
-                transInput.blur();
+                const list = getActiveList();
+                if (!list) return;
+                const tr = transInput.value.trim();
+                const e2 = normalizeWordEntry(list.words[index]);
+                list.words[index] = entryToStore({ word: e2.word, translation: tr });
+                translationEditRowIndex = null;
+                list.words.splice(index + 1, 0, entryToStore({ word: "", translation: "" }));
+                persist();
+                render();
+                requestAnimationFrame(() => {
+                  const row = wordsContainer.querySelector(
+                    `.word-item[data-index="${index + 1}"] .word-input`
+                  );
+                  if (row && row instanceof HTMLInputElement) {
+                    row.focus();
+                    row.setSelectionRange(0, 0);
+                  }
+                });
               }
             });
           }
 
           textWrap.appendChild(cluster);
+
+          input.addEventListener("focus", () => {
+            const list = getActiveList();
+            if (!list || index < 0 || index >= list.words.length) return;
+            const fw = normalizeWordEntry(list.words[index]).word;
+            if (isPhraseGroupWord(fw) || fw.includes("\n")) {
+              input.value = encodeNewlinesForInput(fw);
+              input.classList.remove("word-input--phrase");
+            }
+          });
+          input.addEventListener("blur", () => {
+            requestAnimationFrame(() => {
+              if (!input.isConnected) return;
+              if (document.activeElement === input) return;
+              const list = getActiveList();
+              if (!list || index < 0 || index >= list.words.length) return;
+              const fw = normalizeWordEntry(list.words[index]).word;
+              if (!isPhraseGroupWord(fw)) return;
+              if (input.value.trim() === encodeNewlinesForInput(fw).trim()) {
+                input.value = phraseWordCollapsedLabel(fw);
+                input.classList.add("word-input--phrase");
+                input.title = fw;
+              }
+            });
+          });
 
           input.addEventListener("input", () => {
             const len = input.value.length;
@@ -1711,9 +5282,37 @@
             render();
           });
           input.addEventListener("keydown", (e) => {
+            if ((e.key === "Backspace" || e.key === "Delete") && input.classList.contains("word-input--phrase")) {
+              const listPhrase = getActiveList();
+              if (!listPhrase) return;
+              const fwPhrase = normalizeWordEntry(listPhrase.words[index]).word;
+              if (
+                input.value === phraseWordCollapsedLabel(fwPhrase) &&
+                isPhraseGroupWord(fwPhrase)
+              ) {
+                e.preventDefault();
+                input.value = encodeNewlinesForInput(fwPhrase);
+                input.classList.remove("word-input--phrase");
+                input.setSelectionRange(0, input.value.length);
+                return;
+              }
+            }
             if (e.altKey && (e.key === "ArrowUp" || e.key === "ArrowDown")) {
               e.preventDefault();
               swapWordNeighborAt(index, e.key === "ArrowUp" ? -1 : 1);
+              return;
+            }
+            if ((e.key === "Backspace" || e.key === "Delete") && input.value === "") {
+              const list = getActiveList();
+              if (!list) return;
+              const ent = normalizeWordEntry(list.words[index]);
+              if (!ent.word.trim()) {
+                e.preventDefault();
+                list.words.splice(index, 1);
+                translationEditRowIndex = null;
+                persist();
+                render();
+              }
               return;
             }
             if (e.key === "Enter") {
@@ -1724,8 +5323,16 @@
               }
               const committed = commitWordInputFromDom(index, input);
               if (!committed) return;
-              const list = lists.find((l) => l.id === activeId);
+              const list = getActiveList();
               if (!list) return;
+              if (committed.removed) return;
+              const ent = normalizeWordEntry(list.words[index]);
+              if (ent.word && !hasTranslation(list.words[index])) {
+                translationEditRowIndex = index;
+                persist();
+                render();
+                return;
+              }
               const insertAt = committed.insertAfterIndex;
               translationEditRowIndex = null;
               list.words.splice(insertAt, 0, entryToStore({ word: "", translation: "" }));
@@ -1745,13 +5352,16 @@
           remove.type = "button";
           remove.className = "word-remove";
           remove.setAttribute("aria-label", "删除");
-          remove.title = "删除（⌘ 点击可跳过确认）";
+          remove.title = "删除（空行直接删除；有内容时需确认）";
           remove.textContent = "×";
           remove.addEventListener("click", (ev) => {
-            const list = lists.find((l) => l.id === activeId);
+            const list = getActiveList();
             if (!list) return;
-            if (ev.metaKey || ev.ctrlKey) {
+            const ent = normalizeWordEntry(list.words[index]);
+            const empty = !ent.word.trim();
+            if (empty || ev.metaKey || ev.ctrlKey) {
               list.words.splice(index, 1);
+              translationEditRowIndex = null;
               persist();
               render();
               return;
@@ -1759,9 +5369,10 @@
             ev.preventDefault();
             ev.stopPropagation();
             showDeleteConfirmAt(ev.clientX, ev.clientY, () => {
-              const cur = lists.find((l) => l.id === activeId);
+              const cur = getActiveList();
               if (!cur) return;
               cur.words.splice(index, 1);
+              translationEditRowIndex = null;
               persist();
               render();
             });
@@ -1785,7 +5396,7 @@
           item.addEventListener("contextmenu", (e) => {
             e.preventDefault();
             hideWordContextMenu();
-            const list = lists.find((l) => l.id === activeId);
+            const list = getActiveList();
             if (!list) return;
             const editTransBtn = document.createElement("button");
             editTransBtn.type = "button";
@@ -1826,12 +5437,17 @@
             wordContextMenu.style.top = y + "px";
           });
 
+          const gridIndex = pCount + index;
           if (layoutMode === "two") {
-            const { col, row } = gridMajorOrderPlacement(2, words.length, index);
+            const { col, row } = gridMajorOrderPlacement(2, total, gridIndex);
             item.style.gridColumn = String(col);
             item.style.gridRow = String(row);
           } else if (layoutMode === "three") {
-            const { col, row } = gridMajorOrderPlacement(3, words.length, index);
+            const { col, row } = gridMajorOrderPlacement(3, total, gridIndex);
+            item.style.gridColumn = String(col);
+            item.style.gridRow = String(row);
+          } else if (layoutMode === "four") {
+            const { col, row } = gridMajorOrderPlacement(4, total, gridIndex);
             item.style.gridColumn = String(col);
             item.style.gridRow = String(row);
           }
@@ -1869,32 +5485,59 @@
         }
       }
 
+      /** @param {boolean} collapsed */
+      function setAddDraftCollapsed(collapsed) {
+        if (!addDraftRow) return;
+        addDraftRow.hidden = collapsed;
+        if (btnToggleAddDraft) btnToggleAddDraft.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      }
+
       function render() {
-        renderNav();
-        syncLayoutButton();
-        const hasLists = lists.length > 0;
-        if (!hasLists || !activeId) {
-          emptyState.hidden = false;
-          editor.hidden = true;
-          activeId = null;
-          translationEditRowIndex = null;
-          return;
+        try {
+          renderNav();
+          renderQuickBar();
+          syncQuickBarPageSelect();
+          syncListDefaultParagraphSelect();
+          syncQuickBarTranslationToggle();
+          syncQuickBarPageLoopToggle();
+          syncQuickBarListTitlesInlineToggle();
+          syncComposerMonospaceToggle();
+          syncComposerFontSizeSlider();
+          syncComposerWorkspaceFullWidthToggle();
+          syncLayoutButton();
+          const hasLists = lists.length > 0;
+          if (!hasLists || !activeId) {
+            emptyState.hidden = false;
+            editor.hidden = true;
+            activeId = null;
+            translationEditRowIndex = null;
+            return;
+          }
+          const list = getActiveList();
+          if (!list) {
+            activeId = lists[0].id;
+            render();
+            return;
+          }
+          emptyState.hidden = true;
+          editor.hidden = false;
+          renameInput.value = list.name;
+          if (lastRenderedListId !== null && lastRenderedListId !== activeId) {
+            addWordInput.value = "";
+            setAddDraftCollapsed(true);
+          }
+          lastRenderedListId = activeId;
+          renderWords(list.words, computeDraftPreview(list));
+        } finally {
+          syncComposerInputTransToggle();
+          renderComposerTransPreview();
+          adjustComposerHeight();
         }
-        const list = lists.find((l) => l.id === activeId);
-        if (!list) {
-          activeId = lists[0].id;
-          render();
-          return;
-        }
-        emptyState.hidden = true;
-        editor.hidden = false;
-        renameInput.value = list.name;
-        renderWords(list.words);
       }
 
       btnNewListIcon.addEventListener("click", () => {
         const id = uid();
-        lists.push({ id, name: "新列表", words: [] });
+        lists.push({ id, name: "新列表", words: [], quickBarPageId: null, defaultParagraphIndex: -1 });
         translationEditRowIndex = null;
         activeId = id;
         persist();
@@ -1904,7 +5547,7 @@
       });
 
       function commitActiveListTitle() {
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         list.name = renameInput.value.trim() || "未命名列表";
         persist();
@@ -1918,7 +5561,7 @@
         } else if (e.key === "Escape") {
           e.preventDefault();
           renameTitleEscape = true;
-          const list = lists.find((l) => l.id === activeId);
+          const list = getActiveList();
           if (list) renameInput.value = list.name;
           renameInput.blur();
           queueMicrotask(() => {
@@ -1934,7 +5577,7 @@
 
       document.getElementById("btnClearList").addEventListener("click", () => {
         if (!activeId) return;
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         if (!confirm(`确定清空列表「${list.name}」中的所有词语？`)) return;
         list.words.length = 0;
@@ -1943,9 +5586,44 @@
         render();
       });
 
+      document.getElementById("btnDuplicateList").addEventListener("click", () => {
+        if (!activeId) return;
+        const ae = document.activeElement;
+        if (ae instanceof HTMLElement) ae.blur();
+        flushActiveListWordsFromDom();
+        const list = getActiveList();
+        if (!list) return;
+        const label = list.name || "未命名列表";
+        if (!confirm(`确定复制列表「${label}」吗？将新建一个内容相同的列表（含全部词条与译文）。`)) return;
+        const stem = (list.name || "").trim() || "未命名列表";
+        let newName = stem + " 副本";
+        const names = new Set(lists.map((l) => l.name));
+        let n = 2;
+        while (names.has(newName)) {
+          newName = `${stem} 副本 (${n})`;
+          n += 1;
+        }
+        const newId = uid();
+        const wordsCopy = list.words.map((w) => entryToStore(normalizeWordEntry(w)));
+        lists.push({
+          id: newId,
+          name: newName,
+          words: wordsCopy,
+          quickBarPageId: list.quickBarPageId != null ? list.quickBarPageId : null,
+          defaultParagraphIndex:
+            list.defaultParagraphIndex !== undefined ? list.defaultParagraphIndex : -1,
+        });
+        translationEditRowIndex = null;
+        activeId = newId;
+        persist();
+        render();
+        renameInput.focus();
+        renameInput.select();
+      });
+
       document.getElementById("btnDeleteList").addEventListener("click", () => {
         if (!activeId) return;
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         if (!confirm(`确定删除列表「${list.name}」？词组数据将不可恢复。`)) return;
         lists = lists.filter((l) => l.id !== activeId);
@@ -1955,71 +5633,162 @@
         render();
       });
 
-      btnImport.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (importPopover.hidden) {
-          importPopover.hidden = false;
-          importAreaTemp.value = "";
-          queueMicrotask(() => importAreaTemp.focus());
-        } else {
-          importPopover.hidden = true;
-        }
-      });
-
-      btnImportApply.addEventListener("click", (e) => {
-        e.stopPropagation();
-        const list = lists.find((l) => l.id === activeId);
+      function commitAddDraft() {
+        const list = getActiveList();
         if (!list) return;
-        const lines = parseImportLines(importAreaTemp.value);
+        const entries = parseDraftToEntries(addWordInput.value);
+        if (entries.length === 0) return;
         const seen = new Set(list.words.map((w) => normalizeWordEntry(w).word));
         const skipped = [];
-        let added = 0;
-        for (const line of lines) {
-          const e = parseLineToEntry(line);
+        const toAdd = [];
+        for (const e of entries) {
           if (!e.word) continue;
           if (seen.has(e.word)) {
             skipped.push(e.word);
             continue;
           }
-          list.words.push(entryToStore(e));
+          toAdd.push(entryToStore(e));
           seen.add(e.word);
-          added += 1;
         }
-        importAreaTemp.value = "";
-        importPopover.hidden = true;
-        if (skipped.length > 0) {
-          showToast(
-            added > 0
-              ? `已加入 ${added} 个，${skipped.length} 个重复已跳过`
-              : `已跳过 ${skipped.length} 个重复词`
-          );
-        }
-        if (added > 0) {
-          translationEditRowIndex = null;
-          persist();
-          render();
-        }
-      });
-
-      function addOneWord() {
-        const list = lists.find((l) => l.id === activeId);
-        if (!list) return;
-        const e = parseLineToEntry(addWordInput.value);
-        if (!e.word) return;
-        if (list.words.some((x) => normalizeWordEntry(x).word === e.word)) {
-          showToast("重复词，未添加");
+        if (toAdd.length === 0) {
+          if (skipped.length > 0) showToast(`已跳过 ${skipped.length} 个重复词`);
           return;
         }
-        list.words.unshift(entryToStore(e));
+        list.words.splice(0, 0, ...toAdd);
         addWordInput.value = "";
+        translationEditRowIndex = null;
         persist();
+        setAddDraftCollapsed(true);
         render();
-        addWordInput.focus();
+        if (skipped.length > 0) {
+          showToast(`已加入 ${toAdd.length} 个，${skipped.length} 个重复已跳过`);
+        }
       }
+
+      function addComposerPromptToActiveListHead() {
+        if (!composerPrompt) return;
+        const v = composerPrompt.value;
+        if (!v.length) {
+          showToast("组装栏为空，未加入", 1400);
+          return;
+        }
+        const list = getActiveList();
+        if (!list) {
+          showToast("请先在词典选中或新建列表", 1800);
+          return;
+        }
+        const selA = composerPrompt.selectionStart;
+        const selB = composerPrompt.selectionEnd;
+        const lo = Math.min(selA, selB);
+        const hi = Math.max(selA, selB);
+
+        /** @type {string} */
+        let keyCandidate;
+        /** 选区加入多段词组时，加入后打开译文编辑 */
+        let openPhraseTransEdit = false;
+
+        if (lo < hi) {
+          const built = buildPhraseFromComposerRange(v, lo, hi);
+          if (!built || !built.word) {
+            showToast("选区未覆盖有效词语", 1600);
+            return;
+          }
+          if (built.segmentCount > 1) {
+            keyCandidate = built.word;
+            openPhraseTransEdit = true;
+          } else {
+            const rawSeg = built.word;
+            const { base } = parseWeightedTag(rawSeg);
+            keyCandidate = (base && base.trim()) || rawSeg;
+          }
+        } else {
+          const pos = lo;
+          const hit = findComposerSegmentAtCursor(v, pos);
+          if (!hit) {
+            showToast("光标处没有逗号分段", 1600);
+            return;
+          }
+          const lines = v.split("\n");
+          const line = lines[hit.line];
+          if (line === undefined) {
+            showToast("光标处没有逗号分段", 1600);
+            return;
+          }
+          const segs = getCommaSegments(line);
+          const s = segs[hit.seg];
+          if (!s) {
+            showToast("光标处没有逗号分段", 1600);
+            return;
+          }
+          const rawSeg = line.slice(s.trimStart, s.trimEnd).trim();
+          if (!rawSeg) {
+            showToast("该段为空，未加入", 1400);
+            return;
+          }
+          const { base } = parseWeightedTag(rawSeg);
+          keyCandidate = (base && base.trim()) || rawSeg;
+        }
+
+        const ent = normalizeWordEntry({ word: keyCandidate, translation: "" });
+        const key = ent.word;
+        if (!key) {
+          showToast("无有效词语，未加入", 1400);
+          return;
+        }
+        const existing = new Set(list.words.map((w) => normalizeWordEntry(w).word));
+        const listLabel = (list.name || "未命名").trim() || "未命名";
+        if (existing.has(key)) {
+          showToast(`👯 目标列表已有该词汇`, 1800);
+          return;
+        }
+        list.words.unshift(entryToStore({ word: key, translation: "" }));
+        translationEditRowIndex = openPhraseTransEdit ? 0 : null;
+        persist();
+        if (openPhraseTransEdit) {
+          appScreen = "dictionary";
+          saveAppScreen(appScreen);
+          applyAppScreen(appScreen);
+        }
+        render();
+        showToast(`✅ 已加入[${listLabel}]`, 1500);
+        if (openPhraseTransEdit && wordsContainer) {
+          requestAnimationFrame(() => {
+            const inp = wordsContainer.querySelector(
+              '.word-item[data-index="0"] .word-trans-edit'
+            );
+            if (inp instanceof HTMLInputElement) {
+              inp.focus();
+              inp.select();
+            }
+          });
+        }
+      }
+
+      btnToggleAddDraft.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (!addDraftRow) return;
+        const willOpen = addDraftRow.hidden;
+        setAddDraftCollapsed(!willOpen);
+        const list = getActiveList();
+        if (list) renderWords(list.words, computeDraftPreview(list));
+        if (willOpen) queueMicrotask(() => addWordInput.focus());
+      });
+
+      btnImportDraft.addEventListener("click", (e) => {
+        e.stopPropagation();
+        commitAddDraft();
+      });
+
+      addWordInput.addEventListener("input", () => {
+        const list = getActiveList();
+        if (!list) return;
+        renderWords(list.words, computeDraftPreview(list));
+      });
+
       addWordInput.addEventListener("keydown", (e) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && !e.shiftKey) {
           e.preventDefault();
-          addOneWord();
+          commitAddDraft();
         }
       });
 
@@ -2028,8 +5797,8 @@
         layoutMode = LAYOUT_CYCLE[(i + 1) % LAYOUT_CYCLE.length];
         saveLayoutMode(layoutMode);
         syncLayoutButton();
-        const list = lists.find((l) => l.id === activeId);
-        if (list) renderWords(list.words);
+        const list = getActiveList();
+        if (list) renderWords(list.words, computeDraftPreview(list));
       });
 
       wordsContainer.addEventListener("dragenter", (e) => {
@@ -2040,7 +5809,7 @@
         if (dragFromIndex === null) return;
         e.preventDefault();
         e.dataTransfer.dropEffect = "move";
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         const n = list.words.length;
         dragInsertBefore = getInsertBeforeFromPoint(e.clientX, e.clientY, n);
@@ -2050,7 +5819,7 @@
       wordsContainer.addEventListener("drop", (e) => {
         e.preventDefault();
         if (dragFromIndex === null) return;
-        const list = lists.find((l) => l.id === activeId);
+        const list = getActiveList();
         if (!list) return;
         const n = list.words.length;
         const insertBefore =
@@ -2099,21 +5868,26 @@
         }
       }
 
-      /** @param {string} text */
-      async function translateWithLingvaEnZh(text) {
-        const url = "https://lingva.ml/api/v1/en/zh/" + encodeURIComponent(text);
-        let r;
+      /** @param {string} url @param {string} networkFailMessage */
+      async function fetchWithTimeoutThrowing(url, networkFailMessage) {
         try {
-          r = await fetchWithTimeout(url, 45000);
+          return await fetchWithTimeout(url, 45000);
         } catch (e) {
           const m = e instanceof Error ? e.message : String(e);
           if (m.includes("aborted") || m.includes("AbortError")) throw new Error("请求超时，请检查网络");
           throw new Error(
-            m.includes("Failed to fetch") || m.includes("NetworkError")
-              ? "无法连接翻译服务（若用本地文件打开页面，请改用 http:// 访问或检查网络/CORS）"
-              : m
+            m.includes("Failed to fetch") || m.includes("NetworkError") ? networkFailMessage : m
           );
         }
+      }
+
+      /** @param {string} text */
+      async function translateWithLingvaEnZh(text) {
+        const url = "https://lingva.ml/api/v1/en/zh/" + encodeURIComponent(text);
+        const r = await fetchWithTimeoutThrowing(
+          url,
+          "无法连接翻译服务（若用本地文件打开页面，请改用 http:// 访问或检查网络/CORS）"
+        );
         if (!r.ok) throw new Error("Lingva HTTP " + r.status);
         const data = await r.json();
         const out = data.translation;
@@ -2128,18 +5902,10 @@
           encodeURIComponent(text) +
           "&langpair=" +
           encodeURIComponent(langpair);
-        let r;
-        try {
-          r = await fetchWithTimeout(url, 45000);
-        } catch (e) {
-          const m = e instanceof Error ? e.message : String(e);
-          if (m.includes("aborted") || m.includes("AbortError")) throw new Error("请求超时，请检查网络");
-          throw new Error(
-            m.includes("Failed to fetch") || m.includes("NetworkError")
-              ? "无法连接 MyMemory（网络或本地文件打开限制）"
-              : m
-          );
-        }
+        const r = await fetchWithTimeoutThrowing(
+          url,
+          "无法连接 MyMemory（网络或本地文件打开限制）"
+        );
         if (!r.ok) throw new Error("MyMemory 网络错误 " + r.status);
         const data = await r.json();
         if (data.responseStatus !== 200) {
@@ -2215,41 +5981,41 @@
         return result;
       }
 
-      /** 优先 Lingva（通常更稳定），失败再试 MyMemory 并带一次短延迟重试 */
-      /** @param {string} raw */
-      async function translateEnToZhOneLine(raw) {
-        const text = raw.trim();
-        if (!text) return "";
-        try {
-          if (text.length <= LINGVA_MAX_CHARS) {
-            return await translateWithLingvaEnZh(text);
-          }
-        } catch {
-          /* fall through to MyMemory */
+      /**
+       * 优先 Lingva，失败再 MyMemory 并短延迟重试一次。
+       * @param {string} text
+       * @param {number} retryDelayMs
+       * @param {boolean} trimIfEmpty 为 true 时：trim 后为空则返回 ""
+       */
+      async function translateEnZhLingvaThenMyMemory(text, retryDelayMs, trimIfEmpty) {
+        let t = text;
+        if (trimIfEmpty) {
+          t = text.trim();
+          if (!t) return "";
         }
-        try {
-          return await translateWithMyMemory(text, LANGPAIR_EN_ZH);
-        } catch (e1) {
-          await sleep(650);
-          return await translateWithMyMemory(text, LANGPAIR_EN_ZH);
-        }
-      }
-
-      /** @param {string} block */
-      async function translateBlockEnZh(block) {
-        if (block.length <= LINGVA_MAX_CHARS) {
+        if (t.length <= LINGVA_MAX_CHARS) {
           try {
-            return await translateWithLingvaEnZh(block);
+            return await translateWithLingvaEnZh(t);
           } catch {
             /* fall through */
           }
         }
         try {
-          return await translateWithMyMemory(block, LANGPAIR_EN_ZH);
+          return await translateWithMyMemory(t, LANGPAIR_EN_ZH);
         } catch {
-          await sleep(600);
-          return await translateWithMyMemory(block, LANGPAIR_EN_ZH);
+          await sleep(retryDelayMs);
+          return await translateWithMyMemory(t, LANGPAIR_EN_ZH);
         }
+      }
+
+      /** @param {string} raw */
+      function translateEnToZhOneLine(raw) {
+        return translateEnZhLingvaThenMyMemory(raw, 650, true);
+      }
+
+      /** @param {string} block */
+      function translateBlockEnZh(block) {
+        return translateEnZhLingvaThenMyMemory(block, 600, false);
       }
 
       /** @param {WordList} list @returns {{ filled: number, total: number }} */
@@ -2315,9 +6081,403 @@
         return { filled, total: texts.length };
       }
 
+      if (composerPrompt) {
+        composerPrompt.value = loadComposerText();
+        composerSavedSelection = {
+          start: composerPrompt.selectionStart,
+          end: composerPrompt.selectionEnd,
+        };
+        document.addEventListener("selectionchange", () => {
+          if (document.activeElement !== composerPrompt) return;
+          composerSavedSelection = {
+            start: composerPrompt.selectionStart,
+            end: composerPrompt.selectionEnd,
+          };
+          syncComposerTransPreviewActive();
+        });
+
+        window.addEventListener(
+          "keydown",
+          (e) => {
+            if (e.code === "AltLeft" || e.code === "AltRight") composerPhysicalAltKeyDepth += 1;
+          },
+          { capture: true }
+        );
+        window.addEventListener(
+          "keyup",
+          (e) => {
+            if (e.code === "AltLeft" || e.code === "AltRight") {
+              composerPhysicalAltKeyDepth = Math.max(0, composerPhysicalAltKeyDepth - 1);
+            }
+          },
+          { capture: true }
+        );
+        window.addEventListener("blur", () => {
+          composerPhysicalAltKeyDepth = 0;
+        });
+
+        window.addEventListener(
+          "beforeinput",
+          (e) => {
+            if (e.target !== composerPrompt) return;
+            if (composerUndoRedoInternal) return;
+            if (composerBeforeInputIsAltTextInsertion(e)) {
+              e.preventDefault();
+              e.stopPropagation();
+              return;
+            }
+            composerUndoStack.push(composerPrompt.value);
+            composerRedoStack.length = 0;
+            if (composerUndoStack.length > COMPOSER_UNDO_MAX) composerUndoStack.shift();
+          },
+          { capture: true }
+        );
+        composerPrompt.addEventListener("focus", () => {
+          syncComposerTransPreviewActive();
+        });
+        composerPrompt.addEventListener("click", () => {
+          requestAnimationFrame(() => syncComposerTransPreviewActive());
+        });
+        composerPrompt.addEventListener("input", () => {
+          saveComposerText();
+          requestAnimationFrame(() => {
+            renderComposerTransPreview();
+            adjustComposerHeight();
+          });
+        });
+        if (composerTransPreview) {
+          composerTransPreview.addEventListener("mousedown", (e) => {
+            const el = e.target;
+            const chip = el instanceof Element ? el.closest(".composer-trans-preview-chip") : null;
+            if (!chip || !composerPrompt) return;
+            if (e.button === 1) {
+              e.preventDefault();
+              e.stopPropagation();
+              const line = Number(chip.getAttribute("data-line"));
+              const seg = Number(chip.getAttribute("data-seg"));
+              if (Number.isNaN(line) || Number.isNaN(seg)) return;
+              deleteComposerSegmentAtLineSeg(line, seg);
+              return;
+            }
+            if (e.metaKey || e.ctrlKey) {
+              e.preventDefault();
+            }
+          });
+          composerTransPreview.addEventListener("click", (e) => {
+            const el = e.target;
+            const chip = el instanceof Element ? el.closest(".composer-trans-preview-chip") : null;
+            if (!chip || !composerPrompt) return;
+            const line = Number(chip.getAttribute("data-line"));
+            const seg = Number(chip.getAttribute("data-seg"));
+            if (Number.isNaN(line) || Number.isNaN(seg)) return;
+            if (e.metaKey || e.ctrlKey) {
+              e.preventDefault();
+              deleteComposerSegmentAtLineSeg(line, seg);
+              return;
+            }
+            e.preventDefault();
+            const off = globalOffsetBeforeCommaAfterSegment(composerPrompt.value, line, seg);
+            composerPrompt.focus();
+            composerPrompt.setSelectionRange(off, off);
+            syncComposerTransPreviewActive();
+          });
+        }
+        composerPrompt.addEventListener(
+          "keypress",
+          (e) => {
+            if (composerUndoRedoInternal) return;
+            if (e.target !== composerPrompt) return;
+            if (composerKeyEventHasAltOnlyModifier(e)) {
+              e.preventDefault();
+              e.stopImmediatePropagation();
+            }
+          },
+          { capture: true }
+        );
+        composerPrompt.addEventListener(
+          "keydown",
+          (e) => {
+            if (e.target !== composerPrompt) return;
+            if ((e.metaKey || e.ctrlKey) && e.key === "z") {
+              if (e.shiftKey) {
+                if (composerRedoStack.length === 0) return;
+                e.preventDefault();
+                composerRedo();
+              } else {
+                if (composerUndoStack.length === 0) return;
+                e.preventDefault();
+                composerUndo();
+              }
+              return;
+            }
+            if (!composerKeyEventHasAltOnlyModifier(e)) return;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (e.code === "KeyX" || e.key === "x" || e.key === "X") {
+              deleteComposerWordAtCursor();
+              return;
+            }
+            if (e.code === "KeyB" || e.key === "b" || e.key === "B") {
+              insertAtComposerCursor("BREAK");
+              return;
+            }
+            if (e.code === "KeyL" || e.key === "l" || e.key === "L") {
+              adjustComposerWeightAtCursor(0.1);
+              return;
+            }
+            if (e.code === "KeyJ" || e.key === "j" || e.key === "J") {
+              adjustComposerWeightAtCursor(-0.1);
+              return;
+            }
+            if (e.code === "KeyK" || e.key === "k" || e.key === "K") {
+              adjustComposerWeightAtCursor(0);
+              return;
+            }
+            if (e.code === "Equal" || e.code === "NumpadEqual") {
+              addComposerPromptToActiveListHead();
+              return;
+            }
+          },
+          { capture: true }
+        );
+        window.addEventListener("resize", () => {
+          renderComposerTransPreview();
+          adjustComposerHeight();
+        });
+        requestAnimationFrame(() => {
+          renderComposerTransPreview();
+          adjustComposerHeight();
+        });
+      }
+      if (btnSettings && settingsPopover) {
+        btnSettings.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setSettingsOpen(settingsPopover.hidden);
+        });
+      }
+      const btnSettingsClose = document.getElementById("btnSettingsClose");
+      if (btnSettingsClose) {
+        btnSettingsClose.addEventListener("click", () => setSettingsOpen(false));
+      }
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.key !== "Escape") return;
+          if (!settingsPopover || settingsPopover.hidden) return;
+          e.preventDefault();
+          setSettingsOpen(false);
+        },
+        true
+      );
+
+      document.querySelectorAll('input[name="settingQuickBarTrans"]').forEach((node) => {
+        node.addEventListener("change", () => {
+          const input = /** @type {HTMLInputElement} */ (node);
+          if (!input.checked) return;
+          const v = input.value;
+          if (v === "word" || v === "tr" || v === "both") {
+            quickBarTransMode = v;
+            saveQuickBarTransMode(quickBarTransMode);
+            render();
+          }
+        });
+      });
+      if (settingComposerInputTransEl) {
+        settingComposerInputTransEl.addEventListener("change", () => {
+          showComposerInputTranslations = settingComposerInputTransEl.checked;
+          saveComposerInputShowTranslations(showComposerInputTranslations);
+          render();
+        });
+      }
+      if (settingComposerMonospaceEl) {
+        settingComposerMonospaceEl.addEventListener("change", () => {
+          composerInputMonospace = settingComposerMonospaceEl.checked;
+          saveComposerMonospace(composerInputMonospace);
+          applyComposerMonospaceFont();
+          adjustComposerHeight();
+        });
+      }
+      if (settingComposerFontSizeEl instanceof HTMLInputElement && settingComposerFontSizeEl.type === "range") {
+        const onFontSizeSlider = () => {
+          const v = settingComposerFontSizeEl.valueAsNumber;
+          if (!Number.isFinite(v)) return;
+          composerFontSizeRem = Math.round(v * 100) / 100;
+          composerFontSizeRem = Math.min(
+            COMPOSER_FONT_SIZE_MAX,
+            Math.max(COMPOSER_FONT_SIZE_MIN, composerFontSizeRem)
+          );
+          saveComposerFontSize(composerFontSizeRem);
+          updateComposerFontSizeReadout();
+          applyComposerFontSize();
+          adjustComposerHeight();
+        };
+        settingComposerFontSizeEl.addEventListener("input", onFontSizeSlider);
+      }
+      if (settingComposerWorkspaceFullWidthEl) {
+        settingComposerWorkspaceFullWidthEl.addEventListener("change", () => {
+          composerWorkspaceFullWidth = settingComposerWorkspaceFullWidthEl.checked;
+          saveComposerWorkspaceFullWidth(composerWorkspaceFullWidth);
+          applyComposerWorkspaceFullWidth();
+          adjustComposerHeight();
+        });
+      }
+      const settingQuickBarPageLoopEl = document.getElementById("settingQuickBarPageLoop");
+      if (settingQuickBarPageLoopEl) {
+        settingQuickBarPageLoopEl.addEventListener("change", () => {
+          quickBarPageLoopEnabled = settingQuickBarPageLoopEl.checked;
+          saveQuickBarPageLoop(quickBarPageLoopEnabled);
+        });
+      }
+      const settingQuickBarListTitlesInlineEl = document.getElementById("settingQuickBarListTitlesInline");
+      if (settingQuickBarListTitlesInlineEl) {
+        settingQuickBarListTitlesInlineEl.addEventListener("change", () => {
+          quickBarListTitlesInline = settingQuickBarListTitlesInlineEl.checked;
+          saveQuickBarListTitlesInline(quickBarListTitlesInline);
+          render();
+        });
+      }
+
+      /** @param {EventTarget | null} el */
+      function isTypingFocusTarget(el) {
+        if (!el || !(el instanceof HTMLElement)) return false;
+        const tag = el.tagName;
+        if (tag === "TEXTAREA" || tag === "INPUT" || tag === "SELECT") return true;
+        if (el.isContentEditable) return true;
+        return false;
+      }
+
+      const quickbarPageSelectEl = document.getElementById("quickbarPageSelect");
+      if (quickbarPageSelectEl) {
+        quickbarPageSelectEl.addEventListener("change", () => {
+          const list = getActiveList();
+          if (!list) return;
+          list.quickBarPageId = quickbarPageSelectEl.value || null;
+          persist();
+          renderQuickBar();
+        });
+      }
+      const listDefaultParagraphEl = document.getElementById("listDefaultParagraph");
+      if (listDefaultParagraphEl) {
+        listDefaultParagraphEl.addEventListener("change", () => {
+          const list = getActiveList();
+          if (!list) return;
+          const v = listDefaultParagraphEl.value;
+          list.defaultParagraphIndex = v === "-1" ? -1 : parseInt(v, 10) || -1;
+          persist();
+        });
+      }
+
+      document.getElementById("settingsPageAddBtn")?.addEventListener("click", () => {
+        quickBarPages.push({ id: qpUid(), name: "分页 " + (quickBarPages.length + 1) });
+        saveQuickBarPagesToStorage(quickBarPages);
+        renderSettingsQuickBarPagesList();
+        render();
+      });
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.repeat) return;
+          if (settingsPopover && !settingsPopover.hidden) return;
+          if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+          if (isTypingFocusTarget(document.activeElement)) return;
+          const k = e.key;
+          if (k === "1" || k === "2" || k === "3" || k === "4" || k === "5" || k === "6" || k === "7" || k === "8" || k === "9") {
+            const idx = parseInt(k, 10) - 1;
+            if (idx < quickBarPages.length) {
+              e.preventDefault();
+              goToQuickBarPageByIndex(idx);
+            }
+            return;
+          }
+          if (k === "0") {
+            if (quickBarPages.length > 9) {
+              e.preventDefault();
+              goToQuickBarPageByIndex(9);
+            }
+          }
+        },
+        true
+      );
+
+      if (composerField) {
+        composerField.addEventListener("mousedown", (e) => {
+          if (e.button !== 1) return;
+          e.preventDefault();
+          copyComposerToClipboard();
+        });
+      }
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.repeat) return;
+          if (!e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+          if (e.code === "KeyT") {
+            e.preventDefault();
+            e.stopPropagation();
+            showComposerInputTranslations = !showComposerInputTranslations;
+            saveComposerInputShowTranslations(showComposerInputTranslations);
+            render();
+            return;
+          }
+          if (e.code === "KeyP") {
+            e.preventDefault();
+            e.stopPropagation();
+            composerWorkspaceFullWidth = !composerWorkspaceFullWidth;
+            saveComposerWorkspaceFullWidth(composerWorkspaceFullWidth);
+            applyComposerWorkspaceFullWidth();
+            if (settingComposerWorkspaceFullWidthEl instanceof HTMLInputElement) {
+              settingComposerWorkspaceFullWidthEl.checked = composerWorkspaceFullWidth;
+            }
+            adjustComposerHeight();
+            return;
+          }
+          if (e.code === "KeyC") {
+            e.preventDefault();
+            e.stopPropagation();
+            copyComposerToClipboard();
+            return;
+          }
+          if (e.code === "KeyM") {
+            if (settingsPopover && !settingsPopover.hidden) return;
+            e.preventDefault();
+            e.stopPropagation();
+            appScreen = appScreen === "workstation" ? "dictionary" : "workstation";
+            saveAppScreen(appScreen);
+            applyAppScreen(appScreen);
+            if (appScreen === "dictionary") {
+              if (lastQuickBarChipListId != null && lists.some((l) => l.id === lastQuickBarChipListId)) {
+                activeId = lastQuickBarChipListId;
+              }
+              render();
+            }
+            return;
+          }
+        },
+        true
+      );
+
+      document.addEventListener(
+        "keydown",
+        (e) => {
+          if (e.metaKey || e.ctrlKey) document.body.classList.add("composer-trans-delete-hint");
+        },
+        true
+      );
+      document.addEventListener(
+        "keyup",
+        (e) => {
+          if (!e.metaKey && !e.ctrlKey) document.body.classList.remove("composer-trans-delete-hint");
+        },
+        true
+      );
+      window.addEventListener("blur", () => {
+        document.body.classList.remove("composer-trans-delete-hint");
+      });
       if (btnTranslateAll) {
         btnTranslateAll.addEventListener("click", async () => {
-          const list = lists.find((l) => l.id === activeId);
+          const list = getActiveList();
           if (!list) {
             showToast("请先在左侧选择一个列表");
             return;
@@ -2358,6 +6518,49 @@
         });
       }
 
+      /** 部分环境下仅靠 e.metaKey 不可靠，配合物理修饰键计数（用于快捷栏 ⌘ 悬停「↗wiki」提示） */
+      let composerMetaCtrlKeyDepth = 0;
+      function syncComposerWikiModifierClass(e) {
+        if (
+          e.code === "MetaLeft" ||
+          e.code === "MetaRight" ||
+          e.code === "ControlLeft" ||
+          e.code === "ControlRight"
+        ) {
+          if (e.type === "keydown") composerMetaCtrlKeyDepth += 1;
+          else composerMetaCtrlKeyDepth = Math.max(0, composerMetaCtrlKeyDepth - 1);
+        }
+        const on =
+          e.metaKey ||
+          e.ctrlKey ||
+          (typeof e.getModifierState === "function" &&
+            (e.getModifierState("Meta") || e.getModifierState("Control"))) ||
+          composerMetaCtrlKeyDepth > 0;
+        if (on) {
+          document.body.classList.add("composer-wiki-modifier");
+        } else {
+          document.body.classList.remove("composer-wiki-modifier");
+          hideQuickChipWikiHint();
+        }
+      }
+      document.addEventListener("keydown", syncComposerWikiModifierClass, true);
+      document.addEventListener("keyup", syncComposerWikiModifierClass, true);
+      window.addEventListener("blur", () => {
+        composerMetaCtrlKeyDepth = 0;
+        document.body.classList.remove("composer-wiki-modifier");
+        hideQuickChipWikiHint();
+      });
+
+      document.addEventListener(
+        "contextmenu",
+        (e) => {
+          e.preventDefault();
+        },
+        true
+      );
+
+      bindQuickColWheelPageSwitch();
+      bindQuickBarHoverTitle();
       render();
     })();
   </script>
