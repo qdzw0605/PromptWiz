@@ -28,6 +28,8 @@
       --accent-dim: #4a6fb3;
       --danger: #e06c75;
       --btn-ghost-hover-bg: #252a38;
+      /** 译文对照区 chip 悬停底（暗色与 ghost 一致） */
+      --composer-trans-chip-hover-bg: var(--btn-ghost-hover-bg);
       --words-container-tint: rgba(0, 0, 0, 0.18);
       --word-input-focus-bg: rgba(0, 0, 0, 0.25);
       --btn-primary-fg: #0a0c10;
@@ -49,6 +51,8 @@
       --btn-primary-fg: #ffffff;
       --danger: #c42d3a;
       --btn-ghost-hover-bg: #dde3f0;
+      /** 日间译文 chip 悬停：介于 ghost(#dde3f0) 与较深(#c4d0e8) 之间 */
+      --composer-trans-chip-hover-bg: #d2d9ea;
       --words-container-tint: rgba(0, 0, 0, 0.06);
       --word-input-focus-bg: rgba(0, 0, 0, 0.08);
       /* Material Green 800 — 日间译文，易读不刺眼 */
@@ -67,6 +71,7 @@
         --accent-dim: #1e40af;
         --danger: #c42d3a;
         --btn-ghost-hover-bg: #dde3f0;
+        --composer-trans-chip-hover-bg: #d2d9ea;
         --words-container-tint: rgba(0, 0, 0, 0.06);
         --word-input-focus-bg: rgba(0, 0, 0, 0.08);
         --btn-primary-fg: #ffffff;
@@ -140,14 +145,18 @@
     .header-toolbar-tools {
       display: inline-flex;
       align-items: center;
-      gap: 0.12rem;
+      gap: 0.08rem;
       flex-shrink: 0;
+    }
+
+    .header-toolbar-tools[hidden] {
+      display: none !important;
     }
 
     .header-actions {
       display: inline-flex;
       align-items: center;
-      gap: 0.22rem;
+      gap: 0.12rem;
       flex-shrink: 0;
     }
 
@@ -174,13 +183,102 @@
       outline-offset: 2px;
     }
 
-    header h1 {
+    /** 顶栏三键：低对比，尺寸与 .btn-theme 一致 */
+    header .btn-theme {
+      border: 1px solid color-mix(in srgb, var(--border) 48%, transparent);
+      background: color-mix(in srgb, var(--surface2) 18%, transparent);
+      opacity: 0.72;
+    }
+
+    header .btn-theme:hover {
+      opacity: 0.92;
+      border-color: color-mix(in srgb, var(--border) 78%, transparent);
+      background: color-mix(in srgb, var(--btn-ghost-hover-bg) 32%, transparent);
+    }
+
+    header .btn-theme:focus-visible {
+      outline: 1px solid color-mix(in srgb, var(--accent-dim) 42%, transparent);
+      outline-offset: 2px;
+    }
+
+    header h1,
+    .header-title-dict {
       margin: 0;
       font-size: 1.08rem;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.2;
       flex-shrink: 0;
+    }
+
+    .header-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      flex-wrap: nowrap;
+      min-width: 0;
+    }
+
+    .header-title-row[hidden] {
+      display: none !important;
+    }
+
+    .header-brand-title-btn {
+      margin: 0;
+      padding: 0;
+      border: none;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-size: 1.08rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .header-brand-title-btn:focus-visible {
+      outline: 2px solid var(--accent-dim);
+      outline-offset: 2px;
+    }
+
+    .composer-slot-grid {
+      display: inline-grid;
+      grid-template-columns: repeat(3, 5px);
+      grid-auto-rows: 5px;
+      gap: 1px;
+      flex-shrink: 0;
+      align-items: center;
+    }
+
+    .composer-slot-cell {
+      margin: 0;
+      padding: 0;
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      min-height: 5px;
+      border: none;
+      border-radius: 0;
+      background: var(--border);
+      cursor: pointer;
+      font-size: 0;
+      line-height: 0;
+      color: transparent;
+    }
+
+    .composer-slot-cell:hover {
+      filter: brightness(1.12);
+    }
+
+    .composer-slot-cell.is-active {
+      background: color-mix(in srgb, var(--accent) 42%, var(--border));
+    }
+
+    .composer-slot-cell:focus-visible {
+      outline: 1px solid var(--accent-dim);
+      outline-offset: 1px;
     }
 
     header p {
@@ -975,6 +1073,135 @@
       margin: 0;
     }
 
+    .editor-title-quickbar-wrap {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.2rem;
+      min-width: 0;
+      max-width: min(32rem, 100%);
+      font-size: 0.68rem;
+      font-weight: 500;
+      line-height: 1.25;
+      opacity: 0.78;
+    }
+
+    .editor-title-quickbar-wrap:hover {
+      opacity: 0.95;
+    }
+
+    .quickbar-pages-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.45rem;
+      min-width: 0;
+    }
+
+    .quickbar-pages-toggle {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0.1rem 0.28rem;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.2;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .quickbar-pages-toggle:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--surface2);
+    }
+
+    .quickbar-pages-toggle:focus-visible {
+      outline: 2px solid var(--accent-dim);
+      outline-offset: 1px;
+    }
+
+    .quickbar-pages-summary {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-size: 0.64rem;
+      font-weight: 500;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .quickbar-pages-clear {
+      flex: 0 0 auto;
+      margin: 0;
+      padding: 0.08rem 0.32rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.62rem;
+      font-weight: 500;
+      line-height: 1.2;
+      cursor: pointer;
+    }
+
+    .quickbar-pages-clear:hover:not(:disabled) {
+      color: var(--text);
+      background: var(--btn-ghost-hover-bg);
+    }
+
+    .quickbar-pages-clear:disabled {
+      opacity: 0.38;
+      cursor: default;
+    }
+
+    .quickbar-pages-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      padding: 0.22rem 0.32rem 0.28rem;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface2);
+      max-height: 7rem;
+      overflow: auto;
+    }
+
+    .quickbar-pages-panel[hidden] {
+      display: none !important;
+    }
+
+    .editor-title-quickbar-pages-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.2rem 0.55rem;
+    }
+
+    .quickbar-page-checkbox {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18rem;
+      margin: 0;
+      white-space: nowrap;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .quickbar-page-checkbox input {
+      margin: 0;
+      flex-shrink: 0;
+    }
+
     .editor-title-quickbar-select {
       flex: 0 1 auto;
       max-width: 7rem;
@@ -1340,6 +1567,85 @@
       margin-bottom: 0;
     }
 
+    .settings-quickbar-click-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .settings-quickbar-click-table th,
+    .settings-quickbar-click-table td {
+      padding: 0.32rem 0.45rem;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .settings-quickbar-click-table th:last-child,
+    .settings-quickbar-click-table td:last-child {
+      width: 58%;
+    }
+
+    .settings-quickbar-click-table select.setting-quickbar-combo {
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      font: inherit;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.4rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .settings-click-actions-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .settings-click-actions-tabs {
+      display: inline-flex;
+      gap: 0.2rem;
+      padding: 0.12rem;
+      border-radius: 6px;
+      background: var(--surface2);
+      border: 1px solid var(--border);
+    }
+
+    .settings-click-actions-tabs button {
+      margin: 0;
+      padding: 0.28rem 0.55rem;
+      border: none;
+      border-radius: 4px;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      line-height: 1.2;
+    }
+
+    .settings-click-actions-tabs button[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    }
+
+    .settings-click-actions-tabs button:focus-visible {
+      outline: 2px solid var(--accent-dim);
+      outline-offset: 1px;
+    }
+
+    .settings-click-actions-panel[hidden] {
+      display: none !important;
+    }
+
     .settings-page-list {
       list-style: none;
       margin: 0;
@@ -1351,12 +1657,31 @@
 
     .settings-page-row {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 0.4rem;
       padding: 0.35rem 0.45rem;
       border: 1px solid var(--border);
       border-radius: 6px;
       background: var(--surface2);
+    }
+
+    .settings-page-title-risky {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      flex: 1 1 12rem;
+      min-width: 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.25;
+    }
+
+    .settings-page-title-risky input {
+      flex-shrink: 0;
+      margin: 0;
     }
 
     .settings-page-name-input {
@@ -1447,8 +1772,110 @@
     .composer-row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 0.5rem 0.48rem;
+      gap: 0.35rem 0.48rem;
       align-items: start;
+    }
+
+    /** 顶栏标题后：短轨道、低对比，不占独立行；默认仅显示小圆点，展开后才见滑条 */
+    .composer-split-inline {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+      margin-left: 0.28rem;
+      padding: 0.12rem 0;
+      opacity: 0.42;
+      transition: opacity 0.12s ease;
+    }
+
+    .composer-split-inline[hidden] {
+      display: none !important;
+    }
+
+    .composer-split-inline:hover,
+    .composer-split-inline:focus-within {
+      opacity: 0.88;
+    }
+
+    .composer-split-reveal {
+      display: none;
+      margin: 0;
+      padding: 0;
+      width: 5px;
+      height: 5px;
+      min-width: 5px;
+      min-height: 5px;
+      border: none;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      flex-shrink: 0;
+      box-sizing: border-box;
+    }
+
+    .composer-split-reveal:hover {
+      filter: brightness(1.12);
+    }
+
+    .composer-split-reveal:focus-visible {
+      outline: 1px solid var(--accent-dim);
+      outline-offset: 2px;
+    }
+
+    .composer-split-inline--collapsed .composer-split-reveal {
+      display: block;
+    }
+
+    .composer-split-inline--collapsed .composer-split-track {
+      display: none;
+    }
+
+    .composer-split-inline:not(.composer-split-inline--collapsed) .composer-split-reveal {
+      display: none;
+    }
+
+    .composer-split-track {
+      position: relative;
+      width: 3rem;
+      height: 0.14rem;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--muted) 38%, var(--surface2));
+      border: none;
+      cursor: col-resize;
+      touch-action: none;
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .composer-split-track:focus-visible {
+      outline: 1px solid color-mix(in srgb, var(--accent-dim) 55%, transparent);
+      outline-offset: 3px;
+    }
+
+    .composer-split-handle {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 0.38rem;
+      height: 0.38rem;
+      margin: 0;
+      padding: 0;
+      border: 1px solid color-mix(in srgb, var(--border) 70%, transparent);
+      border-radius: 50%;
+      background: color-mix(in srgb, var(--surface) 92%, var(--muted));
+      box-shadow: none;
+      cursor: col-resize;
+      z-index: 2;
+    }
+
+    .composer-split-handle:hover {
+      border-color: color-mix(in srgb, var(--accent-dim) 45%, var(--border));
+      background: var(--surface);
+    }
+
+    .composer-split-handle:active {
+      outline: none;
     }
 
     /**
@@ -1461,17 +1888,15 @@
       padding-right: max(0.14rem, env(safe-area-inset-right, 0px));
     }
 
-    html[data-workstation-full-width="on"] .composer-row {
-      grid-template-columns: minmax(0, 1.88fr) minmax(0, 1fr);
-    }
-
     .composer-col {
+      grid-column: 1;
       min-width: 0;
       display: flex;
       flex-direction: column;
     }
 
     .quick-col {
+      grid-column: 2;
       position: relative;
       min-width: 0;
       display: flex;
@@ -1523,6 +1948,9 @@
       line-height: 1.25;
       max-width: 100%;
       text-align: center;
+      /* 父级 .quick-bar-page-head 为不挡下层交互设为 pointer-events:none；标题本身需可点击 */
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .quick-bar-inner {
@@ -1635,7 +2063,7 @@
 
     .composer-trans-preview-chip:hover {
       color: var(--text);
-      background: var(--btn-ghost-hover-bg);
+      background: var(--composer-trans-chip-hover-bg);
     }
 
     .composer-trans-preview-chip.is-active {
@@ -1644,15 +2072,18 @@
 
     .composer-trans-preview-chip.is-active:hover {
       color: var(--accent);
-      background: var(--btn-ghost-hover-bg);
+      background: var(--composer-trans-chip-hover-bg);
     }
 
-    /** 按住 ⌘/Ctrl 悬停译文：提示将删除 */
-    body.composer-trans-delete-hint .composer-trans-preview .composer-trans-preview-chip:hover {
-      text-decoration: line-through;
-      text-decoration-color: var(--muted);
-      color: var(--muted);
-      background: transparent;
+    /** 右侧快捷词悬停时，译文区对应逗号段呈现与 .composer-trans-preview-chip:hover 相同的效果 */
+    .composer-trans-preview-chip.is-quick-hover {
+      color: var(--text);
+      background: var(--composer-trans-chip-hover-bg);
+    }
+
+    .composer-trans-preview-chip.is-quick-hover:hover {
+      color: var(--text);
+      background: var(--composer-trans-chip-hover-bg);
     }
 
     .composer-trans-preview-empty {
@@ -1693,9 +2124,11 @@
     }
 
     .quick-bar-block + .quick-bar-block {
-      margin-top: 0.35rem;
-      padding-top: 0.35rem;
+      margin-top: 0.16rem;
+      padding-top: 0.16rem;
       border-top: 1px solid var(--border);
+      /* 比 --border 更浅；不支持 color-mix 时仍用上一行 */
+      border-top-color: color-mix(in srgb, var(--border) 38%, var(--bg));
     }
 
     .quick-bar-list-title-row {
@@ -1708,9 +2141,17 @@
       color: var(--muted);
       opacity: 0.85;
       line-height: 1.25;
+    }
+
+    /** 仅文字区域可点，整行宽高与省略规则与原先一致 */
+    .quick-bar-list-title-row .quick-bar-list-title-hit {
+      display: inline-block;
+      max-width: 100%;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      vertical-align: top;
+      cursor: pointer;
     }
 
     .quick-bar-chips {
@@ -1757,6 +2198,43 @@
       background: var(--btn-ghost-hover-bg);
     }
 
+    /** 组装栏中已出现该词条时点亮胶囊（与词干/单行词组匹配规则一致） */
+    .quick-chip.quick-chip--in-composer {
+      border-color: var(--accent-dim);
+      background: var(--surface2);
+      box-shadow: 0 0 0 1px var(--accent-dim), 0 0 0 3px rgba(108, 156, 255, 0.22);
+    }
+
+    .quick-chip.quick-chip--in-composer:hover {
+      border-color: var(--accent);
+      background: var(--btn-ghost-hover-bg);
+      box-shadow: 0 0 0 1px var(--accent-dim), 0 0 0 3px rgba(108, 156, 255, 0.3);
+    }
+
+    /** 快捷栏「其他」：仅胶囊内文字为蓝色（边线/底与普通快捷词一致；译文行不再用绿色） */
+    .quick-chip.quick-chip--other,
+    .quick-chip.quick-chip--other .quick-chip-word {
+      color: #7eb8ff;
+    }
+
+    .quick-chip.quick-chip--other .quick-chip-tr {
+      color: #7eb8ff;
+    }
+
+    html[data-color-mode="light"] .quick-chip.quick-chip--other,
+    html[data-color-mode="light"] .quick-chip.quick-chip--other .quick-chip-word,
+    html[data-color-mode="light"] .quick-chip.quick-chip--other .quick-chip-tr {
+      color: #1565c0;
+    }
+
+    @media (prefers-color-scheme: light) {
+      html[data-color-mode="auto"] .quick-chip.quick-chip--other,
+      html[data-color-mode="auto"] .quick-chip.quick-chip--other .quick-chip-word,
+      html[data-color-mode="auto"] .quick-chip.quick-chip--other .quick-chip-tr {
+        color: #1565c0;
+      }
+    }
+
     .quick-chip:focus-visible {
       outline: 2px solid var(--accent-dim);
       outline-offset: 1px;
@@ -1782,23 +2260,6 @@
 
     .quick-chip-hover-tooltip.quick-chip-hover-tooltip--tr {
       color: var(--translation-fg);
-    }
-
-    .quick-chip-wiki-hint {
-      position: fixed;
-      z-index: 10051;
-      padding: 0.2rem 0.45rem;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      color: var(--muted);
-      font: inherit;
-      font-size: 0.72rem;
-      font-weight: 600;
-      line-height: 1.2;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.16);
-      pointer-events: none;
-      white-space: nowrap;
     }
 
     .list-nav-item-inner {
@@ -1840,11 +2301,48 @@
     <header>
       <div class="header-top">
         <div class="header-copy">
-          <div class="header-toolbar-tools">
+          <div class="header-toolbar-tools" id="headerToolbarTools">
             <button type="button" class="btn-theme" id="btnSettings" aria-label="设置" aria-expanded="false" aria-controls="settingsPopover" aria-haspopup="dialog" title="设置">⚙️</button>
             <button type="button" class="btn-theme" id="btnThemeCycle" aria-label="切换外观：自动、日间、夜间">🌓</button>
           </div>
-          <h1 id="appTitle">PromptWiz</h1>
+          <div class="header-title-row" id="headerTitleRow">
+            <button type="button" class="header-brand-title-btn" id="btnComposerDefaultSlot" aria-label="组装栏第 1 页（默认）" title="第 1 页">PromptWiz</button>
+            <div class="composer-slot-grid" id="composerSlotGrid" role="toolbar" aria-label="组装栏第 2–10 页">
+              <button type="button" class="composer-slot-cell" data-composer-slot="1" aria-label="第 2 页" title="第 2 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="2" aria-label="第 3 页" title="第 3 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="3" aria-label="第 4 页" title="第 4 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="4" aria-label="第 5 页" title="第 5 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="5" aria-label="第 6 页" title="第 6 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="6" aria-label="第 7 页" title="第 7 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="7" aria-label="第 8 页" title="第 8 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="8" aria-label="第 9 页" title="第 9 页"></button>
+              <button type="button" class="composer-slot-cell" data-composer-slot="9" aria-label="第 10 页" title="第 10 页"></button>
+            </div>
+          </div>
+          <h1 class="header-title-dict" id="appTitleDictionary" hidden>Dictionary</h1>
+          <div class="composer-split-inline composer-split-inline--collapsed" id="composerSplitWrap" hidden>
+            <button
+              type="button"
+              class="composer-split-reveal"
+              id="composerSplitReveal"
+              aria-label="展开：调整输入区与快捷栏宽度"
+              aria-expanded="false"
+              aria-controls="composerSplitTrack"
+              title="布局宽度"
+            ></button>
+            <div
+              class="composer-split-track"
+              id="composerSplitTrack"
+              role="slider"
+              tabindex="0"
+              aria-label="调整输入区与快捷栏宽度"
+              aria-valuemin="35"
+              aria-valuemax="65"
+              aria-valuenow="50"
+            >
+              <button type="button" class="composer-split-handle" id="composerSplitHandle" tabindex="-1" aria-hidden="true"></button>
+            </div>
+          </div>
         </div>
         <div class="header-actions">
           <button type="button" class="btn-theme" id="btnAppScreenToggle" aria-label="切换到词典" title="切换到词典">📘</button>
@@ -1897,7 +2395,12 @@
             <div class="editor-title-inline">
               <h2 class="editor-title-head">
                 <input type="text" class="rename-input" id="renameInput" maxlength="80" aria-label="列表标题" />
-                <select id="quickbarPageSelect" class="editor-title-quickbar-select" aria-label="快捷栏默认分页" title="快捷栏默认分页"></select>
+                <div
+                  id="quickbarPageSelect"
+                  class="editor-title-quickbar-wrap"
+                  aria-label="快捷栏分页（可多选）"
+                  title="勾选后该列表出现在对应快捷栏分页中，同一列表可加入多个分页"
+                ></div>
                 <select
                   id="listDefaultParagraph"
                   class="editor-title-quickbar-select editor-title-paragraph-select"
@@ -2004,6 +2507,12 @@
                   <span>组装栏使用等宽字体</span>
                 </label>
               </div>
+              <div class="settings-field settings-checkbox-row">
+                <label>
+                  <input type="checkbox" id="settingComposerDoubleSpaceComma" />
+                  <span>连续两次空格转为「, 」（逗号+空格；紧跟在逗号后的双空格不触发）</span>
+                </label>
+              </div>
               <div class="settings-field">
                 <div class="settings-font-size-row">
                   <label class="settings-field-label" for="settingComposerFontSize">组装栏字号</label>
@@ -2033,6 +2542,111 @@
                   <span>在快捷栏内显示各列表标题（每列表首行；关闭时仅在悬停词组时在左上角显示当前列表名）</span>
                 </label>
               </div>
+              <div class="settings-field">
+                <label class="settings-field-label" for="settingQuickBarOtherBlockPlacement">「其他」词组位置</label>
+                <select id="settingQuickBarOtherBlockPlacement" aria-label="未在任何快捷栏列表中出现的组装词显示位置">
+                  <option value="last">末页快捷栏底部</option>
+                  <option value="first">首页快捷栏底部</option>
+                  <option value="every">每一页快捷栏底部</option>
+                  <option value="none">不显示</option>
+                </select>
+                <p class="settings-hint" style="margin: 0.35rem 0 0">
+                  当组装栏中的逗号段词未出现在<strong>任何</strong>已勾选快捷栏分页的列表中时，在选定分页底部列出（胶囊为蓝色，且不重复「已在组装栏」高亮；词序为组装栏中<strong>出现先后</strong>）。
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-section" aria-labelledby="settingsHeadingClickActions">
+            <h3 id="settingsHeadingClickActions" class="settings-section-heading">快捷栏与译文栏点击</h3>
+            <div class="settings-panel">
+              <div class="settings-click-actions-head">
+                <p class="settings-hint" style="margin: 0; flex: 1 1 12rem">
+                  自定义各按键组合的行为（⌘ 含 Windows 下的 Ctrl）。可切换「快捷栏」「其他」「译文对照区」三套设置。
+                </p>
+                <div class="settings-click-actions-tabs" role="tablist" aria-label="点击行为设置分区">
+                  <button
+                    type="button"
+                    role="tab"
+                    id="settingsClickTabQuickBar"
+                    aria-selected="true"
+                    aria-controls="settingsClickPanelQuickBar"
+                  >
+                    快捷栏
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="settingsClickTabQuickBarOther"
+                    aria-selected="false"
+                    aria-controls="settingsClickPanelQuickBarOther"
+                  >
+                    其他
+                  </button>
+                  <button
+                    type="button"
+                    role="tab"
+                    id="settingsClickTabTrans"
+                    aria-selected="false"
+                    aria-controls="settingsClickPanelTrans"
+                  >
+                    译文栏
+                  </button>
+                </div>
+              </div>
+              <div
+                id="settingsClickPanelQuickBar"
+                class="settings-click-actions-panel"
+                role="tabpanel"
+                aria-labelledby="settingsClickTabQuickBar"
+              >
+                <table class="settings-quickbar-click-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">按键</th>
+                      <th scope="col">行为</th>
+                    </tr>
+                  </thead>
+                  <tbody id="settingsQuickBarClickActionsTbody"></tbody>
+                </table>
+              </div>
+              <div
+                id="settingsClickPanelQuickBarOther"
+                class="settings-click-actions-panel"
+                role="tabpanel"
+                aria-labelledby="settingsClickTabQuickBarOther"
+                hidden
+              >
+                <p class="settings-hint" style="margin: 0 0 0.5rem">
+                  仅作用于快捷栏底部蓝色「其他」词组（标题行与胶囊）；可与上方「快捷栏」配置不同，便于减少不需要的动作。
+                </p>
+                <table class="settings-quickbar-click-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">按键</th>
+                      <th scope="col">行为</th>
+                    </tr>
+                  </thead>
+                  <tbody id="settingsQuickBarOtherClickActionsTbody"></tbody>
+                </table>
+              </div>
+              <div
+                id="settingsClickPanelTrans"
+                class="settings-click-actions-panel"
+                role="tabpanel"
+                aria-labelledby="settingsClickTabTrans"
+                hidden
+              >
+                <table class="settings-quickbar-click-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">按键</th>
+                      <th scope="col">行为</th>
+                    </tr>
+                  </thead>
+                  <tbody id="settingsComposerTransClickActionsTbody"></tbody>
+                </table>
+              </div>
             </div>
           </section>
 
@@ -2043,16 +2657,18 @@
                 <dt>界面</dt>
                 <dd>Alt+M — 工作站 ↔ 词典</dd>
                 <dt>组装栏</dt>
-                <dd>Alt+点击快捷词 — 按该列表「默认段落」插入（词典标题栏可设；段落以双换行分隔）</dd>
+                <dd>快捷词点击行为见「快捷栏点击」；默认 Alt+左键为按默认段落插入</dd>
                 <dd>Alt+C、组装栏中键 — 复制当前组装内容</dd>
                 <dd>Alt+T — 开关栏内译文对照</dd>
+                <dd>Alt+E — 译文栏高亮：可多段轮替下一词（默认可在「译文栏」点击设置中改为其它按键）；词组行不参与</dd>
+                <dd>Alt+R — 同上，随机替换</dd>
                 <dd>Alt+P — 开关「工作站横向铺满视窗」</dd>
                 <dd>Alt+X — 删除光标处一词；有选区时删除选区内各逗号段</dd>
                 <dd>Alt+B — 插入 BREAK</dd>
                 <dd>Alt+L — 权重 +0.1；Alt+J — −0.1；Alt+K — 权重归 1</dd>
                 <dt>快捷栏分页（焦点不在输入框时）</dt>
                 <dd>数字键 1–9 — 第 1–9 个分页；数字键 0 — 第 10 个分页</dd>
-                <dd>Alt+= — 将光标所在逗号段加入当前选中列表首位（括号加权时存词干；选区跨多个逗号段时整段存为词组；重复则提示）</dd>
+                <dd>Alt+= — 将光标所在逗号段加入当前选中列表首位（译文栏点击也可设为此行为）</dd>
                 <dd>⌘/Ctrl+Z、⌘/Ctrl+Shift+Z — 撤销 / 重做</dd>
                 <dt>词条行内（词语输入框聚焦时）</dt>
                 <dd>Alt+↑ / Alt+↓ — 与相邻词条交换顺序</dd>
@@ -2066,7 +2682,9 @@
           <section class="settings-section" aria-labelledby="settingsHeadingPages">
             <h3 id="settingsHeadingPages" class="settings-section-heading">快捷栏分页</h3>
             <div class="settings-panel">
-              <p class="settings-hint">自上而下为第 1、2、3… 页，对应数字键 1–9、0。至少保留一页。</p>
+              <p class="settings-hint">
+                自上而下为第 1、2、3… 页，对应数字键 1–9、0。至少保留一页。每行可勾选「分页标题：上屏/随机替换」：开启后该分页标题才响应快捷栏点击里的上屏、默认段落上屏与组装栏随机替换；未勾选时标题仍可使用「从组装栏删除该分页全部词」。
+              </p>
               <ul id="settingsQuickBarPagesList" class="settings-page-list"></ul>
               <button type="button" class="btn-settings-add-page" id="settingsPageAddBtn">+ 新建分页</button>
               <div class="settings-field settings-checkbox-row settings-panel-loop-wrap">
@@ -2093,18 +2711,113 @@
       const QUICKBAR_CURRENT_PAGE_KEY = "promptwiz_quickbar_current_page_v1";
       const QUICKBAR_PAGE_LOOP_KEY = "promptwiz_quickbar_page_loop_v1";
       const QUICKBAR_LIST_TITLES_INLINE_KEY = "promptwiz_quickbar_list_titles_inline_v1";
+      const QUICKBAR_PAGES_PANEL_COLLAPSED_KEY = "promptwiz_quickbar_pages_panel_collapsed_v1";
+      const QUICKBAR_CLICK_ACTIONS_KEY = "promptwiz_quickbar_click_actions_v1";
+      const QUICKBAR_OTHER_CLICK_ACTIONS_KEY = "promptwiz_quickbar_other_click_actions_v1";
+      const QUICKBAR_OTHER_LIST_ID = "__qb_other__";
+      const QUICKBAR_OTHER_BLOCK_PLACEMENT_KEY = "promptwiz_quickbar_other_block_placement_v1";
+
+      /** @typedef {'first'|'last'|'every'|'none'} QuickBarOtherBlockPlacement */
+
+      /** @typedef {'none'|'insert'|'insert_paragraph'|'smart_paragraph_or_delete'|'replace'|'wiki'|'delete_from_list'|'edit_translation'|'delete_in_composer'|'random_replace_all'} QuickBarClickAction */
+      /** @type {Record<string, QuickBarClickAction>} */
+      const DEFAULT_QUICKBAR_CLICK_ACTIONS = {
+        left: "insert",
+        right: "none",
+        middle: "replace",
+        cmd_left: "wiki",
+        alt_left: "insert_paragraph",
+        cmd_right: "none",
+        alt_right: "none",
+        cmd_middle: "none",
+        alt_middle: "none",
+      };
+
+      /** 快捷栏「其他」：默认同主快捷栏，可在设置中单独改少 */
+      const DEFAULT_QUICKBAR_OTHER_CLICK_ACTIONS = {
+        left: "insert",
+        right: "none",
+        middle: "replace",
+        cmd_left: "wiki",
+        alt_left: "insert_paragraph",
+        cmd_right: "none",
+        alt_right: "none",
+        cmd_middle: "none",
+        alt_middle: "none",
+      };
+
+      const QUICKBAR_CLICK_COMBO_KEYS = [
+        ["left", "左键"],
+        ["right", "右键"],
+        ["middle", "中键"],
+        ["cmd_left", "⌘/Ctrl+左键"],
+        ["alt_left", "Alt+左键"],
+        ["cmd_right", "⌘/Ctrl+右键"],
+        ["alt_right", "Alt+右键"],
+        ["cmd_middle", "⌘/Ctrl+中键"],
+        ["alt_middle", "Alt+中键"],
+      ];
+
+      const VALID_QUICKBAR_CLICK_ACTIONS = new Set([
+        "none",
+        "insert",
+        "insert_paragraph",
+        "smart_paragraph_or_delete",
+        "replace",
+        "wiki",
+        "delete_from_list",
+        "edit_translation",
+        "delete_in_composer",
+        "random_replace_all",
+      ]);
+
+      const COMPOSER_TRANS_CLICK_ACTIONS_KEY = "promptwiz_composer_trans_click_actions_v1";
+
+      /** @typedef {'none'|'focus_cursor'|'delete_segment'|'replace_next'|'replace_prev'|'replace_random'|'wiki'|'add_to_list'} ComposerTransClickAction */
+
+      /** @type {Record<string, ComposerTransClickAction>} */
+      const DEFAULT_COMPOSER_TRANS_CLICK_ACTIONS = {
+        left: "focus_cursor",
+        right: "none",
+        middle: "delete_segment",
+        cmd_left: "delete_segment",
+        alt_left: "none",
+        cmd_right: "none",
+        alt_right: "none",
+        cmd_middle: "none",
+        alt_middle: "none",
+      };
+
+      const VALID_COMPOSER_TRANS_CLICK_ACTIONS = new Set([
+        "none",
+        "focus_cursor",
+        "delete_segment",
+        "replace_next",
+        "replace_prev",
+        "replace_random",
+        "wiki",
+        "add_to_list",
+      ]);
+      /** 旧版仅单栏内容，迁移到 slots[0] */
       const COMPOSER_TEXT_KEY = "promptwiz_composer_text_v1";
+      const COMPOSER_SLOTS_KEY = "promptwiz_composer_slots_v1";
+      const COMPOSER_SLOT_COUNT = 10;
       /** @typedef {'word' | 'tr' | 'both'} QuickBarTransMode */
       const QUICKBAR_TRANS_MODE_KEY = "promptwiz_quickbar_trans_mode_v1";
       const QUICKBAR_TRANS_MODE_LEGACY_KEY = "promptwiz_quickbar_show_trans_v1";
       const COMPOSER_INPUT_TRANS_KEY = "promptwiz_composer_input_trans_v1";
       const COMPOSER_MONOSPACE_KEY = "promptwiz_composer_monospace_v1";
+      const COMPOSER_DOUBLE_SPACE_COMMA_KEY = "promptwiz_composer_double_space_comma_v1";
       const COMPOSER_FONT_SIZE_KEY = "promptwiz_composer_font_size_v1";
       /** rem，与滑块 min/max 一致；译文区用 calc(var(--composer-font-size) * 16/17) 联动 */
       const COMPOSER_FONT_SIZE_MIN = 0.62;
       const COMPOSER_FONT_SIZE_MAX = 1.32;
       const COMPOSER_FONT_SIZE_DEFAULT = 0.85;
       const WORKSTATION_FULL_WIDTH_KEY = "promptwiz_workstation_full_width_v1";
+      const COMPOSER_SPLIT_RATIO_KEY = "promptwiz_composer_split_ratio_v1";
+      /** 左侧宽度占比（输入区），用于顶栏分割条 */
+      const COMPOSER_SPLIT_RATIO_MIN = 0.35;
+      const COMPOSER_SPLIT_RATIO_MAX = 0.65;
       /** 自动翻译固定为英→中 */
       const LANGPAIR_EN_ZH = "en|zh-CN";
       /** 编号列表整段翻译时单块最大字符数（避免 URL/配额问题） */
@@ -2202,7 +2915,68 @@
       const quickColEl = document.getElementById("quickCol");
       const screenDictionaryEl = document.getElementById("screenDictionary");
       const btnAppScreenToggle = document.getElementById("btnAppScreenToggle");
-      const appTitleEl = document.getElementById("appTitle");
+      const headerTitleRow = document.getElementById("headerTitleRow");
+      const btnComposerDefaultSlot = document.getElementById("btnComposerDefaultSlot");
+      const composerSlotGridEl = document.getElementById("composerSlotGrid");
+      const appTitleDictionary = document.getElementById("appTitleDictionary");
+      const composerSplitWrapEl = document.getElementById("composerSplitWrap");
+      const headerToolbarToolsEl = document.getElementById("headerToolbarTools");
+      const composerSplitRevealEl = document.getElementById("composerSplitReveal");
+      const composerSplitTrackEl = document.getElementById("composerSplitTrack");
+
+      /** @returns {string[]} */
+      function loadComposerSlots() {
+        const empty = () => Array.from({ length: COMPOSER_SLOT_COUNT }, () => "");
+        try {
+          const raw = localStorage.getItem(COMPOSER_SLOTS_KEY);
+          if (raw) {
+            const a = JSON.parse(raw);
+            if (Array.isArray(a) && a.length === COMPOSER_SLOT_COUNT) {
+              return a.map((x) => (typeof x === "string" ? x : ""));
+            }
+          }
+          const slots = empty();
+          const legacy = localStorage.getItem(COMPOSER_TEXT_KEY);
+          if (legacy != null && typeof legacy === "string") slots[0] = legacy;
+          return slots;
+        } catch {
+          return empty();
+        }
+      }
+
+      /** @type {string[]} */
+      let composerSlots = loadComposerSlots();
+      /** 每次打开页面固定为第 1 页（不记住上次选中页） */
+      let composerSlotIndex = 0;
+
+      function saveComposerSlots() {
+        try {
+          if (composerPrompt) composerSlots[composerSlotIndex] = composerPrompt.value;
+          localStorage.setItem(COMPOSER_SLOTS_KEY, JSON.stringify(composerSlots));
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function saveComposerText() {
+        saveComposerSlots();
+      }
+
+      function updateComposerSlotUI() {
+        if (btnComposerDefaultSlot) {
+          const on = composerSlotIndex === 0;
+          btnComposerDefaultSlot.setAttribute("aria-current", on ? "page" : "false");
+        }
+        if (composerSlotGridEl) {
+          composerSlotGridEl.querySelectorAll("[data-composer-slot]").forEach((btn) => {
+            const idx = Number(btn.getAttribute("data-composer-slot"));
+            if (!Number.isFinite(idx)) return;
+            const on = composerSlotIndex === idx;
+            btn.classList.toggle("is-active", on);
+            btn.setAttribute("aria-current", on ? "page" : "false");
+          });
+        }
+      }
 
       /** @returns {AppScreenMode} */
       function loadAppScreen() {
@@ -2247,8 +3021,21 @@
           btn.title = "切换到工作站";
           btn.setAttribute("aria-label", "切换到工作站");
         }
-        if (appTitleEl) {
-          appTitleEl.textContent = mode === "dictionary" ? "Dictionary" : "PromptWiz";
+        if (headerTitleRow && appTitleDictionary) {
+          if (mode === "dictionary") {
+            headerTitleRow.hidden = true;
+            appTitleDictionary.hidden = false;
+          } else {
+            headerTitleRow.hidden = false;
+            appTitleDictionary.hidden = true;
+            updateComposerSlotUI();
+          }
+        }
+        if (headerToolbarToolsEl) {
+          headerToolbarToolsEl.hidden = mode === "dictionary";
+        }
+        if (composerSplitWrapEl) {
+          composerSplitWrapEl.hidden = mode !== "workstation";
         }
         if (mode === "workstation") {
           requestAnimationFrame(() => {
@@ -2276,8 +3063,15 @@
       });
 
       /** @typedef {{ word: string, translation: string }} WordEntry */
-      /** @typedef {{ id: string, name: string, words: WordEntry[], quickBarPageId?: string | null, defaultParagraphIndex?: number }} WordList */
-      /** @typedef {{ id: string, name: string }} QuickBarPage */
+      /** @typedef {{ id: string, name: string, words: WordEntry[], quickBarPageIds?: string[], defaultParagraphIndex?: number }} WordList */
+      /** @typedef {{ id: string, name: string, titleClickRiskyEnabled?: boolean }} QuickBarPage */
+
+      /** @type {WordList} */
+      const QUICKBAR_OTHER_FAKE_LIST = {
+        id: QUICKBAR_OTHER_LIST_ID,
+        name: "其他",
+        words: [],
+      };
 
       function qpUid() {
         return "qp_" + Math.random().toString(36).slice(2) + Date.now().toString(36);
@@ -2288,6 +3082,23 @@
         if (raw === null || raw === undefined || raw === "") return null;
         if (typeof raw === "string") return raw;
         return null;
+      }
+
+      /**
+       * @param {WordList} list
+       * @returns {string[]}
+       */
+      function getQuickBarPageIdsForList(list) {
+        if (!list || !Array.isArray(list.quickBarPageIds)) return [];
+        return list.quickBarPageIds.filter((id) => typeof id === "string" && id);
+      }
+
+      /**
+       * @param {WordList} list
+       * @param {string} pageId
+       */
+      function listHasQuickBarPage(list, pageId) {
+        return getQuickBarPageIdsForList(list).indexOf(pageId) >= 0;
       }
 
       /** @param {unknown} raw @returns {WordEntry} */
@@ -2306,6 +3117,28 @@
       function entryToStore(e) {
         const n = normalizeWordEntry(e);
         return { word: n.word, translation: n.translation };
+      }
+
+      /**
+       * 将所有列表中与 wordKey 完全相同的词条（normalize 后词字符串一致）的译文统一为 newTranslation。
+       * @param {string} wordKey
+       * @param {string} newTranslation
+       * @returns {number} 实际改写的条目数（译文已相同的跳过）
+       */
+      function syncTranslationAcrossAllLists(wordKey, newTranslation) {
+        if (!wordKey) return 0;
+        const tr = String(newTranslation ?? "").trim();
+        let n = 0;
+        for (const list of lists) {
+          for (let i = 0; i < list.words.length; i++) {
+            const e = normalizeWordEntry(list.words[i]);
+            if (e.word !== wordKey) continue;
+            if (e.translation === tr) continue;
+            list.words[i] = entryToStore({ word: e.word, translation: tr });
+            n++;
+          }
+        }
+        return n;
       }
 
       /** @param {string} line */
@@ -2439,7 +3272,15 @@
           lists.forEach((list) => {
             list.words = list.words.map((w) => entryToStore(normalizeWordEntry(w)));
             dedupeWordsInPlace(list.words);
-            list.quickBarPageId = normalizeQuickBarPageIdOnList(list.quickBarPageId);
+            if (Array.isArray(list.quickBarPageIds)) {
+              list.quickBarPageIds = [...new Set(list.quickBarPageIds.filter((x) => typeof x === "string" && x))];
+            } else {
+              const one = normalizeQuickBarPageIdOnList(
+                /** @type {{ quickBarPageId?: unknown }} */ (list).quickBarPageId
+              );
+              list.quickBarPageIds = one ? [one] : [];
+            }
+            delete /** @type {{ quickBarPageId?: unknown }} */ (list).quickBarPageId;
             if (list.defaultParagraphIndex === undefined) list.defaultParagraphIndex = -1;
           });
           return lists;
@@ -2472,6 +3313,7 @@
             list.words = list.words.map((w) => entryToStore(normalizeWordEntry(w)));
             dedupeWordsInPlace(list.words);
           }
+          delete /** @type {{ quickBarPageId?: unknown }} */ (list).quickBarPageId;
         });
         localStorage.setItem(STORAGE_KEY, JSON.stringify(lists));
       }
@@ -2481,7 +3323,7 @@
         try {
           const raw = localStorage.getItem(QUICKBAR_PAGES_KEY);
           if (!raw) {
-            const def = [{ id: qpUid(), name: "分页 1" }];
+            const def = [{ id: qpUid(), name: "分页 1", titleClickRiskyEnabled: false }];
             try {
               localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(def));
             } catch {
@@ -2491,7 +3333,7 @@
           }
           const data = JSON.parse(raw);
           if (!Array.isArray(data)) {
-            const def = [{ id: qpUid(), name: "分页 1" }];
+            const def = [{ id: qpUid(), name: "分页 1", titleClickRiskyEnabled: false }];
             try {
               localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(def));
             } catch {
@@ -2503,11 +3345,15 @@
           const out = [];
           for (const x of data) {
             if (x && typeof x.id === "string" && typeof x.name === "string" && String(x.name).trim()) {
-              out.push({ id: x.id, name: String(x.name).trim() });
+              out.push({
+                id: x.id,
+                name: String(x.name).trim(),
+                titleClickRiskyEnabled: x.titleClickRiskyEnabled === true,
+              });
             }
           }
           if (out.length === 0) {
-            const def = [{ id: qpUid(), name: "分页 1" }];
+            const def = [{ id: qpUid(), name: "分页 1", titleClickRiskyEnabled: false }];
             try {
               localStorage.setItem(QUICKBAR_PAGES_KEY, JSON.stringify(def));
             } catch {
@@ -2517,7 +3363,7 @@
           }
           return out;
         } catch {
-          return [{ id: qpUid(), name: "分页 1" }];
+          return [{ id: qpUid(), name: "分页 1", titleClickRiskyEnabled: false }];
         }
       }
 
@@ -2628,6 +3474,7 @@
       const settingsPopover = document.getElementById("settingsPopover");
       const settingComposerInputTransEl = document.getElementById("settingComposerInputTrans");
       const settingComposerMonospaceEl = document.getElementById("settingComposerMonospace");
+      const settingComposerDoubleSpaceCommaEl = document.getElementById("settingComposerDoubleSpaceComma");
       const settingComposerFontSizeEl = document.getElementById("settingComposerFontSize");
       const settingComposerWorkspaceFullWidthEl = document.getElementById("settingComposerWorkspaceFullWidth");
       /** 右键「编辑译文」时聚焦该行译文输入；与已有译文时的行内输入共用 */
@@ -2652,7 +3499,10 @@
           for (const id of data) {
             if (typeof id !== "string") continue;
             const list = lists.find((l) => l.id === id);
-            if (list) list.quickBarPageId = firstId;
+            if (list) {
+              if (!Array.isArray(list.quickBarPageIds)) list.quickBarPageIds = [];
+              if (!list.quickBarPageIds.includes(firstId)) list.quickBarPageIds.push(firstId);
+            }
           }
         } catch {
           /* ignore */
@@ -2673,8 +3523,10 @@
         const ids = new Set(quickBarPages.map((p) => p.id));
         let changed = false;
         for (const list of lists) {
-          if (list.quickBarPageId && !ids.has(list.quickBarPageId)) {
-            list.quickBarPageId = null;
+          const arr = getQuickBarPageIdsForList(list);
+          const next = arr.filter((id) => ids.has(id));
+          if (next.length !== arr.length) {
+            list.quickBarPageIds = next;
             changed = true;
           }
         }
@@ -2687,6 +3539,12 @@
           currentQuickBarPageId = quickBarPages[0].id;
         }
         saveCurrentQuickBarPageIdToStorage(currentQuickBarPageId);
+      }
+
+      /** @param {string} pageId */
+      function isQuickBarPageTitleRiskyEnabled(pageId) {
+        const p = quickBarPages.find((x) => x.id === pageId);
+        return p != null && p.titleClickRiskyEnabled === true;
       }
 
       pruneListQuickBarPageIdsToValidPages();
@@ -2792,6 +3650,820 @@
         }
       }
 
+      /** @returns {QuickBarOtherBlockPlacement} */
+      function loadQuickBarOtherBlockPlacement() {
+        try {
+          const raw = localStorage.getItem(QUICKBAR_OTHER_BLOCK_PLACEMENT_KEY);
+          if (raw === "first" || raw === "last" || raw === "every" || raw === "none") return raw;
+        } catch {
+          /* ignore */
+        }
+        return "last";
+      }
+
+      /** @param {QuickBarOtherBlockPlacement} p */
+      function saveQuickBarOtherBlockPlacement(p) {
+        try {
+          localStorage.setItem(QUICKBAR_OTHER_BLOCK_PLACEMENT_KEY, p);
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadQuickBarPagesPanelCollapsed() {
+        try {
+          const raw = localStorage.getItem(QUICKBAR_PAGES_PANEL_COLLAPSED_KEY);
+          if (raw === null || raw === undefined) return false;
+          return raw === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      /** @param {boolean} collapsed */
+      function saveQuickBarPagesPanelCollapsed(collapsed) {
+        try {
+          localStorage.setItem(QUICKBAR_PAGES_PANEL_COLLAPSED_KEY, collapsed ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** @returns {Record<string, QuickBarClickAction>} */
+      function loadQuickBarClickActions() {
+        const out = /** @type {Record<string, QuickBarClickAction>} */ ({ ...DEFAULT_QUICKBAR_CLICK_ACTIONS });
+        try {
+          const raw = localStorage.getItem(QUICKBAR_CLICK_ACTIONS_KEY);
+          if (!raw) return out;
+          const o = JSON.parse(raw);
+          if (!o || typeof o !== "object") return out;
+          for (const k of Object.keys(DEFAULT_QUICKBAR_CLICK_ACTIONS)) {
+            const v = o[k];
+            if (typeof v === "string" && VALID_QUICKBAR_CLICK_ACTIONS.has(v)) {
+              out[k] = /** @type {QuickBarClickAction} */ (v);
+            }
+          }
+        } catch {
+          /* ignore */
+        }
+        return out;
+      }
+
+      /** @param {Record<string, QuickBarClickAction>} map */
+      function saveQuickBarClickActions(map) {
+        try {
+          localStorage.setItem(QUICKBAR_CLICK_ACTIONS_KEY, JSON.stringify(map));
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** 快捷栏：各按键组合 → 行为 */
+      let quickBarClickActions = loadQuickBarClickActions();
+
+      /** @returns {Record<string, QuickBarClickAction>} */
+      function loadQuickBarOtherClickActions() {
+        const out = /** @type {Record<string, QuickBarClickAction>} */ ({ ...DEFAULT_QUICKBAR_OTHER_CLICK_ACTIONS });
+        try {
+          const raw = localStorage.getItem(QUICKBAR_OTHER_CLICK_ACTIONS_KEY);
+          if (!raw) return out;
+          const o = JSON.parse(raw);
+          if (!o || typeof o !== "object") return out;
+          for (const k of Object.keys(DEFAULT_QUICKBAR_OTHER_CLICK_ACTIONS)) {
+            const v = o[k];
+            if (typeof v === "string" && VALID_QUICKBAR_CLICK_ACTIONS.has(v)) {
+              out[k] = /** @type {QuickBarClickAction} */ (v);
+            }
+          }
+        } catch {
+          /* ignore */
+        }
+        return out;
+      }
+
+      /** @param {Record<string, QuickBarClickAction>} map */
+      function saveQuickBarOtherClickActions(map) {
+        try {
+          localStorage.setItem(QUICKBAR_OTHER_CLICK_ACTIONS_KEY, JSON.stringify(map));
+        } catch {
+          /* ignore */
+        }
+      }
+
+      /** 快捷栏「其他」词组：各按键组合 → 行为（独立于主快捷栏） */
+      let quickBarOtherClickActions = loadQuickBarOtherClickActions();
+
+      /** @returns {Record<string, ComposerTransClickAction>} */
+      function loadComposerTransClickActions() {
+        const out = /** @type {Record<string, ComposerTransClickAction>} */ ({ ...DEFAULT_COMPOSER_TRANS_CLICK_ACTIONS });
+        try {
+          const raw = localStorage.getItem(COMPOSER_TRANS_CLICK_ACTIONS_KEY);
+          if (!raw) return out;
+          const o = JSON.parse(raw);
+          if (!o || typeof o !== "object") return out;
+          for (const k of Object.keys(DEFAULT_COMPOSER_TRANS_CLICK_ACTIONS)) {
+            const v = o[k];
+            if (typeof v === "string" && VALID_COMPOSER_TRANS_CLICK_ACTIONS.has(v)) {
+              out[k] = /** @type {ComposerTransClickAction} */ (v);
+            }
+          }
+        } catch {
+          /* ignore */
+        }
+        return out;
+      }
+
+      /** @param {Record<string, ComposerTransClickAction>} map */
+      function saveComposerTransClickActions(map) {
+        try {
+          localStorage.setItem(COMPOSER_TRANS_CLICK_ACTIONS_KEY, JSON.stringify(map));
+        } catch {
+          /* ignore */
+        }
+      }
+
+      let composerTransClickActions = loadComposerTransClickActions();
+
+      let settingsQuickBarClickActionsUiInited = false;
+      let settingsQuickBarOtherClickActionsUiInited = false;
+      let settingsComposerTransClickActionsUiInited = false;
+      let settingsClickActionsPanelsInited = false;
+
+      function syncSettingsQuickBarClickActionsUI() {
+        const tbody = document.getElementById("settingsQuickBarClickActionsTbody");
+        if (!tbody) return;
+        tbody.querySelectorAll("select.setting-quickbar-combo[data-qb-combo]").forEach((sel) => {
+          if (!(sel instanceof HTMLSelectElement)) return;
+          const k = sel.dataset.qbCombo;
+          if (k && quickBarClickActions[k]) sel.value = quickBarClickActions[k];
+        });
+      }
+
+      function initSettingsQuickBarClickActionsUI() {
+        const tbody = document.getElementById("settingsQuickBarClickActionsTbody");
+        if (!tbody) return;
+        if (tbody.dataset.qbActionsVersion !== "3") {
+          tbody.innerHTML = "";
+          settingsQuickBarClickActionsUiInited = false;
+        }
+        if (settingsQuickBarClickActionsUiInited) {
+          syncSettingsQuickBarClickActionsUI();
+          return;
+        }
+        settingsQuickBarClickActionsUiInited = true;
+        const actionOpts = [
+          ["none", "无"],
+          ["insert", "上屏"],
+          ["insert_paragraph", "上屏（默认段落）"],
+          [
+            "smart_paragraph_or_delete",
+            "智能上屏（无则默认段落；有则删光）",
+          ],
+          ["replace", "换词"],
+          ["wiki", "打开 wiki"],
+          ["delete_from_list", "从该词组列表删除该词"],
+          ["edit_translation", "编辑该词的翻译信息"],
+          ["delete_in_composer", "从组装栏删除所有该词"],
+          ["random_replace_all", "组装栏随机替换所有该词"],
+        ];
+        for (const [key, label] of QUICKBAR_CLICK_COMBO_KEYS) {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.textContent = label;
+          const td2 = document.createElement("td");
+          const sel = document.createElement("select");
+          sel.className = "setting-quickbar-combo";
+          sel.dataset.qbCombo = key;
+          sel.setAttribute("aria-label", label + " 行为");
+          for (const [opt, txt] of actionOpts) {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = txt;
+            sel.appendChild(o);
+          }
+          sel.addEventListener("change", () => {
+            if (!(sel.value && VALID_QUICKBAR_CLICK_ACTIONS.has(sel.value))) return;
+            quickBarClickActions[key] = /** @type {QuickBarClickAction} */ (sel.value);
+            saveQuickBarClickActions(quickBarClickActions);
+          });
+          td2.appendChild(sel);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        }
+        tbody.dataset.qbActionsVersion = "3";
+        syncSettingsQuickBarClickActionsUI();
+      }
+
+      function syncSettingsQuickBarOtherClickActionsUI() {
+        const tbody = document.getElementById("settingsQuickBarOtherClickActionsTbody");
+        if (!tbody) return;
+        tbody.querySelectorAll("select.setting-quickbar-combo[data-qb-other-combo]").forEach((sel) => {
+          if (!(sel instanceof HTMLSelectElement)) return;
+          const k = sel.dataset.qbOtherCombo;
+          if (k && quickBarOtherClickActions[k]) sel.value = quickBarOtherClickActions[k];
+        });
+      }
+
+      function initSettingsQuickBarOtherClickActionsUI() {
+        const tbody = document.getElementById("settingsQuickBarOtherClickActionsTbody");
+        if (!tbody) return;
+        if (tbody.dataset.qbOtherActionsVersion !== "2") {
+          tbody.innerHTML = "";
+          settingsQuickBarOtherClickActionsUiInited = false;
+        }
+        if (settingsQuickBarOtherClickActionsUiInited) {
+          syncSettingsQuickBarOtherClickActionsUI();
+          return;
+        }
+        settingsQuickBarOtherClickActionsUiInited = true;
+        const actionOpts = [
+          ["none", "无"],
+          ["insert", "上屏"],
+          ["insert_paragraph", "上屏（默认段落）"],
+          [
+            "smart_paragraph_or_delete",
+            "智能上屏（无则默认段落；有则删光）",
+          ],
+          ["replace", "换词"],
+          ["wiki", "打开 wiki"],
+          ["delete_from_list", "从该词组列表删除该词"],
+          ["edit_translation", "编辑该词的翻译信息"],
+          ["delete_in_composer", "从组装栏删除所有该词"],
+          ["random_replace_all", "组装栏随机替换所有该词"],
+        ];
+        for (const [key, label] of QUICKBAR_CLICK_COMBO_KEYS) {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.textContent = label;
+          const td2 = document.createElement("td");
+          const sel = document.createElement("select");
+          sel.className = "setting-quickbar-combo";
+          sel.dataset.qbOtherCombo = key;
+          sel.setAttribute("aria-label", "「其他」" + label + " 行为");
+          for (const [opt, txt] of actionOpts) {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = txt;
+            sel.appendChild(o);
+          }
+          sel.addEventListener("change", () => {
+            if (!(sel.value && VALID_QUICKBAR_CLICK_ACTIONS.has(sel.value))) return;
+            quickBarOtherClickActions[key] = /** @type {QuickBarClickAction} */ (sel.value);
+            saveQuickBarOtherClickActions(quickBarOtherClickActions);
+          });
+          td2.appendChild(sel);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        }
+        tbody.dataset.qbOtherActionsVersion = "2";
+        syncSettingsQuickBarOtherClickActionsUI();
+      }
+
+      function syncSettingsComposerTransClickActionsUI() {
+        const tbody = document.getElementById("settingsComposerTransClickActionsTbody");
+        if (!tbody) return;
+        tbody.querySelectorAll("select.setting-trans-combo[data-trans-combo]").forEach((sel) => {
+          if (!(sel instanceof HTMLSelectElement)) return;
+          const k = sel.dataset.transCombo;
+          if (k && composerTransClickActions[k]) sel.value = composerTransClickActions[k];
+        });
+      }
+
+      function initSettingsComposerTransClickActionsUI() {
+        if (settingsComposerTransClickActionsUiInited) {
+          syncSettingsComposerTransClickActionsUI();
+          return;
+        }
+        const tbody = document.getElementById("settingsComposerTransClickActionsTbody");
+        if (!tbody) return;
+        settingsComposerTransClickActionsUiInited = true;
+        const actionOpts = [
+          ["none", "无"],
+          ["focus_cursor", "定位光标"],
+          ["delete_segment", "删词"],
+          ["replace_next", "换成下一个词"],
+          ["replace_prev", "换成上一个词"],
+          ["replace_random", "随机替换"],
+          ["wiki", "打开 wiki"],
+          ["add_to_list", "添加该词到词典"],
+        ];
+        for (const [key, label] of QUICKBAR_CLICK_COMBO_KEYS) {
+          const tr = document.createElement("tr");
+          const td1 = document.createElement("td");
+          td1.textContent = label;
+          const td2 = document.createElement("td");
+          const sel = document.createElement("select");
+          sel.className = "setting-quickbar-combo setting-trans-combo";
+          sel.dataset.transCombo = key;
+          sel.setAttribute("aria-label", "译文栏 " + label + " 行为");
+          for (const [opt, txt] of actionOpts) {
+            const o = document.createElement("option");
+            o.value = opt;
+            o.textContent = txt;
+            sel.appendChild(o);
+          }
+          sel.addEventListener("change", () => {
+            if (!(sel.value && VALID_COMPOSER_TRANS_CLICK_ACTIONS.has(sel.value))) return;
+            composerTransClickActions[key] = /** @type {ComposerTransClickAction} */ (sel.value);
+            saveComposerTransClickActions(composerTransClickActions);
+          });
+          td2.appendChild(sel);
+          tr.appendChild(td1);
+          tr.appendChild(td2);
+          tbody.appendChild(tr);
+        }
+        syncSettingsComposerTransClickActionsUI();
+      }
+
+      function initSettingsClickActionsPanels() {
+        if (settingsClickActionsPanelsInited) {
+          initSettingsQuickBarClickActionsUI();
+          initSettingsQuickBarOtherClickActionsUI();
+          initSettingsComposerTransClickActionsUI();
+          return;
+        }
+        settingsClickActionsPanelsInited = true;
+        const tabQ = document.getElementById("settingsClickTabQuickBar");
+        const tabO = document.getElementById("settingsClickTabQuickBarOther");
+        const tabT = document.getElementById("settingsClickTabTrans");
+        const panelQ = document.getElementById("settingsClickPanelQuickBar");
+        const panelO = document.getElementById("settingsClickPanelQuickBarOther");
+        const panelT = document.getElementById("settingsClickPanelTrans");
+        if (tabQ && tabO && tabT && panelQ && panelO && panelT) {
+          const showPanel = (which) => {
+            tabQ.setAttribute("aria-selected", which === "q" ? "true" : "false");
+            tabO.setAttribute("aria-selected", which === "o" ? "true" : "false");
+            tabT.setAttribute("aria-selected", which === "t" ? "true" : "false");
+            panelQ.hidden = which !== "q";
+            panelO.hidden = which !== "o";
+            panelT.hidden = which !== "t";
+          };
+          tabQ.addEventListener("click", () => showPanel("q"));
+          tabO.addEventListener("click", () => showPanel("o"));
+          tabT.addEventListener("click", () => showPanel("t"));
+        }
+        initSettingsQuickBarClickActionsUI();
+        initSettingsQuickBarOtherClickActionsUI();
+        initSettingsComposerTransClickActionsUI();
+      }
+
+      /**
+       * @param {MouseEvent | { button: number, metaKey?: boolean, ctrlKey?: boolean, altKey?: boolean }} ev
+       * @returns {string | null}
+       */
+      function getQuickBarClickCombo(ev) {
+        const metaOrCtrl = Boolean(ev.metaKey || ev.ctrlKey);
+        const alt = Boolean(ev.altKey);
+        const b = ev.button;
+        if (b === 0) {
+          if (metaOrCtrl && alt) return null;
+          if (metaOrCtrl) return "cmd_left";
+          if (alt) return "alt_left";
+          return "left";
+        }
+        if (b === 1) {
+          if (metaOrCtrl && alt) return null;
+          if (metaOrCtrl) return "cmd_middle";
+          if (alt) return "alt_middle";
+          return "middle";
+        }
+        if (b === 2) {
+          if (metaOrCtrl && alt) return null;
+          if (metaOrCtrl) return "cmd_right";
+          if (alt) return "alt_right";
+          return "right";
+        }
+        return null;
+      }
+
+      /** @param {string | null} combo */
+      function getQuickBarActionForCombo(combo) {
+        if (!combo) return "none";
+        const a = quickBarClickActions[combo];
+        return a && VALID_QUICKBAR_CLICK_ACTIONS.has(a) ? a : "none";
+      }
+
+      /** @param {string | null} combo */
+      function getQuickBarOtherActionForCombo(combo) {
+        if (!combo) return "none";
+        const a = quickBarOtherClickActions[combo];
+        return a && VALID_QUICKBAR_CLICK_ACTIONS.has(a) ? a : "none";
+      }
+
+      /** @param {string | null} combo */
+      function getComposerTransActionForCombo(combo) {
+        if (!combo) return "none";
+        const a = composerTransClickActions[combo];
+        return a && VALID_COMPOSER_TRANS_CLICK_ACTIONS.has(a) ? a : "none";
+      }
+
+      /**
+       * @param {WordList} list
+       * @param {string} word
+       */
+      function deleteWordFromQuickBarList(list, word) {
+        const key = normalizeWordEntry({ word, translation: "" }).word;
+        if (!key) {
+          showToast("无效词条", 1200);
+          return;
+        }
+        const idx = list.words.findIndex((w) => normalizeWordEntry(w).word === key);
+        if (idx < 0) {
+          showToast("列表中未找到该词", 1600);
+          return;
+        }
+        list.words.splice(idx, 1);
+        persist();
+        showToast("已从列表删除", 1400);
+        render();
+      }
+
+      /**
+       * @param {WordList} list
+       * @param {string} word
+       */
+      function focusQuickBarWordTranslationEdit(list, word) {
+        const key = normalizeWordEntry({ word, translation: "" }).word;
+        if (!key) {
+          showToast("无效词条", 1200);
+          return;
+        }
+        const idx = list.words.findIndex((w) => normalizeWordEntry(w).word === key);
+        if (idx < 0) {
+          showToast("列表中未找到该词", 1600);
+          return;
+        }
+        activeId = list.id;
+        translationEditRowIndex = idx;
+        appScreen = "dictionary";
+        saveAppScreen(appScreen);
+        applyAppScreen(appScreen);
+        render();
+      }
+
+      /**
+       * @param {QuickBarClickAction} action
+       * @param {string} word
+       * @param {WordList} list
+       */
+      function applyQuickBarChipAction(action, word, list) {
+        const isOther = list && list.id === QUICKBAR_OTHER_LIST_ID;
+        const listResolved = isOther ? getFallbackListForQuickBarOther() : list;
+        if (isOther) {
+          if (
+            action === "delete_from_list" ||
+            action === "edit_translation" ||
+            action === "random_replace_all"
+          ) {
+            showToast("「其他」中的词不在任何列表中", 1600);
+            return;
+          }
+          if (
+            (action === "insert_paragraph" || action === "smart_paragraph_or_delete") &&
+            !listResolved
+          ) {
+            showToast("没有可关联的列表以实现默认段落插入", 1600);
+            return;
+          }
+        }
+        switch (action) {
+          case "insert_paragraph":
+            insertAtComposerDefaultParagraph(word, listResolved);
+            return;
+          case "smart_paragraph_or_delete":
+            if (isListWordPresentInComposerPrompt(word)) {
+              deleteAllComposerOccurrencesOfListWord(word);
+            } else {
+              insertAtComposerDefaultParagraph(word, listResolved);
+            }
+            return;
+          case "replace":
+            tryReplaceComposerSegments(word);
+            return;
+          case "wiki":
+            openDanbooruWikiForTag(word);
+            return;
+          case "delete_from_list":
+            deleteWordFromQuickBarList(listResolved, word);
+            return;
+          case "edit_translation":
+            focusQuickBarWordTranslationEdit(listResolved, word);
+            return;
+          case "delete_in_composer":
+            deleteAllComposerOccurrencesOfListWord(word);
+            return;
+          case "random_replace_all":
+            randomReplaceAllComposerOccurrencesOfListWord(listResolved, word);
+            return;
+          default:
+            return;
+        }
+      }
+
+      /**
+       * @returns {{ handled: boolean, preventDefault: boolean }}
+       */
+      function handleQuickBarChipPointer(ev, word, list) {
+        const combo = getQuickBarClickCombo(ev);
+        if (!combo) return { handled: false, preventDefault: false };
+        const isOther = list && list.id === QUICKBAR_OTHER_LIST_ID;
+        const action = isOther ? getQuickBarOtherActionForCombo(combo) : getQuickBarActionForCombo(combo);
+        if (action === "none") return { handled: false, preventDefault: false };
+        const navList = isOther ? getFallbackListForQuickBarOther() : list;
+        if (navList) {
+          lastQuickBarChipListId = navList.id;
+          activeId = navList.id;
+          renderNav();
+        }
+        if (action === "insert") {
+          insertAtComposerCursor(word);
+          return { handled: true, preventDefault: ev.button !== 0 };
+        }
+        applyQuickBarChipAction(action, word, list);
+        return { handled: true, preventDefault: true };
+      }
+
+      /**
+       * 快捷栏列表标题行：响应「上屏 / 上屏·默认段落 / 换词 / 从组装栏删除所有该词 / 组装栏随机替换所有该词」，
+       * 行为分别为：对该列表随机一词上屏、随机一词默认段落上屏、随机一词换词（光标/选区）、删除该列表全部命中、
+       * 对每个命中独立随机替换为同列表其它词。
+       * @param {MouseEvent} ev
+       * @param {WordList} list
+       * @returns {{ handled: boolean, preventDefault: boolean }}
+       */
+      function handleQuickBarListTitlePointer(ev, list) {
+        const combo = getQuickBarClickCombo(ev);
+        if (!combo) return { handled: false, preventDefault: false };
+        const action = getQuickBarActionForCombo(combo);
+        if (action === "none") return { handled: false, preventDefault: false };
+        if (
+          action !== "insert" &&
+          action !== "insert_paragraph" &&
+          action !== "smart_paragraph_or_delete" &&
+          action !== "replace" &&
+          action !== "delete_in_composer" &&
+          action !== "random_replace_all"
+        ) {
+          return { handled: false, preventDefault: false };
+        }
+        lastQuickBarChipListId = list.id;
+        activeId = list.id;
+        renderNav();
+        if (action === "insert") {
+          const w = randomSingleWordFromList(list);
+          if (!w) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          insertAtComposerCursor(w);
+          return { handled: true, preventDefault: ev.button !== 0 };
+        }
+        if (action === "insert_paragraph") {
+          const w = randomSingleWordFromList(list);
+          if (!w) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          insertAtComposerDefaultParagraph(w, list);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "smart_paragraph_or_delete") {
+          const w = randomSingleWordFromList(list);
+          if (!w) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          if (isListWordPresentInComposerPrompt(w)) {
+            deleteAllComposerOccurrencesOfListWord(w);
+          } else {
+            insertAtComposerDefaultParagraph(w, list);
+          }
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "replace") {
+          const w = randomSingleWordFromList(list);
+          if (!w) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          tryReplaceComposerSegments(w);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "delete_in_composer") {
+          deleteAllComposerOccurrencesOfList(list);
+          return { handled: true, preventDefault: true };
+        }
+        randomReplaceAllComposerOccurrencesOfEntireList(list);
+        return { handled: true, preventDefault: true };
+      }
+
+      /**
+       * 快捷栏「其他」标题行：组合取自「其他」独立设置；删除=当前「其他」栏内全部词一次性从组装栏删除。
+       * @param {MouseEvent} ev
+       * @param {string[]} orphanWords
+       * @returns {{ handled: boolean, preventDefault: boolean }}
+       */
+      function handleQuickBarOtherTitlePointer(ev, orphanWords) {
+        const combo = getQuickBarClickCombo(ev);
+        if (!combo) return { handled: false, preventDefault: false };
+        const action = getQuickBarOtherActionForCombo(combo);
+        if (action === "none") return { handled: false, preventDefault: false };
+        if (
+          action !== "insert" &&
+          action !== "insert_paragraph" &&
+          action !== "smart_paragraph_or_delete" &&
+          action !== "replace" &&
+          action !== "delete_in_composer" &&
+          action !== "random_replace_all"
+        ) {
+          return { handled: false, preventDefault: false };
+        }
+        const fallback = getFallbackListForQuickBarOther();
+        if (fallback) {
+          lastQuickBarChipListId = fallback.id;
+          activeId = fallback.id;
+          renderNav();
+        }
+        if (!orphanWords.length) {
+          showToast("没有「其他」词", 1200);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "insert") {
+          const w = orphanWords[Math.floor(Math.random() * orphanWords.length)];
+          insertAtComposerCursor(w);
+          return { handled: true, preventDefault: ev.button !== 0 };
+        }
+        if (action === "insert_paragraph") {
+          if (!fallback) {
+            showToast("没有可关联的列表以实现默认段落插入", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          const w = orphanWords[Math.floor(Math.random() * orphanWords.length)];
+          insertAtComposerDefaultParagraph(w, fallback);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "smart_paragraph_or_delete") {
+          if (!fallback) {
+            showToast("没有可关联的列表以实现默认段落插入", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          const w = orphanWords[Math.floor(Math.random() * orphanWords.length)];
+          if (isListWordPresentInComposerPrompt(w)) {
+            deleteAllComposerOccurrencesOfListWord(w);
+          } else {
+            insertAtComposerDefaultParagraph(w, fallback);
+          }
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "replace") {
+          const w = orphanWords[Math.floor(Math.random() * orphanWords.length)];
+          tryReplaceComposerSegments(w);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "delete_in_composer") {
+          deleteAllComposerOccurrencesOfOrphanWords(orphanWords);
+          return { handled: true, preventDefault: true };
+        }
+        if (!fallback || fallback.words.length < 2) {
+          showToast("「其他」随机替换需至少一个词组列表作池，且列表中至少 2 个词", 2200);
+          return { handled: true, preventDefault: true };
+        }
+        let any = false;
+        for (const w of orphanWords) {
+          if (
+            randomReplaceAllComposerOccurrencesOfListWord(fallback, w, {
+              silentToast: true,
+              silentPhrase: true,
+            })
+          ) {
+            any = true;
+          }
+        }
+        if (!any) showToast("组装栏中未找到可替换的「其他」词", 1600);
+        else showToast("已对「其他」词完成随机替换", 1800);
+        return { handled: true, preventDefault: true };
+      }
+
+      /**
+       * 当前分页标题是否允许响应此次指针事件对应的快捷栏行为（与 handleQuickBarPageTitlePointer 准入一致）。
+       * 未开启「分页标题：上屏/随机替换」的分页仍允许 delete_in_composer。
+       * @param {MouseEvent} ev
+       * @returns {string | null}
+       */
+      function quickBarPageTitlePointerAllowedAction(ev) {
+        const combo = getQuickBarClickCombo(ev);
+        if (!combo) return null;
+        const action = getQuickBarActionForCombo(combo);
+        if (action === "none") return null;
+        if (
+          action !== "insert" &&
+          action !== "insert_paragraph" &&
+          action !== "smart_paragraph_or_delete" &&
+          action !== "delete_in_composer" &&
+          action !== "random_replace_all"
+        ) {
+          return null;
+        }
+        const riskyPageTitleAction =
+          action === "insert" ||
+          action === "insert_paragraph" ||
+          action === "smart_paragraph_or_delete" ||
+          action === "random_replace_all";
+        if (riskyPageTitleAction && !isQuickBarPageTitleRiskyEnabled(currentQuickBarPageId)) {
+          return null;
+        }
+        return action;
+      }
+
+      /**
+       * 快捷栏分页标题（页名）：上屏=每列表各随机一词上屏；默认段落=各列表默认段落各上屏一词；
+       * 删除=删组装栏内该分页全部命中；随机替换=每处命中用其所属列表（分页内先出现的列表为准）的池子独立随机。
+       * @param {MouseEvent} ev
+       * @returns {{ handled: boolean, preventDefault: boolean }}
+       */
+      function handleQuickBarPageTitlePointer(ev) {
+        const action = quickBarPageTitlePointerAllowedAction(ev);
+        if (!action) return { handled: false, preventDefault: false };
+        const pageLists = orderedListsForCurrentQuickBarPage();
+        if (pageLists.length > 0) {
+          activeId = pageLists[0].id;
+          lastQuickBarChipListId = pageLists[0].id;
+        } else {
+          lastQuickBarChipListId = null;
+        }
+        renderNav();
+        if (action === "insert") {
+          let n = 0;
+          for (const list of pageLists) {
+            const w = randomSingleWordFromList(list);
+            if (!w) continue;
+            insertAtComposerCursor(w);
+            n++;
+          }
+          if (pageLists.length === 0) {
+            showToast("当前分页无词组列表", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          if (n === 0) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          return { handled: true, preventDefault: ev.button !== 0 };
+        }
+        if (action === "insert_paragraph") {
+          let n = 0;
+          for (const list of pageLists) {
+            const w = randomSingleWordFromList(list);
+            if (!w) continue;
+            insertAtComposerDefaultParagraph(w, list);
+            n++;
+          }
+          if (pageLists.length === 0) {
+            showToast("当前分页无词组列表", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          if (n === 0) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "smart_paragraph_or_delete") {
+          if (pageLists.length === 0) {
+            showToast("当前分页无词组列表", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          let n = 0;
+          for (const list of pageLists) {
+            const w = randomSingleWordFromList(list);
+            if (!w) continue;
+            if (isListWordPresentInComposerPrompt(w)) {
+              deleteAllComposerOccurrencesOfListWord(w, { silentToast: true });
+            } else {
+              insertAtComposerDefaultParagraph(w, list);
+            }
+            n++;
+          }
+          if (n === 0) {
+            showToast("列表中没有可上屏的单词条", 1600);
+            return { handled: true, preventDefault: true };
+          }
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "delete_in_composer") {
+          deleteAllComposerOccurrencesOfLists(pageLists, "组装栏中未找到该分页中的词");
+          return { handled: true, preventDefault: true };
+        }
+        randomReplaceAllComposerOccurrencesOfQuickBarPage(
+          pageLists,
+          "组装栏中未找到该分页中的词",
+          "分页"
+        );
+        return { handled: true, preventDefault: true };
+      }
+
       /** 快捷栏：仅原文 / 仅译文 / 原文+译文 */
       let quickBarTransMode = loadQuickBarTransMode();
 
@@ -2800,6 +4472,9 @@
 
       /** 是否在快捷栏每列表首行显示列表标题（否则仅悬停时在左上角显示） */
       let quickBarListTitlesInline = loadQuickBarListTitlesInline();
+
+      /** 「其他」未收录词：首页底 / 末页底 / 不显示 */
+      let quickBarOtherBlockPlacement = loadQuickBarOtherBlockPlacement();
 
       function loadComposerInputShowTranslations() {
         try {
@@ -2832,6 +4507,23 @@
       function saveComposerMonospace(on) {
         try {
           localStorage.setItem(COMPOSER_MONOSPACE_KEY, on ? "1" : "0");
+        } catch {
+          /* ignore */
+        }
+      }
+
+      function loadComposerDoubleSpaceComma() {
+        try {
+          return localStorage.getItem(COMPOSER_DOUBLE_SPACE_COMMA_KEY) === "1";
+        } catch {
+          return false;
+        }
+      }
+
+      /** @param {boolean} on */
+      function saveComposerDoubleSpaceComma(on) {
+        try {
+          localStorage.setItem(COMPOSER_DOUBLE_SPACE_COMMA_KEY, on ? "1" : "0");
         } catch {
           /* ignore */
         }
@@ -2882,11 +4574,37 @@
         }
       }
 
+      function loadComposerSplitRatio() {
+        try {
+          const x = parseFloat(localStorage.getItem(COMPOSER_SPLIT_RATIO_KEY));
+          if (Number.isFinite(x)) {
+            return Math.min(COMPOSER_SPLIT_RATIO_MAX, Math.max(COMPOSER_SPLIT_RATIO_MIN, x));
+          }
+        } catch {
+          /* ignore */
+        }
+        return 0.5;
+      }
+
+      /** @param {number} r */
+      function saveComposerSplitRatio(r) {
+        const c = Math.min(COMPOSER_SPLIT_RATIO_MAX, Math.max(COMPOSER_SPLIT_RATIO_MIN, r));
+        try {
+          localStorage.setItem(COMPOSER_SPLIT_RATIO_KEY, String(c));
+        } catch {
+          /* ignore */
+        }
+        return c;
+      }
+
       /** 输入框内叠加显示词典译文（不改变 textarea 内容） */
       let showComposerInputTranslations = loadComposerInputShowTranslations();
 
       /** 组装栏主输入是否使用等宽字体 */
       let composerInputMonospace = loadComposerMonospace();
+
+      /** 双空格自动变为逗号+空格 */
+      let composerDoubleSpaceComma = loadComposerDoubleSpaceComma();
 
       /** 组装栏输入与译文区基准字号（rem） */
       let composerFontSizeRem = loadComposerFontSize();
@@ -2895,21 +4613,8 @@
       let composerWorkspaceFullWidth = loadComposerWorkspaceFullWidth();
       applyComposerWorkspaceFullWidth();
 
-      function loadComposerText() {
-        try {
-          return localStorage.getItem(COMPOSER_TEXT_KEY) ?? "";
-        } catch {
-          return "";
-        }
-      }
-
-      function saveComposerText() {
-        try {
-          if (composerPrompt) localStorage.setItem(COMPOSER_TEXT_KEY, composerPrompt.value);
-        } catch {
-          /* ignore */
-        }
-      }
+      /** 组装页顶栏滑块：左侧（输入区）宽度占比约 0.35–0.65 */
+      let composerSplitRatio = loadComposerSplitRatio();
 
       function adjustComposerHeight() {
         if (!composerPrompt) return;
@@ -2919,10 +4624,8 @@
         composerPrompt.style.height = h + "px";
       }
 
-      /** @type {string[]} */
-      let composerUndoStack = [];
-      /** @type {string[]} */
-      let composerRedoStack = [];
+      const composerUndoStacks = Array.from({ length: COMPOSER_SLOT_COUNT }, () => /** @type {string[]} */ ([]));
+      const composerRedoStacks = Array.from({ length: COMPOSER_SLOT_COUNT }, () => /** @type {string[]} */ ([]));
       let composerUndoRedoInternal = false;
       /** 失焦前保留提示词框选区，供 Cmd+点击芯片替换时使用 */
       let composerSavedSelection = { start: 0, end: 0 };
@@ -2967,35 +4670,60 @@
 
       function composerPushUndoBefore() {
         if (!composerPrompt || composerUndoRedoInternal) return;
-        composerUndoStack.push(composerPrompt.value);
-        composerRedoStack.length = 0;
-        if (composerUndoStack.length > COMPOSER_UNDO_MAX) composerUndoStack.shift();
+        const u = composerUndoStacks[composerSlotIndex];
+        u.push(composerPrompt.value);
+        composerRedoStacks[composerSlotIndex].length = 0;
+        if (u.length > COMPOSER_UNDO_MAX) u.shift();
       }
 
       function composerSaveAndAdjust() {
         saveComposerText();
         requestAnimationFrame(() => {
           renderComposerTransPreview();
+          renderQuickBar();
           adjustComposerHeight();
         });
       }
 
       function composerUndo() {
-        if (!composerPrompt || composerUndoStack.length === 0) return;
+        const u = composerUndoStacks[composerSlotIndex];
+        if (!composerPrompt || u.length === 0) return;
         composerUndoRedoInternal = true;
-        composerRedoStack.push(composerPrompt.value);
-        composerPrompt.value = composerUndoStack.pop();
+        composerRedoStacks[composerSlotIndex].push(composerPrompt.value);
+        composerPrompt.value = u.pop();
         composerSaveAndAdjust();
         composerUndoRedoInternal = false;
       }
 
       function composerRedo() {
-        if (!composerPrompt || composerRedoStack.length === 0) return;
+        const r = composerRedoStacks[composerSlotIndex];
+        if (!composerPrompt || r.length === 0) return;
         composerUndoRedoInternal = true;
-        composerUndoStack.push(composerPrompt.value);
-        composerPrompt.value = composerRedoStack.pop();
+        composerUndoStacks[composerSlotIndex].push(composerPrompt.value);
+        composerPrompt.value = r.pop();
         composerSaveAndAdjust();
         composerUndoRedoInternal = false;
+      }
+
+      /**
+       * @param {number} newIndex 0–9
+       */
+      function switchComposerSlot(newIndex) {
+        if (newIndex < 0 || newIndex >= COMPOSER_SLOT_COUNT || newIndex === composerSlotIndex) return;
+        if (!composerPrompt) return;
+        try {
+          composerSlots[composerSlotIndex] = composerPrompt.value;
+          localStorage.setItem(COMPOSER_SLOTS_KEY, JSON.stringify(composerSlots));
+        } catch {
+          /* ignore */
+        }
+        composerSlotIndex = newIndex;
+        composerPrompt.value = composerSlots[composerSlotIndex];
+        composerSavedSelection = { start: 0, end: 0 };
+        composerPrompt.setSelectionRange(0, 0);
+        updateComposerSlotUI();
+        composerSaveAndAdjust();
+        composerPrompt.focus();
       }
 
       /**
@@ -3227,6 +4955,367 @@
       }
 
       /**
+       * 与 composeComposerTransLabel 中 map 查找键一致（加权/括号剥壳后的词干）。
+       * @param {string} raw
+       */
+      function composerSegmentDictKeyForLookup(raw) {
+        const t = raw.trim();
+        if (!t) return "";
+        const { core, layers } = stripAllOuterParens(t);
+        let base;
+        if (layers === 0) {
+          const mColon = t.match(/^([^:]+):\s*([\d.]+)\s*$/);
+          if (mColon) {
+            base = mColon[1].trim();
+          } else {
+            const p = parseWeightedTag(t);
+            base = p.base;
+          }
+        } else {
+          const pc = parseCoreWeightedForTransPreview(core);
+          base = pc.base;
+        }
+        return base;
+      }
+
+      /**
+       * 按词干查找已有译文（任意列表），供组装栏快速加词时预填。
+       * @param {string} key
+       * @returns {string}
+       */
+      function lookupTranslationForWordKey(key) {
+        if (!key) return "";
+        const map = buildWordTranslationMap();
+        const direct = map.get(key);
+        if (direct) return direct;
+        const dk = composerSegmentDictKeyForLookup(key);
+        for (const list of lists) {
+          for (const raw of list.words) {
+            const e = normalizeWordEntry(raw);
+            if (!e.translation) continue;
+            if (e.word === key || composerSegmentDictKeyForLookup(e.word) === dk) {
+              return e.translation;
+            }
+          }
+        }
+        return "";
+      }
+
+      /**
+       * 若词条尚无译文，则用词典中任意列表里相同词（含词干匹配规则与 lookupTranslationForWordKey 一致）的译文预填。
+       * @param {WordEntry | { word: string, translation?: string }} entryLike
+       * @returns {{ word: string, translation: string }}
+       */
+      function entryWithTranslationPrefilledIfMissing(entryLike) {
+        const e = normalizeWordEntry(entryLike);
+        if (e.translation) return entryToStore(e);
+        const tr = lookupTranslationForWordKey(e.word);
+        if (tr) return entryToStore({ word: e.word, translation: tr });
+        return entryToStore(e);
+      }
+
+      /**
+       * 列表中可作为 Alt+E / Alt+R 轮替、随机目标的词条下标（排除含逗号/换行的词组行）。
+       * @param {WordList} list
+       * @returns {number[]}
+       */
+      function listSingleWordEntryIndices(list) {
+        const out = [];
+        for (let i = 0; i < list.words.length; i++) {
+          const w = normalizeWordEntry(list.words[i]).word;
+          if (!w || isPhraseGroupWord(w)) continue;
+          out.push(i);
+        }
+        return out;
+      }
+
+      /**
+       * @param {WordList} chosen
+       * @param {number} wordIdx
+       * @returns {string | null}
+       */
+      function nextSingleWordInList(chosen, wordIdx) {
+        const singles = listSingleWordEntryIndices(chosen);
+        if (singles.length === 0) return null;
+        const pos = singles.indexOf(wordIdx);
+        if (pos < 0) return null;
+        const next = singles[(pos + 1) % singles.length];
+        return normalizeWordEntry(chosen.words[next]).word.trim() || null;
+      }
+
+      /**
+       * @param {WordList} chosen
+       * @param {number} wordIdx
+       * @returns {string | null}
+       */
+      function prevSingleWordInList(chosen, wordIdx) {
+        const singles = listSingleWordEntryIndices(chosen);
+        if (singles.length === 0) return null;
+        const pos = singles.indexOf(wordIdx);
+        if (pos < 0) return null;
+        const prev = singles[(pos - 1 + singles.length) % singles.length];
+        return normalizeWordEntry(chosen.words[prev]).word.trim() || null;
+      }
+
+      /**
+       * @param {WordList} chosen
+       * @returns {string | null}
+       */
+      function randomSingleWordFromList(chosen) {
+        const singles = listSingleWordEntryIndices(chosen);
+        if (singles.length === 0) return null;
+        const ri = singles[Math.floor(Math.random() * singles.length)];
+        return normalizeWordEntry(chosen.words[ri]).word.trim() || null;
+      }
+
+      /**
+       * @param {number} lineIndex
+       * @param {number} segIndex
+       * @param {string} v
+       * @returns {{ status: "not_found" } | { status: "skip_phrase" } | { status: "ok", lineIndex: number, segIndex: number, chosen: WordList, wordIdx: number } | null}
+       */
+      function resolveTransSegmentListContext(lineIndex, segIndex, v) {
+        const lines = v.split("\n");
+        const line = lines[lineIndex];
+        if (line === undefined) return null;
+        const segs = getCommaSegments(line);
+        const s = segs[segIndex];
+        if (!s) return null;
+        const rawSeg = line.slice(s.trimStart, s.trimEnd).trim();
+        if (!rawSeg) return null;
+        const dictKey = composerSegmentDictKeyForLookup(rawSeg);
+        if (!dictKey) return null;
+
+        let chosen = /** @type {WordList | null} */ (null);
+        let wordIdx = -1;
+        for (let li = 0; li < lists.length; li++) {
+          const list = lists[li];
+          const wi = list.words.findIndex((w) => normalizeWordEntry(w).word === dictKey);
+          if (wi >= 0) {
+            chosen = list;
+            wordIdx = wi;
+            break;
+          }
+        }
+        if (!chosen || wordIdx < 0) return { status: "not_found" };
+        const entryWord = normalizeWordEntry(chosen.words[wordIdx]).word;
+        if (isPhraseGroupWord(entryWord)) return { status: "skip_phrase" };
+        return { status: "ok", lineIndex, segIndex, chosen, wordIdx };
+      }
+
+      /**
+       * 译文栏高亮逗号段：仅返回在词典中命中、且命中行为「单词条」的段（多段可并存；未命中或词组条目不纳入）。
+       * @returns {{ lineIndex: number, segIndex: number, chosen: WordList, wordIdx: number }[] | null}
+       */
+      function collectComposerTransHighlightSegmentContexts() {
+        if (!composerPrompt || !composerTransPreview || !showComposerInputTranslations) return null;
+        syncComposerTransPreviewActive();
+        const active = composerTransPreview.querySelectorAll(".composer-trans-preview-chip.is-active");
+        if (active.length === 0) return null;
+        const v = composerPrompt.value;
+        const items = [];
+        const seen = new Set();
+        for (const chip of active) {
+          const lineIndex = Number(chip.getAttribute("data-line"));
+          const segIndex = Number(chip.getAttribute("data-seg"));
+          if (Number.isNaN(lineIndex) || Number.isNaN(segIndex)) continue;
+          const id = lineIndex + ":" + segIndex;
+          if (seen.has(id)) continue;
+          seen.add(id);
+          const ctx = resolveTransSegmentListContext(lineIndex, segIndex, v);
+          if (!ctx || ctx.status !== "ok") continue;
+          items.push(ctx);
+        }
+        return items;
+      }
+
+      /**
+       * @param {string} nextWord
+       * @param {{ lineIndex: number, segIndex: number }} ctx
+       */
+      function applyComposerTransHighlightReplaceWord(nextWord, ctx) {
+        if (!composerPrompt) return true;
+        const v = composerPrompt.value;
+        const lines = v.split("\n");
+        const line = lines[ctx.lineIndex];
+        if (line === undefined) return true;
+        const segs = getCommaSegments(line);
+        const s = segs[ctx.segIndex];
+        if (!s) return true;
+        const lineStart = lineStartOffsetInText(v, ctx.lineIndex);
+        const relPos = s.trimStart + Math.min(1, Math.max(0, s.trimEnd - s.trimStart - 1));
+        const pos = lineStart + relPos;
+        composerPrompt.focus();
+        composerPrompt.setSelectionRange(pos, pos);
+        if (!tryReplaceComposerSegments(nextWord)) {
+          showToast("无法替换该段", 1400);
+          return true;
+        }
+        return true;
+      }
+
+      /**
+       * 译文栏高亮：用词典中「更靠上」列表里、仅单词条之间的下一词替换（末则回到首单词条）；支持多段，仅处理在词典中的单词条。
+       * @returns {boolean} 是否已处理
+       */
+      function replaceComposerTransHighlightWithNextListWord() {
+        const items = collectComposerTransHighlightSegmentContexts();
+        if (!items || items.length === 0) return false;
+        /** @type {{ ctx: { lineIndex: number, segIndex: number, chosen: WordList, wordIdx: number }, nextWord: string }[]} */
+        const ops = [];
+        for (const ctx of items) {
+          const nw = nextSingleWordInList(ctx.chosen, ctx.wordIdx);
+          if (!nw) continue;
+          ops.push({ ctx, nextWord: nw });
+        }
+        if (ops.length === 0) return false;
+        ops.sort((a, b) => {
+          if (a.ctx.lineIndex !== b.ctx.lineIndex) return b.ctx.lineIndex - a.ctx.lineIndex;
+          return b.ctx.segIndex - a.ctx.segIndex;
+        });
+        for (const op of ops) {
+          applyComposerTransHighlightReplaceWord(op.nextWord, op.ctx);
+        }
+        return true;
+      }
+
+      /**
+       * 译文栏高亮：用该词所在「更靠上」列表中随机一个单词条替换；支持多段，仅处理在词典中的单词条。
+       * @returns {boolean} 是否已处理
+       */
+      function replaceComposerTransHighlightWithRandomListWord() {
+        const items = collectComposerTransHighlightSegmentContexts();
+        if (!items || items.length === 0) return false;
+        /** @type {{ ctx: { lineIndex: number, segIndex: number, chosen: WordList, wordIdx: number }, nextWord: string }[]} */
+        const ops = [];
+        for (const ctx of items) {
+          const nw = randomSingleWordFromList(ctx.chosen);
+          if (!nw) continue;
+          ops.push({ ctx, nextWord: nw });
+        }
+        if (ops.length === 0) return false;
+        ops.sort((a, b) => {
+          if (a.ctx.lineIndex !== b.ctx.lineIndex) return b.ctx.lineIndex - a.ctx.lineIndex;
+          return b.ctx.segIndex - a.ctx.segIndex;
+        });
+        for (const op of ops) {
+          applyComposerTransHighlightReplaceWord(op.nextWord, op.ctx);
+        }
+        return true;
+      }
+
+      /**
+       * 译文栏单击：仅针对当前 chip 对应逗号段（与 Alt+E / Alt+R 单段逻辑一致）。
+       */
+      function replaceComposerTransOneSegmentNext(line, seg) {
+        if (!composerPrompt) return false;
+        const v = composerPrompt.value;
+        const ctx = resolveTransSegmentListContext(line, seg, v);
+        if (!ctx || ctx.status !== "ok") return false;
+        const nw = nextSingleWordInList(ctx.chosen, ctx.wordIdx);
+        if (!nw) return false;
+        applyComposerTransHighlightReplaceWord(nw, ctx);
+        return true;
+      }
+
+      function replaceComposerTransOneSegmentPrev(line, seg) {
+        if (!composerPrompt) return false;
+        const v = composerPrompt.value;
+        const ctx = resolveTransSegmentListContext(line, seg, v);
+        if (!ctx || ctx.status !== "ok") return false;
+        const nw = prevSingleWordInList(ctx.chosen, ctx.wordIdx);
+        if (!nw) return false;
+        applyComposerTransHighlightReplaceWord(nw, ctx);
+        return true;
+      }
+
+      function replaceComposerTransOneSegmentRandom(line, seg) {
+        if (!composerPrompt) return false;
+        const v = composerPrompt.value;
+        const ctx = resolveTransSegmentListContext(line, seg, v);
+        if (!ctx || ctx.status !== "ok") return false;
+        const nw = randomSingleWordFromList(ctx.chosen);
+        if (!nw) return false;
+        applyComposerTransHighlightReplaceWord(nw, ctx);
+        return true;
+      }
+
+      /**
+       * 译文对照 chip：将当前逗号段按 Alt+= 逻辑加入当前选中列表。
+       * @param {number} line
+       * @param {number} seg
+       */
+      function composerTransChipAddSegmentToActiveList(line, seg) {
+        if (!composerPrompt) return;
+        const off = globalOffsetBeforeCommaAfterSegment(composerPrompt.value, line, seg);
+        composerPrompt.focus();
+        composerPrompt.setSelectionRange(off, off);
+        addComposerPromptToActiveListHead();
+      }
+
+      /**
+       * @param {MouseEvent} ev
+       * @param {number} line
+       * @param {number} seg
+       * @returns {{ handled: boolean, preventDefault: boolean }}
+       */
+      function handleComposerTransPreviewPointer(ev, line, seg) {
+        if (!composerPrompt || !showComposerInputTranslations) {
+          return { handled: false, preventDefault: false };
+        }
+        const combo = getQuickBarClickCombo(ev);
+        if (!combo) return { handled: false, preventDefault: false };
+        const action = getComposerTransActionForCombo(combo);
+        if (action === "none") return { handled: false, preventDefault: false };
+
+        const v = composerPrompt.value;
+        const lines = v.split("\n");
+        const lineStr = lines[line];
+        if (lineStr === undefined) return { handled: true, preventDefault: true };
+        const segs = getCommaSegments(lineStr);
+        const s = segs[seg];
+        if (!s) return { handled: true, preventDefault: true };
+        const rawSeg = lineStr.slice(s.trimStart, s.trimEnd).trim();
+
+        if (action === "focus_cursor") {
+          const off = globalOffsetBeforeCommaAfterSegment(v, line, seg);
+          composerPrompt.focus();
+          composerPrompt.setSelectionRange(off, off);
+          syncComposerTransPreviewActive();
+          return { handled: true, preventDefault: ev.button !== 0 };
+        }
+        if (action === "delete_segment") {
+          deleteComposerSegmentAtLineSeg(line, seg);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "replace_next") {
+          const ok = replaceComposerTransOneSegmentNext(line, seg);
+          if (!ok) showToast("无法替换（需词典命中单词条）", 1600);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "replace_prev") {
+          const ok = replaceComposerTransOneSegmentPrev(line, seg);
+          if (!ok) showToast("无法替换（需词典命中单词条）", 1600);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "replace_random") {
+          const ok = replaceComposerTransOneSegmentRandom(line, seg);
+          if (!ok) showToast("无法替换（需词典命中单词条）", 1600);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "wiki") {
+          const key = composerSegmentDictKeyForLookup(rawSeg) || rawSeg;
+          openDanbooruWikiForTag(key);
+          return { handled: true, preventDefault: true };
+        }
+        if (action === "add_to_list") {
+          composerTransChipAddSegmentToActiveList(line, seg);
+          return { handled: true, preventDefault: true };
+        }
+        return { handled: false, preventDefault: false };
+      }
+
+      /**
        * 译文对照：有译文只显示译文；无译文则显示原文便于补词典。
        * @param {string} text
        * @param {Map<string, string>} map
@@ -3279,7 +5368,8 @@
         const n = v.length;
         pos = Math.max(0, Math.min(pos, n));
         if (n === 0) return 0;
-        const lineStart = v.lastIndexOf("\n", pos - 1) + 1;
+        // pos===0 时不得用 lastIndexOf("\n", -1)：ES 会把 -1 变成 length-1，误把行首算到文末最后一个 \n 之后
+        const lineStart = pos === 0 ? 0 : v.lastIndexOf("\n", pos - 1) + 1;
         const nl = v.indexOf("\n", pos);
         const lineEnd = nl === -1 ? v.length : nl;
         const line = v.slice(lineStart, lineEnd);
@@ -3327,6 +5417,28 @@
         return off;
       }
 
+      /**
+       * 默认段落上屏：插入点取「目标段末尾」。
+       * 若全文仅一段且以单换行开头（首行为空、如 "\nfoo"），整段末尾会在第二行之后；
+       * 此时应落在段首（首行），与「第 1 段」语义一致。
+       * @param {string[]} parts
+       * @param {number} targetIndex0
+       */
+      function paragraphEndOffsetForDefaultInsert(parts, targetIndex0) {
+        const base = paragraphStartOffset(parts, targetIndex0);
+        const seg = parts[targetIndex0];
+        if (seg === undefined) return base;
+        if (
+          targetIndex0 === 0 &&
+          parts.length === 1 &&
+          seg.length > 0 &&
+          seg[0] === "\n"
+        ) {
+          return base;
+        }
+        return base + seg.length;
+      }
+
       /** @param {unknown} x 1=第一段；-1=最后一段 */
       function normalizeDefaultParagraphIndex(x) {
         if (x === null || x === undefined) return -1;
@@ -3357,8 +5469,13 @@
           after = after.replace(/^,\s*/, "");
         }
         let insertText = raw + ", ";
+        /** 若后续以空白开头：普通空格用「词+逗号」接原有空格，避免 `,  `；换行则用「词+, 」便于段末继续键入 */
         if (after.length > 0 && /^\s/.test(after)) {
-          insertText = raw + ",";
+          if (/^[\r\n]/.test(after)) {
+            insertText = raw + ", ";
+          } else {
+            insertText = raw + ",";
+          }
         }
         const tb = before.trimEnd();
         if (tb.length > 0 && !/[,\n]$/.test(tb)) {
@@ -3403,7 +5520,7 @@
         const v2 = joinComposerParagraphs(parts);
         composerPrompt.value = v2;
         parts = splitComposerParagraphs(composerPrompt.value);
-        const endOff = paragraphStartOffset(parts, targetIndex0) + parts[targetIndex0].length;
+        const endOff = paragraphEndOffsetForDefaultInsert(parts, targetIndex0);
         insertFragmentAtComposerSmart(fragment, endOff, { skipUndo: true });
       }
 
@@ -3464,9 +5581,12 @@
           delStart = segs[k - 1].end;
           delEnd = s.trimEnd;
         } else {
-          delStart = s.trimStart;
+          delStart = s.start;
           if (s.end < line.length && line[s.end] === ",") {
             delEnd = s.end + 1;
+            while (delEnd < line.length && line[delEnd] === " ") {
+              delEnd++;
+            }
           } else {
             delEnd = s.trimEnd;
           }
@@ -3529,9 +5649,481 @@
         }
         let out = keep.join(", ");
         if (hadTrailingComma && out.length > 0) {
-          out = out.replace(/\s*$/, "") + ",";
+          out = out.replace(/\s*$/, "") + ", ";
         }
         return out;
+      }
+
+      /**
+       * 组装栏中是否已出现该词条（单词按词干；单行逗号词组按整段；含换行词组不点亮）。
+       * @param {string} listWord
+       */
+      function isListWordPresentInComposerPrompt(listWord) {
+        if (!composerPrompt) return false;
+        const v = composerPrompt.value;
+        const lines = v.split("\n");
+        const keyFromList = composerSegmentDictKeyForLookup(listWord.trim());
+        if (!isPhraseGroupWord(listWord)) {
+          for (const line of lines) {
+            const segs = getCommaSegments(line);
+            for (const s of segs) {
+              const raw = line.slice(s.trimStart, s.trimEnd).trim();
+              if (raw && composerSegmentDictKeyForLookup(raw) === keyFromList) return true;
+            }
+          }
+          return false;
+        }
+        if (listWord.includes("\n")) return false;
+        for (const line of lines) {
+          const segs = getCommaSegments(line);
+          let k = 0;
+          while (k < segs.length) {
+            let matched = false;
+            for (let len = segs.length - k; len >= 1; len--) {
+              const parts = [];
+              for (let i = 0; i < len; i++) {
+                parts.push(line.slice(segs[k + i].trimStart, segs[k + i].trimEnd).trim());
+              }
+              const built = parts.join(", ");
+              if (
+                normalizeWordEntry({ word: built, translation: "" }).word ===
+                normalizeWordEntry({ word: listWord, translation: "" }).word
+              ) {
+                return true;
+              }
+            }
+            if (!matched) k++;
+          }
+        }
+        return false;
+      }
+
+      /**
+       * 收集组装栏中所有与快捷栏词条匹配的逗号段（单词按词干；单行词组按整段匹配）。
+       * @param {string} listWord
+       * @param {boolean} [silentPhraseToast] 为 true 时不提示「含换行词组」类 toast（列表批量操作时用）
+       * @returns {{ line: number, segIndices: number[] }[]}
+       */
+      function collectComposerHitsForListWord(listWord, silentPhraseToast) {
+        if (!composerPrompt) return [];
+        const v = composerPrompt.value;
+        const lines = v.split("\n");
+        /** @type {{ line: number, segIndices: number[] }[]} */
+        const hits = [];
+        const keyFromList = composerSegmentDictKeyForLookup(listWord.trim());
+        if (!isPhraseGroupWord(listWord)) {
+          lines.forEach((line, li) => {
+            const segs = getCommaSegments(line);
+            segs.forEach((s, k) => {
+              const raw = line.slice(s.trimStart, s.trimEnd).trim();
+              if (!raw) return;
+              if (composerSegmentDictKeyForLookup(raw) === keyFromList) {
+                hits.push({ line: li, segIndices: [k] });
+              }
+            });
+          });
+          return hits;
+        }
+        if (listWord.includes("\n")) {
+          if (!silentPhraseToast) showToast("词组含换行时暂不支持批量删/换", 1600);
+          return [];
+        }
+        lines.forEach((line, li) => {
+          const segs = getCommaSegments(line);
+          let k = 0;
+          while (k < segs.length) {
+            let matched = false;
+            for (let len = segs.length - k; len >= 1; len--) {
+              const parts = [];
+              for (let i = 0; i < len; i++) {
+                parts.push(line.slice(segs[k + i].trimStart, segs[k + i].trimEnd).trim());
+              }
+              const built = parts.join(", ");
+              if (
+                normalizeWordEntry({ word: built, translation: "" }).word ===
+                normalizeWordEntry({ word: listWord, translation: "" }).word
+              ) {
+                const segIndices = [];
+                for (let i = 0; i < len; i++) segIndices.push(k + i);
+                hits.push({ line: li, segIndices });
+                k += len;
+                matched = true;
+                break;
+              }
+            }
+            if (!matched) k++;
+          }
+        });
+        return hits;
+      }
+
+      /**
+       * 组装栏逗号段中，未出现在「任意已勾选快捷栏分页」的列表词条匹配中的段（按词干去重；顺序为组装栏中自上而下、从左到右的首次出现顺序）。
+       * @returns {string[]}
+       */
+      function computeQuickBarComposerOrphanSegments() {
+        /** @type {Set<string>} */
+        const covered = new Set();
+        if (!composerPrompt) return [];
+        for (const list of lists) {
+          if (getQuickBarPageIdsForList(list).length === 0) continue;
+          for (const raw of list.words) {
+            const e = normalizeWordEntry(raw);
+            if (!e.word) continue;
+            const hits = collectComposerHitsForListWord(e.word, true);
+            for (const h of hits) {
+              for (const k of h.segIndices) {
+                covered.add(h.line + ":" + k);
+              }
+            }
+          }
+        }
+        /** @type {string[]} */
+        const out = [];
+        /** @type {Set<string>} */
+        const seenDictKeys = new Set();
+        const v = composerPrompt.value;
+        const lines = v.split("\n");
+        lines.forEach((line, li) => {
+          const segs = getCommaSegments(line);
+          segs.forEach((s, k) => {
+            const raw = line.slice(s.trimStart, s.trimEnd).trim();
+            if (!raw) return;
+            if (covered.has(li + ":" + k)) return;
+            const dk = composerSegmentDictKeyForLookup(raw);
+            if (!dk) return;
+            if (seenDictKeys.has(dk)) return;
+            seenDictKeys.add(dk);
+            out.push(raw);
+          });
+        });
+        return out;
+      }
+
+      /**
+       * @param {string} listWord
+       * @param {{ skipUndo?: boolean, skipSave?: boolean, silentToast?: boolean, silentPhrase?: boolean }} [opts]
+       */
+      function deleteAllComposerOccurrencesOfListWord(listWord, opts) {
+        if (!composerPrompt) return false;
+        const silentPhrase = opts && opts.silentPhrase;
+        const silentToast = opts && opts.silentToast;
+        const skipUndo = opts && opts.skipUndo;
+        const skipSave = opts && opts.skipSave;
+        const hits = collectComposerHitsForListWord(listWord, silentPhrase);
+        if (hits.length === 0) {
+          if (!silentToast && (!isPhraseGroupWord(listWord) || !listWord.includes("\n"))) {
+            showToast("组装栏中未找到该词", 1400);
+          }
+          return false;
+        }
+        if (!skipUndo) composerPushUndoBefore();
+        const sorted = [...hits].sort((a, b) => {
+          if (a.line !== b.line) return b.line - a.line;
+          return Math.min(...b.segIndices) - Math.min(...a.segIndices);
+        });
+        let nv = composerPrompt.value;
+        for (const hit of sorted) {
+          const lines = nv.split("\n");
+          const lineText = lines[hit.line];
+          if (lineText === undefined) continue;
+          lines[hit.line] = deleteSegmentsFromLineByIndices(lineText, hit.segIndices);
+          nv = lines.join("\n");
+        }
+        composerPrompt.value = nv;
+        if (!skipSave) composerSaveAndAdjust();
+        if (!silentToast) showToast(`已删除 ${hits.length} 处`, 1400);
+        return true;
+      }
+
+      /** @param {{ line: number, segIndices: number[] }} h */
+      function composerHitDedupeKey(h) {
+        return h.line + ":" + [...h.segIndices].sort((a, b) => a - b).join(",");
+      }
+
+      /**
+       * 从当前行文本与命中信息得到用于「排除自身」的词典键（与列表词条比对一致）。
+       * @param {string} lineText
+       * @param {{ line: number, segIndices: number[] }} hit
+       * @returns {string | null}
+       */
+      function matchedExcludeKeyFromComposerLineHit(lineText, hit) {
+        const segs = getCommaSegments(lineText);
+        const parts = [];
+        for (const ik of hit.segIndices) {
+          const s = segs[ik];
+          if (!s) return null;
+          parts.push(lineText.slice(s.trimStart, s.trimEnd).trim());
+        }
+        const built = parts.join(", ");
+        const nw = normalizeWordEntry({ word: built, translation: "" }).word;
+        if (!nw) return null;
+        return composerSegmentDictKeyForLookup(nw.trim());
+      }
+
+      /**
+       * @param {WordList} list
+       * @param {string} excludeKey
+       * @returns {string[]}
+       */
+      function poolWordsFromListExcludingKey(list, excludeKey) {
+        /** @type {string[]} */
+        const pool = [];
+        for (const raw of list.words) {
+          const e = normalizeWordEntry(raw);
+          if (!e.word) continue;
+          if (composerSegmentDictKeyForLookup(e.word) === excludeKey) continue;
+          pool.push(e.word);
+        }
+        return pool;
+      }
+
+      /**
+       * 删除组装栏中所有与若干列表词表合并匹配的逗号段。
+       * @param {WordList[]} lists
+       * @param {string} [emptyNotFoundMsg]
+       */
+      function deleteAllComposerOccurrencesOfLists(lists, emptyNotFoundMsg) {
+        if (!composerPrompt) return;
+        if (lists.length === 0) {
+          showToast("当前分页无词组列表", 1600);
+          return;
+        }
+        const seen = new Set();
+        /** @type {{ line: number, segIndices: number[] }[]} */
+        const allHits = [];
+        for (const list of lists) {
+          for (const raw of list.words) {
+            const e = normalizeWordEntry(raw);
+            if (!e.word) continue;
+            for (const hit of collectComposerHitsForListWord(e.word, true)) {
+              const k = composerHitDedupeKey(hit);
+              if (seen.has(k)) continue;
+              seen.add(k);
+              allHits.push(hit);
+            }
+          }
+        }
+        if (allHits.length === 0) {
+          showToast(emptyNotFoundMsg || "组装栏中未找到该列表中的词", 1600);
+          return;
+        }
+        composerPushUndoBefore();
+        const sorted = [...allHits].sort((a, b) => {
+          if (a.line !== b.line) return b.line - a.line;
+          return Math.min(...b.segIndices) - Math.min(...a.segIndices);
+        });
+        let nv = composerPrompt.value;
+        for (const hit of sorted) {
+          const lines = nv.split("\n");
+          const lineText = lines[hit.line];
+          if (lineText === undefined) continue;
+          lines[hit.line] = deleteSegmentsFromLineByIndices(lineText, hit.segIndices);
+          nv = lines.join("\n");
+        }
+        composerPrompt.value = nv;
+        composerSaveAndAdjust();
+        showToast(`已删除 ${allHits.length} 处`, 1400);
+      }
+
+      /**
+       * 删除组装栏中所有与「该列表词表」匹配的逗号段。
+       * @param {WordList} list
+       */
+      function deleteAllComposerOccurrencesOfList(list) {
+        if (!composerPrompt) return;
+        if (!list.words.length) {
+          showToast("列表为空", 1200);
+          return;
+        }
+        deleteAllComposerOccurrencesOfLists([list]);
+      }
+
+      /**
+       * 删除组装栏中当前「其他」词组展示的全部逗号段命中（与列表标题「删整表命中」一致，一次撤销）。
+       * @param {string[]} orphanWords
+       */
+      function deleteAllComposerOccurrencesOfOrphanWords(orphanWords) {
+        if (!composerPrompt) return;
+        if (!orphanWords.length) {
+          showToast("没有「其他」词可删", 1200);
+          return;
+        }
+        const seen = new Set();
+        /** @type {{ line: number, segIndices: number[] }[]} */
+        const allHits = [];
+        for (const w of orphanWords) {
+          for (const hit of collectComposerHitsForListWord(w, true)) {
+            const k = composerHitDedupeKey(hit);
+            if (seen.has(k)) continue;
+            seen.add(k);
+            allHits.push(hit);
+          }
+        }
+        if (allHits.length === 0) {
+          showToast("组装栏中未找到「其他」词", 1600);
+          return;
+        }
+        composerPushUndoBefore();
+        const sorted = [...allHits].sort((a, b) => {
+          if (a.line !== b.line) return b.line - a.line;
+          return Math.min(...b.segIndices) - Math.min(...a.segIndices);
+        });
+        let nv = composerPrompt.value;
+        for (const hit of sorted) {
+          const lines = nv.split("\n");
+          const lineText = lines[hit.line];
+          if (lineText === undefined) continue;
+          lines[hit.line] = deleteSegmentsFromLineByIndices(lineText, hit.segIndices);
+          nv = lines.join("\n");
+        }
+        composerPrompt.value = nv;
+        composerSaveAndAdjust();
+        showToast(`已删除「其他」共 ${allHits.length} 处`, 1600);
+      }
+
+      /**
+       * @param {WordList} list
+       * @param {string} listWord
+       * @param {{ skipUndo?: boolean, skipSave?: boolean, silentToast?: boolean, silentPhrase?: boolean }} [opts]
+       */
+      function randomReplaceAllComposerOccurrencesOfListWord(list, listWord, opts) {
+        if (!composerPrompt) return false;
+        const silentPhrase = opts && opts.silentPhrase;
+        const silentToast = opts && opts.silentToast;
+        const skipUndo = opts && opts.skipUndo;
+        const skipSave = opts && opts.skipSave;
+        const excludeKey = composerSegmentDictKeyForLookup(listWord.trim());
+        /** @type {string[]} */
+        const pool = [];
+        for (const raw of list.words) {
+          const e = normalizeWordEntry(raw);
+          if (!e.word) continue;
+          if (composerSegmentDictKeyForLookup(e.word) === excludeKey) continue;
+          pool.push(e.word);
+        }
+        if (pool.length === 0) {
+          if (!silentToast) showToast("列表中没有其它词可替换", 1600);
+          return false;
+        }
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const hits = collectComposerHitsForListWord(listWord, silentPhrase);
+        if (hits.length === 0) {
+          if (!silentToast && (!isPhraseGroupWord(listWord) || !listWord.includes("\n"))) {
+            showToast("组装栏中未找到该词", 1400);
+          }
+          return false;
+        }
+        if (!skipUndo) composerPushUndoBefore();
+        const sorted = [...hits].sort((a, b) => {
+          if (a.line !== b.line) return b.line - a.line;
+          return Math.min(...b.segIndices) - Math.min(...a.segIndices);
+        });
+        let nv = composerPrompt.value;
+        for (const hit of sorted) {
+          const lines = nv.split("\n");
+          const lineText = lines[hit.line];
+          if (lineText === undefined) continue;
+          lines[hit.line] = replaceSegmentsInLineWithWord(lineText, hit.segIndices, pick);
+          nv = lines.join("\n");
+        }
+        composerPrompt.value = nv;
+        if (!skipSave) composerSaveAndAdjust();
+        if (!silentToast) showToast(`已替换 ${hits.length} 处 → ${pick}`, 1800);
+        return true;
+      }
+
+      /**
+       * 将组装栏中所有与若干列表词表匹配的片段随机替换：每一处命中用其所属列表的池子独立抽随机；
+       * 同一逗号段被多列表同时命中时，以 pageLists 中先出现的列表为准。
+       * @param {WordList[]} pageLists
+       * @param {string} [emptyHitsMsg]
+       * @param {string} [successLabel] toast 用「列表」或「分页」
+       */
+      function randomReplaceAllComposerOccurrencesOfQuickBarPage(pageLists, emptyHitsMsg, successLabel) {
+        if (!composerPrompt) return;
+        if (pageLists.length === 0) {
+          showToast("当前分页无词组列表", 1600);
+          return;
+        }
+        /** @type {Map<string, { hit: { line: number, segIndices: number[] }, list: WordList }>} */
+        const byKey = new Map();
+        for (const list of pageLists) {
+          for (const raw of list.words) {
+            const e = normalizeWordEntry(raw);
+            if (!e.word) continue;
+            for (const hit of collectComposerHitsForListWord(e.word, true)) {
+              const k = composerHitDedupeKey(hit);
+              if (byKey.has(k)) continue;
+              byKey.set(k, { hit, list });
+            }
+          }
+        }
+        if (byKey.size === 0) {
+          showToast(emptyHitsMsg || "组装栏中未找到该列表中的词", 1600);
+          return;
+        }
+        const v0 = composerPrompt.value;
+        let anyDoable = false;
+        for (const { hit, list } of byKey.values()) {
+          const lines = v0.split("\n");
+          const lineText = lines[hit.line];
+          if (lineText === undefined) continue;
+          const exKey = matchedExcludeKeyFromComposerLineHit(lineText, hit);
+          if (exKey === null) continue;
+          if (poolWordsFromListExcludingKey(list, exKey).length > 0) {
+            anyDoable = true;
+            break;
+          }
+        }
+        if (!anyDoable) {
+          showToast("无法替换（列表中无其它词或无可替换处）", 2200);
+          return;
+        }
+        composerPushUndoBefore();
+        const sorted = [...byKey.values()].sort((a, b) => {
+          const ha = a.hit;
+          const hb = b.hit;
+          if (ha.line !== hb.line) return hb.line - ha.line;
+          return Math.min(...hb.segIndices) - Math.min(...ha.segIndices);
+        });
+        let nv = composerPrompt.value;
+        let replacedCount = 0;
+        for (const { hit, list } of sorted) {
+          const lines = nv.split("\n");
+          const lineText = lines[hit.line];
+          if (lineText === undefined) continue;
+          const exKey = matchedExcludeKeyFromComposerLineHit(lineText, hit);
+          if (exKey === null) continue;
+          const pool = poolWordsFromListExcludingKey(list, exKey);
+          if (pool.length === 0) continue;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          lines[hit.line] = replaceSegmentsInLineWithWord(lineText, hit.segIndices, pick);
+          nv = lines.join("\n");
+          replacedCount++;
+        }
+        composerPrompt.value = nv;
+        composerSaveAndAdjust();
+        const label = successLabel || "列表";
+        if (replacedCount > 0) showToast(`已按${label}完成随机替换（${replacedCount} 处）`, 2000);
+        else showToast("无法替换（列表中无其它词或无可替换处）", 2200);
+      }
+
+      /**
+       * 将组装栏中所有与「该列表词表」匹配的片段，每一处命中各自独立随机替换为同列表中的其它词（含重复列表词条时仍按命中分别抽随机）。
+       * @param {WordList} list
+       */
+      function randomReplaceAllComposerOccurrencesOfEntireList(list) {
+        if (!composerPrompt) return;
+        if (list.words.length < 2) {
+          showToast("列表至少需 2 个词才可随机替换", 1800);
+          return;
+        }
+        randomReplaceAllComposerOccurrencesOfQuickBarPage(
+          [list],
+          "组装栏中未找到该列表中的词",
+          "列表"
+        );
       }
 
       /**
@@ -3580,7 +6172,7 @@
         let out = parts.join(", ");
         const hadTrailingComma = /,\s*$/.test(line);
         if (hadTrailingComma && out.length > 0) {
-          out = out.replace(/\s*$/, "") + ",";
+          out = out.replace(/\s*$/, "") + ", ";
         }
         return out;
       }
@@ -3860,9 +6452,19 @@
         /** @type {WordList[]} */
         const out = [];
         for (const list of lists) {
-          if (list.quickBarPageId === currentQuickBarPageId) out.push(list);
+          if (listHasQuickBarPage(list, currentQuickBarPageId)) out.push(list);
         }
         return out;
+      }
+
+      /** @returns {WordList | null} */
+      function getFallbackListForQuickBarOther() {
+        const cur = orderedListsForCurrentQuickBarPage();
+        if (cur.length) return cur[0];
+        for (const list of lists) {
+          if (getQuickBarPageIdsForList(list).length > 0) return list;
+        }
+        return null;
       }
 
       /** @param {string} pageId */
@@ -3901,6 +6503,26 @@
           settingComposerMonospaceEl.checked = composerInputMonospace;
         }
         applyComposerMonospaceFont();
+      }
+
+      function syncComposerDoubleSpaceCommaToggle() {
+        if (settingComposerDoubleSpaceCommaEl instanceof HTMLInputElement) {
+          settingComposerDoubleSpaceCommaEl.checked = composerDoubleSpaceComma;
+        }
+      }
+
+      /**
+       * 将连续两个空格变为「, 」（长度不变）；若两空格紧跟在逗号后则不替换，避免 ",  " 变 ", , "。
+       * @param {string} text
+       */
+      function applyComposerDoubleSpaceCommaTransform(text) {
+        let out = text;
+        let prev;
+        do {
+          prev = out;
+          out = out.replace(/(^|[^,])  /g, "$1, ");
+        } while (out !== prev);
+        return out;
       }
 
       function applyComposerFontSize() {
@@ -3950,6 +6572,110 @@
         applyComposerWorkspaceFullWidth();
       }
 
+      function applyComposerSplitRatio() {
+        const row = screenWorkstationEl;
+        if (!row) return;
+        const r = Math.min(COMPOSER_SPLIT_RATIO_MAX, Math.max(COMPOSER_SPLIT_RATIO_MIN, composerSplitRatio));
+        composerSplitRatio = r;
+        const lf = Math.round(composerSplitRatio * 100);
+        const rf = 100 - lf;
+        row.style.gridTemplateColumns = `minmax(0, ${lf}fr) minmax(0, ${rf}fr)`;
+        const handle = document.getElementById("composerSplitHandle");
+        if (handle) {
+          handle.style.left = `${composerSplitRatio * 100}%`;
+        }
+        const track = document.getElementById("composerSplitTrack");
+        if (track) {
+          track.setAttribute("aria-valuenow", String(Math.round(composerSplitRatio * 100)));
+        }
+      }
+
+      function bindComposerSplitDrag() {
+        const track = document.getElementById("composerSplitTrack");
+        if (!track || track._composerSplitBound) return;
+        track._composerSplitBound = true;
+        let dragging = false;
+        function ratioFromClientX(clientX) {
+          const r = track.getBoundingClientRect();
+          if (r.width <= 2) return composerSplitRatio;
+          return (clientX - r.left) / r.width;
+        }
+        function applyRatioLive(raw) {
+          composerSplitRatio = Math.min(COMPOSER_SPLIT_RATIO_MAX, Math.max(COMPOSER_SPLIT_RATIO_MIN, raw));
+          applyComposerSplitRatio();
+        }
+        function onMove(e) {
+          if (!dragging) return;
+          applyRatioLive(ratioFromClientX(e.clientX));
+        }
+        function onUp() {
+          if (dragging) {
+            saveComposerSplitRatio(composerSplitRatio);
+          }
+          dragging = false;
+          window.removeEventListener("mousemove", onMove);
+          window.removeEventListener("mouseup", onUp);
+        }
+        track.addEventListener("mousedown", (e) => {
+          if (e.button !== 0) return;
+          e.preventDefault();
+          dragging = true;
+          applyRatioLive(ratioFromClientX(e.clientX));
+          window.addEventListener("mousemove", onMove);
+          window.addEventListener("mouseup", onUp);
+        });
+        track.addEventListener("keydown", (e) => {
+          if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+          e.preventDefault();
+          const step = e.shiftKey ? 0.05 : 0.02;
+          applyRatioLive(composerSplitRatio + (e.key === "ArrowRight" ? step : -step));
+          saveComposerSplitRatio(composerSplitRatio);
+        });
+      }
+
+      /** 布局滑条默认收起为小圆点；点击展开，失焦或 Esc 或点外部收起 */
+      function setComposerSplitCollapsed(collapsed) {
+        if (!composerSplitWrapEl) return;
+        composerSplitWrapEl.classList.toggle("composer-split-inline--collapsed", collapsed);
+        if (composerSplitRevealEl) {
+          composerSplitRevealEl.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        }
+        if (composerSplitTrackEl) {
+          composerSplitTrackEl.tabIndex = collapsed ? -1 : 0;
+          if (collapsed) composerSplitTrackEl.blur();
+        }
+      }
+
+      function bindComposerSplitExpandCollapse() {
+        if (!composerSplitWrapEl || composerSplitWrapEl._composerSplitCollapseBound) return;
+        composerSplitWrapEl._composerSplitCollapseBound = true;
+        setComposerSplitCollapsed(true);
+        composerSplitRevealEl?.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setComposerSplitCollapsed(false);
+        });
+        document.addEventListener(
+          "mousedown",
+          (e) => {
+            if (!composerSplitWrapEl || composerSplitWrapEl.hidden) return;
+            if (composerSplitWrapEl.classList.contains("composer-split-inline--collapsed")) return;
+            const t = e.target;
+            if (t instanceof Node && composerSplitWrapEl.contains(t)) return;
+            setComposerSplitCollapsed(true);
+          },
+          true
+        );
+        document.addEventListener("keydown", (e) => {
+          if (e.key !== "Escape") return;
+          if (!composerSplitWrapEl || composerSplitWrapEl.hidden) return;
+          if (composerSplitWrapEl.classList.contains("composer-split-inline--collapsed")) return;
+          if (!composerSplitWrapEl.contains(document.activeElement)) return;
+          setComposerSplitCollapsed(true);
+          composerSplitRevealEl?.focus();
+          e.preventDefault();
+        });
+      }
+
       function syncQuickBarPageLoopToggle() {
         const el = document.getElementById("settingQuickBarPageLoop");
         if (el instanceof HTMLInputElement) el.checked = quickBarPageLoopEnabled;
@@ -3958,6 +6684,11 @@
       function syncQuickBarListTitlesInlineToggle() {
         const el = document.getElementById("settingQuickBarListTitlesInline");
         if (el instanceof HTMLInputElement) el.checked = quickBarListTitlesInline;
+      }
+
+      function syncQuickBarOtherBlockPlacementSelect() {
+        const el = document.getElementById("settingQuickBarOtherBlockPlacement");
+        if (el instanceof HTMLSelectElement) el.value = quickBarOtherBlockPlacement;
       }
 
       function renderSettingsQuickBarPagesList() {
@@ -3985,6 +6716,23 @@
               inp.value = page.name;
             }
           });
+          const riskyLabel = document.createElement("label");
+          riskyLabel.className = "settings-page-title-risky";
+          const riskyCb = document.createElement("input");
+          riskyCb.type = "checkbox";
+          riskyCb.checked = p.titleClickRiskyEnabled === true;
+          riskyCb.title =
+            "开启：该分页标题可点击「上屏 / 默认段落上屏 / 组装栏随机替换」。关闭（默认）：标题仅响应「从组装栏删除该分页全部词」。";
+          riskyCb.addEventListener("change", () => {
+            const page = quickBarPages.find((x) => x.id === p.id);
+            if (!page) return;
+            page.titleClickRiskyEnabled = riskyCb.checked;
+            saveQuickBarPagesToStorage(quickBarPages);
+          });
+          riskyLabel.appendChild(riskyCb);
+          riskyLabel.appendChild(
+            document.createTextNode("分页标题：上屏 / 随机替换")
+          );
           const actions = document.createElement("div");
           actions.className = "settings-page-row-actions";
           const up = document.createElement("button");
@@ -4022,11 +6770,13 @@
           del.disabled = quickBarPages.length <= 1;
           del.addEventListener("click", () => {
             if (quickBarPages.length <= 1) return;
-            if (!confirm("删除此分页？使用该分页的列表将改为「无」。")) return;
+            if (!confirm("删除此分页？各列表在该分页上的快捷栏展示将被取消（列表本身不删除）。")) return;
             const id = p.id;
             quickBarPages = quickBarPages.filter((x) => x.id !== id);
             for (const list of lists) {
-              if (list.quickBarPageId === id) list.quickBarPageId = null;
+              if (Array.isArray(list.quickBarPageIds)) {
+                list.quickBarPageIds = list.quickBarPageIds.filter((x) => x !== id);
+              }
             }
             if (currentQuickBarPageId === id) {
               currentQuickBarPageId = quickBarPages[0].id;
@@ -4041,6 +6791,7 @@
           actions.appendChild(down);
           actions.appendChild(del);
           li.appendChild(inp);
+          li.appendChild(riskyLabel);
           li.appendChild(actions);
           ul.appendChild(li);
         });
@@ -4056,7 +6807,10 @@
           renderSettingsQuickBarPagesList();
           syncQuickBarPageLoopToggle();
           syncQuickBarListTitlesInlineToggle();
+          syncQuickBarOtherBlockPlacementSelect();
+          initSettingsClickActionsPanels();
           syncComposerMonospaceToggle();
+          syncComposerDoubleSpaceCommaToggle();
           syncComposerFontSizeSlider();
           syncComposerWorkspaceFullWidthToggle();
         }
@@ -4119,11 +6873,46 @@
         }
       }
 
+      /** 快捷栏悬停时用于译文区联动的词条（与 collectComposerHitsForListWord 一致） */
+      let quickBarHoverComposerTransWord = null;
+
+      function clearQuickBarHoverComposerTransPreviewDomOnly() {
+        if (!composerTransPreview) return;
+        composerTransPreview.querySelectorAll(".composer-trans-preview-chip.is-quick-hover").forEach((el) => {
+          el.classList.remove("is-quick-hover");
+        });
+      }
+
+      function clearQuickBarHoverComposerTransPreview() {
+        quickBarHoverComposerTransWord = null;
+        clearQuickBarHoverComposerTransPreviewDomOnly();
+      }
+
+      /**
+       * 快捷词悬停：译文对照区中对应逗号段呈现与译文 chip 鼠标悬停（:hover）相同的效果。
+       * @param {string} listWord
+       */
+      function applyQuickBarHoverComposerTransPreview(listWord) {
+        clearQuickBarHoverComposerTransPreviewDomOnly();
+        if (!listWord || !composerTransPreview || !showComposerInputTranslations) return;
+        quickBarHoverComposerTransWord = listWord;
+        const hits = collectComposerHitsForListWord(listWord, true);
+        for (const h of hits) {
+          for (const seg of h.segIndices) {
+            const chip = composerTransPreview.querySelector(
+              '.composer-trans-preview-chip[data-line="' + h.line + '"][data-seg="' + seg + '"]'
+            );
+            if (chip) chip.classList.add("is-quick-hover");
+          }
+        }
+      }
+
       function renderComposerTransPreview() {
         if (!composerPrompt || !composerTransPreview) return;
         if (!showComposerInputTranslations) {
           composerTransPreview.innerHTML = "";
           composerTransPreview.hidden = true;
+          clearQuickBarHoverComposerTransPreview();
           return;
         }
         const v = composerPrompt.value;
@@ -4131,10 +6920,14 @@
         composerTransPreview.innerHTML = buildComposerTransPreviewHtml(v, map);
         composerTransPreview.hidden = !v.trim().length;
         syncComposerTransPreviewActive();
+        if (quickBarHoverComposerTransWord) {
+          applyQuickBarHoverComposerTransPreview(quickBarHoverComposerTransWord);
+        }
       }
 
       /** @type {HTMLDivElement | null} */
       let quickChipHoverTooltipEl = null;
+
       let quickChipHoverTooltipDismissBound = false;
 
       function bindQuickChipHoverTooltipDismiss() {
@@ -4144,13 +6937,19 @@
           "scroll",
           () => {
             hideQuickChipHoverTooltip();
-            hideQuickChipWikiHint();
           },
           true
         );
+        /** 子元素内滚轮滚动时 scroll 不会冒泡到 window，用 wheel 统一收起预览 */
+        window.addEventListener(
+          "wheel",
+          () => {
+            hideQuickChipHoverTooltip();
+          },
+          { passive: true, capture: true }
+        );
         window.addEventListener("resize", () => {
           hideQuickChipHoverTooltip();
-          hideQuickChipWikiHint();
         });
       }
 
@@ -4182,9 +6981,12 @@
        * @param {boolean} [translationColor] 为 true 时用词典译文色（仅原文悬停显示译文时）
        */
       function showQuickChipHoverTooltip(text, anchor, translationColor) {
-        if (!text || !anchor) return;
+        if (!anchor) return;
+        const base = text == null ? "" : String(text);
+        const display = base;
+        if (!display.trim()) return;
         const t = ensureQuickChipHoverTooltip();
-        t.textContent = text;
+        t.textContent = display;
         t.classList.toggle("quick-chip-hover-tooltip--tr", Boolean(translationColor));
         t.hidden = false;
         t.style.visibility = "hidden";
@@ -4211,57 +7013,37 @@
         });
       }
 
-      /** @type {HTMLDivElement | null} */
-      let quickChipWikiHintEl = null;
-
-      function ensureQuickChipWikiHint() {
-        if (!quickChipWikiHintEl) {
-          const w = document.createElement("div");
-          w.id = "quickChipWikiHint";
-          w.className = "quick-chip-wiki-hint";
-          w.setAttribute("role", "tooltip");
-          w.textContent = "↗wiki";
-          w.hidden = true;
-          document.body.appendChild(w);
-          quickChipWikiHintEl = w;
+      /**
+       * 快捷词按钮 data-qb-* 与 showQuickChipHoverTooltip 逻辑一致。
+       * @param {HTMLElement} btn
+       */
+      function applyQuickChipHoverTooltipFromDataset(btn) {
+        if (!btn || !btn.classList.contains("quick-chip")) return;
+        const mode = btn.dataset.qbMode;
+        if (!mode) return;
+        let word = "";
+        let translation = "";
+        try {
+          word = decodeURIComponent(btn.getAttribute("data-qb-word") || "");
+        } catch {
+          word = "";
         }
-        return quickChipWikiHintEl;
-      }
-
-      function hideQuickChipWikiHint() {
-        if (quickChipWikiHintEl) {
-          quickChipWikiHintEl.hidden = true;
-          quickChipWikiHintEl.style.visibility = "";
+        try {
+          translation = decodeURIComponent(btn.getAttribute("data-qb-tr") || "");
+        } catch {
+          translation = "";
         }
-      }
-
-      /** @param {HTMLElement} anchor */
-      function showQuickChipWikiHint(anchor) {
-        if (!anchor) return;
-        const w = ensureQuickChipWikiHint();
-        w.hidden = false;
-        w.style.visibility = "hidden";
-        requestAnimationFrame(() => {
-          if (!quickChipWikiHintEl || quickChipWikiHintEl.hidden) return;
-          const r = anchor.getBoundingClientRect();
-          const pad = 6;
-          const vw = window.innerWidth;
-          const vh = window.innerHeight;
-          const tw = w.offsetWidth;
-          const th = w.offsetHeight;
-          let left = r.left + r.width / 2 - tw / 2;
-          left = Math.max(8, Math.min(left, vw - tw - 8));
-          let top = r.top - th - pad;
-          if (top < 8) {
-            top = r.bottom + pad;
-          }
-          if (top + th > vh - 8) {
-            top = Math.max(8, vh - th - 8);
-          }
-          w.style.left = left + "px";
-          w.style.top = top + "px";
-          w.style.visibility = "visible";
-        });
+        if (mode === "word") {
+          showQuickChipHoverTooltip(translation ? translation : word, btn, Boolean(translation));
+        } else if (mode === "tr") {
+          showQuickChipHoverTooltip(word, btn, false);
+        } else {
+          const parts = [];
+          if (translation) parts.push(translation);
+          if (word) parts.push(word);
+          const base = parts.length ? parts.join("\n\n") : word || "";
+          showQuickChipHoverTooltip(base, btn, Boolean(translation));
+        }
       }
 
       /** @param {string} tag */
@@ -4356,21 +7138,123 @@
       }
 
       function syncQuickBarPageSelect() {
-        const sel = document.getElementById("quickbarPageSelect");
-        if (!sel) return;
+        const container = document.getElementById("quickbarPageSelect");
+        if (!container) return;
         const list = getActiveList();
-        sel.innerHTML = "";
-        const optNone = document.createElement("option");
-        optNone.value = "";
-        optNone.textContent = "无";
-        sel.appendChild(optNone);
-        for (const p of quickBarPages) {
-          const o = document.createElement("option");
-          o.value = p.id;
-          o.textContent = p.name;
-          sel.appendChild(o);
+        container.innerHTML = "";
+        if (!list) {
+          container.hidden = true;
+          return;
         }
-        if (list) sel.value = list.quickBarPageId || "";
+        container.hidden = false;
+
+        const toolbar = document.createElement("div");
+        toolbar.className = "quickbar-pages-toolbar";
+
+        const collapsed = loadQuickBarPagesPanelCollapsed();
+
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.className = "quickbar-pages-toggle";
+        toggleBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+        toggleBtn.textContent = collapsed ? "▸ 快捷栏分页" : "▾ 快捷栏分页";
+
+        const summary = document.createElement("span");
+        summary.className = "quickbar-pages-summary";
+        function updateQuickBarPagesSummary() {
+          const L = getActiveList();
+          if (!L) {
+            summary.textContent = "";
+            return;
+          }
+          const ids = getQuickBarPageIdsForList(L);
+          if (ids.length === 0) {
+            summary.textContent = "未加入任何分页";
+          } else {
+            const names = ids
+              .map((id) => quickBarPages.find((pg) => pg.id === id)?.name || id)
+              .filter(Boolean);
+            const joined = names.join("、");
+            summary.textContent =
+              "已选 " + ids.length + " 个：" + (joined.length > 36 ? joined.slice(0, 36) + "…" : joined);
+          }
+        }
+        updateQuickBarPagesSummary();
+
+        const clearBtn = document.createElement("button");
+        clearBtn.type = "button";
+        clearBtn.className = "quickbar-pages-clear";
+        clearBtn.textContent = "全部取消";
+        clearBtn.title = "取消勾选所有快捷栏分页";
+        function syncClearDisabled() {
+          const L = getActiveList();
+          clearBtn.disabled = !L || getQuickBarPageIdsForList(L).length === 0;
+        }
+        syncClearDisabled();
+        clearBtn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const L = getActiveList();
+          if (!L) return;
+          if (getQuickBarPageIdsForList(L).length === 0) return;
+          L.quickBarPageIds = [];
+          persist();
+          renderQuickBar();
+          syncQuickBarPageSelect();
+          showToast("已取消全部快捷栏分页", 1400);
+        });
+
+        const panel = document.createElement("div");
+        panel.className = "quickbar-pages-panel";
+        panel.id = "quickbarPageSelectPanel";
+        panel.setAttribute("role", "group");
+        panel.setAttribute("aria-label", "快捷栏分页多选");
+        panel.hidden = collapsed;
+        toggleBtn.setAttribute("aria-controls", panel.id);
+
+        toggleBtn.addEventListener("click", () => {
+          const was = loadQuickBarPagesPanelCollapsed();
+          saveQuickBarPagesPanelCollapsed(!was);
+          const nowCollapsed = loadQuickBarPagesPanelCollapsed();
+          panel.hidden = nowCollapsed;
+          toggleBtn.setAttribute("aria-expanded", nowCollapsed ? "false" : "true");
+          toggleBtn.textContent = nowCollapsed ? "▸ 快捷栏分页" : "▾ 快捷栏分页";
+        });
+
+        const inner = document.createElement("div");
+        inner.className = "editor-title-quickbar-pages-inner";
+
+        for (const p of quickBarPages) {
+          const label = document.createElement("label");
+          label.className = "quickbar-page-checkbox";
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.value = p.id;
+          cb.checked = listHasQuickBarPage(list, p.id);
+          cb.addEventListener("change", () => {
+            const L = getActiveList();
+            if (!L) return;
+            if (!Array.isArray(L.quickBarPageIds)) L.quickBarPageIds = [];
+            if (cb.checked) {
+              if (!L.quickBarPageIds.includes(p.id)) L.quickBarPageIds.push(p.id);
+            } else {
+              L.quickBarPageIds = L.quickBarPageIds.filter((x) => x !== p.id);
+            }
+            persist();
+            renderQuickBar();
+            updateQuickBarPagesSummary();
+            syncClearDisabled();
+          });
+          label.appendChild(cb);
+          label.appendChild(document.createTextNode(p.name));
+          inner.appendChild(label);
+        }
+
+        panel.appendChild(inner);
+        toolbar.appendChild(toggleBtn);
+        toolbar.appendChild(summary);
+        toolbar.appendChild(clearBtn);
+        container.appendChild(toolbar);
+        container.appendChild(panel);
       }
 
       function syncListDefaultParagraphSelect() {
@@ -4409,6 +7293,153 @@
         }
       }
 
+      /**
+       * @param {string[]} orphanWords
+       * @returns {HTMLElement}
+       */
+      function buildQuickBarOtherBlock(orphanWords) {
+        const block = document.createElement("div");
+        block.className = "quick-bar-block quick-bar-block--other";
+        block.dataset.listId = QUICKBAR_OTHER_LIST_ID;
+        block.dataset.listName = "其他";
+
+        if (quickBarListTitlesInline) {
+          const listTitleRow = document.createElement("div");
+          listTitleRow.className = "quick-bar-list-title-row";
+          const titleHit = document.createElement("span");
+          titleHit.className = "quick-bar-list-title-hit";
+          titleHit.textContent = "其他";
+          listTitleRow.appendChild(titleHit);
+          titleHit.addEventListener("mousedown", (ev) => {
+            if (ev.button === 1 || ev.button === 2) {
+              const r = handleQuickBarOtherTitlePointer(ev, orphanWords);
+              if (r.handled && r.preventDefault) ev.preventDefault();
+            }
+          });
+          titleHit.addEventListener("click", (ev) => {
+            if (ev.button !== 0) return;
+            const r = handleQuickBarOtherTitlePointer(ev, orphanWords);
+            if (r.handled && r.preventDefault) ev.preventDefault();
+          });
+          titleHit.addEventListener("contextmenu", (ev) => {
+            const c = getQuickBarClickCombo(ev);
+            if (c && getQuickBarOtherActionForCombo(c) !== "none") {
+              ev.preventDefault();
+            }
+          });
+          titleHit.addEventListener("auxclick", (ev) => {
+            if (ev.button === 1) {
+              const c = getQuickBarClickCombo(ev);
+              if (c && getQuickBarOtherActionForCombo(c) !== "none") {
+                ev.preventDefault();
+              }
+            }
+          });
+          block.appendChild(listTitleRow);
+        }
+
+        const chips = document.createElement("div");
+        chips.className = "quick-bar-chips";
+        const mode = quickBarTransMode;
+        orphanWords.forEach((ow) => {
+          const dk = composerSegmentDictKeyForLookup(ow);
+          const e = normalizeWordEntry({
+            word: ow,
+            translation: lookupTranslationForWordKey(dk),
+          });
+          if (!e.word) return;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "quick-chip quick-chip--other";
+          const phraseLike = isPhraseGroupWord(e.word);
+          const wordCapsule =
+            phraseLike && e.word.trim() ? phraseWordCollapsedLabel(e.word) : e.word;
+          if (mode === "both" && e.translation) {
+            btn.classList.add("quick-chip--both");
+            const wSpan = document.createElement("span");
+            wSpan.className = "quick-chip-word";
+            wSpan.textContent = phraseLike ? wordCapsule : e.word;
+            btn.appendChild(wSpan);
+            const trSpan = document.createElement("span");
+            trSpan.className = "quick-chip-tr";
+            trSpan.textContent = phraseLike
+              ? phraseTranslationQuickBarDisplay(e.translation)
+              : e.translation;
+            btn.appendChild(trSpan);
+          } else if (mode === "tr") {
+            const trSpan = document.createElement("span");
+            trSpan.className = "quick-chip-tr";
+            trSpan.textContent =
+              phraseLike && e.translation
+                ? phraseTranslationQuickBarDisplay(e.translation)
+                : e.translation || (phraseLike ? wordCapsule : e.word);
+            btn.appendChild(trSpan);
+          } else {
+            btn.textContent = phraseLike ? wordCapsule : e.word;
+          }
+          if (mode === "word" || mode === "tr") {
+            btn.removeAttribute("title");
+          } else {
+            btn.title = e.translation ? e.translation : e.word;
+          }
+
+          btn.dataset.qbMode = mode;
+          btn.setAttribute("data-qb-word", encodeURIComponent(e.word));
+          btn.setAttribute("data-qb-tr", encodeURIComponent(e.translation || ""));
+
+          function updateQuickChipHover() {
+            applyQuickChipHoverTooltipFromDataset(btn);
+          }
+
+          btn.addEventListener("mouseenter", () => {
+            updateQuickChipHover();
+            applyQuickBarHoverComposerTransPreview(e.word);
+          });
+          btn.addEventListener("mousemove", updateQuickChipHover);
+          btn.addEventListener("mouseleave", () => {
+            hideQuickChipHoverTooltip();
+            clearQuickBarHoverComposerTransPreview();
+          });
+
+          btn.addEventListener("mousedown", (ev) => {
+            hideQuickChipHoverTooltip();
+            if (ev.button === 1 || ev.button === 2) {
+              const r = handleQuickBarChipPointer(ev, e.word, QUICKBAR_OTHER_FAKE_LIST);
+              if (r.handled && r.preventDefault) {
+                ev.preventDefault();
+              }
+            }
+          });
+          btn.addEventListener("click", (ev) => {
+            if (ev.button !== 0) return;
+            hideQuickChipHoverTooltip();
+            const r = handleQuickBarChipPointer(ev, e.word, QUICKBAR_OTHER_FAKE_LIST);
+            if (r.handled && r.preventDefault) {
+              ev.preventDefault();
+            }
+          });
+          btn.addEventListener("contextmenu", (ev) => {
+            hideQuickChipHoverTooltip();
+            const c = getQuickBarClickCombo(ev);
+            if (c && getQuickBarOtherActionForCombo(c) !== "none") {
+              ev.preventDefault();
+            }
+          });
+          btn.addEventListener("auxclick", (ev) => {
+            if (ev.button === 1) {
+              const c = getQuickBarClickCombo(ev);
+              if (c && getQuickBarOtherActionForCombo(c) !== "none") {
+                ev.preventDefault();
+              }
+            }
+          });
+          chips.appendChild(btn);
+        });
+
+        block.appendChild(chips);
+        return block;
+      }
+
       function renderQuickBar() {
         if (!quickBar) return;
         const pageNumEl = document.getElementById("quickBarPageNum");
@@ -4429,13 +7460,27 @@
         quickBar.innerHTML = "";
         const hoverTitleEl = document.getElementById("quickBarHoverTitle");
         if (hoverTitleEl) hoverTitleEl.hidden = true;
+        const pageIdx = quickBarPages.findIndex((x) => x.id === currentQuickBarPageId);
+        const isFirstPage = pageIdx === 0;
+        const isLastPage = pageIdx >= 0 && pageIdx === quickBarPages.length - 1;
+        const placement = quickBarOtherBlockPlacement;
+        const orphanWords = computeQuickBarComposerOrphanSegments();
+        const showOtherBlock =
+          placement !== "none" &&
+          orphanWords.length > 0 &&
+          pageIdx >= 0 &&
+          (placement === "every" ||
+            (placement === "first" && isFirstPage) ||
+            (placement === "last" && isLastPage));
+
         const pageLists = orderedListsForCurrentQuickBarPage();
         if (pageLists.length === 0) {
           const empty = document.createElement("div");
           empty.className = "quick-bar-empty";
           empty.textContent =
-            "当前分页暂无词组列表。在词典中将列表的「快捷栏默认分页」设为本分页；选「无」则不在快捷栏显示。";
+            "当前分页暂无词组列表。在词典标题旁勾选「快捷栏分页」，将本列表加入本分页（可多选）；不勾选任何分页则不在快捷栏显示。";
           quickBar.appendChild(empty);
+          if (showOtherBlock) quickBar.appendChild(buildQuickBarOtherBlock(orphanWords));
           return;
         }
         for (const list of pageLists) {
@@ -4448,7 +7493,35 @@
           if (quickBarListTitlesInline) {
             const listTitleRow = document.createElement("div");
             listTitleRow.className = "quick-bar-list-title-row";
-            listTitleRow.textContent = block.dataset.listName;
+            const titleHit = document.createElement("span");
+            titleHit.className = "quick-bar-list-title-hit";
+            titleHit.textContent = block.dataset.listName;
+            listTitleRow.appendChild(titleHit);
+            titleHit.addEventListener("mousedown", (ev) => {
+              if (ev.button === 1 || ev.button === 2) {
+                const r = handleQuickBarListTitlePointer(ev, list);
+                if (r.handled && r.preventDefault) ev.preventDefault();
+              }
+            });
+            titleHit.addEventListener("click", (ev) => {
+              if (ev.button !== 0) return;
+              const r = handleQuickBarListTitlePointer(ev, list);
+              if (r.handled && r.preventDefault) ev.preventDefault();
+            });
+            titleHit.addEventListener("contextmenu", (ev) => {
+              const c = getQuickBarClickCombo(ev);
+              if (c && getQuickBarActionForCombo(c) !== "none") {
+                ev.preventDefault();
+              }
+            });
+            titleHit.addEventListener("auxclick", (ev) => {
+              if (ev.button === 1) {
+                const c = getQuickBarClickCombo(ev);
+                if (c && getQuickBarActionForCombo(c) !== "none") {
+                  ev.preventDefault();
+                }
+              }
+            });
             block.appendChild(listTitleRow);
           }
 
@@ -4500,57 +7573,58 @@
                 btn.title = e.translation ? e.translation : e.word;
               }
 
-              function updateQuickChipHover() {
-                if (document.body.classList.contains("composer-wiki-modifier")) {
-                  hideQuickChipHoverTooltip();
-                  showQuickChipWikiHint(btn);
-                  return;
-                }
-                hideQuickChipWikiHint();
-                if (mode === "word") {
-                  showQuickChipHoverTooltip(e.translation ? e.translation : e.word, btn, Boolean(e.translation));
-                } else if (mode === "tr") {
-                  showQuickChipHoverTooltip(e.word, btn, false);
-                }
+              btn.dataset.qbMode = mode;
+              btn.setAttribute("data-qb-word", encodeURIComponent(e.word));
+              btn.setAttribute("data-qb-tr", encodeURIComponent(e.translation || ""));
+              if (isListWordPresentInComposerPrompt(e.word)) {
+                btn.classList.add("quick-chip--in-composer");
               }
 
-              btn.addEventListener("mouseenter", updateQuickChipHover);
-              btn.addEventListener("mousemove", () => {
-                if (document.body.classList.contains("composer-wiki-modifier")) {
-                  hideQuickChipHoverTooltip();
-                  showQuickChipWikiHint(btn);
-                } else {
-                  hideQuickChipWikiHint();
-                }
+              function updateQuickChipHover() {
+                applyQuickChipHoverTooltipFromDataset(btn);
+              }
+
+              btn.addEventListener("mouseenter", () => {
+                updateQuickChipHover();
+                applyQuickBarHoverComposerTransPreview(e.word);
               });
+              btn.addEventListener("mousemove", updateQuickChipHover);
               btn.addEventListener("mouseleave", () => {
                 hideQuickChipHoverTooltip();
-                hideQuickChipWikiHint();
+                clearQuickBarHoverComposerTransPreview();
               });
 
               btn.addEventListener("mousedown", (ev) => {
                 hideQuickChipHoverTooltip();
-                hideQuickChipWikiHint();
-                if (ev.button === 1) {
-                  ev.preventDefault();
-                  lastQuickBarChipListId = list.id;
-                  tryReplaceComposerSegments(e.word);
+                if (ev.button === 1 || ev.button === 2) {
+                  const r = handleQuickBarChipPointer(ev, e.word, list);
+                  if (r.handled && r.preventDefault) {
+                    ev.preventDefault();
+                  }
                 }
               });
               btn.addEventListener("click", (ev) => {
                 if (ev.button !== 0) return;
-                lastQuickBarChipListId = list.id;
-                if (ev.metaKey || ev.ctrlKey) {
+                hideQuickChipHoverTooltip();
+                const r = handleQuickBarChipPointer(ev, e.word, list);
+                if (r.handled && r.preventDefault) {
                   ev.preventDefault();
-                  openDanbooruWikiForTag(e.word);
-                  return;
                 }
-                if (ev.altKey) {
+              });
+              btn.addEventListener("contextmenu", (ev) => {
+                hideQuickChipHoverTooltip();
+                const c = getQuickBarClickCombo(ev);
+                if (c && getQuickBarActionForCombo(c) !== "none") {
                   ev.preventDefault();
-                  insertAtComposerDefaultParagraph(e.word, list);
-                  return;
                 }
-                insertAtComposerCursor(e.word);
+              });
+              btn.addEventListener("auxclick", (ev) => {
+                if (ev.button === 1) {
+                  const c = getQuickBarClickCombo(ev);
+                  if (c && getQuickBarActionForCombo(c) !== "none") {
+                    ev.preventDefault();
+                  }
+                }
               });
               chips.appendChild(btn);
             });
@@ -4559,6 +7633,7 @@
           block.appendChild(chips);
           quickBar.appendChild(block);
         }
+        if (showOtherBlock) quickBar.appendChild(buildQuickBarOtherBlock(orphanWords));
       }
 
       function persist() {
@@ -4652,7 +7727,11 @@
           w = decodeWordFieldForCommit(index, w);
           if (!w) continue;
           const unique = makeUniqueInList(list.words, w, index);
-          list.words[index] = entryToStore({ word: unique, translation: tr });
+          let trUse = tr;
+          if (!trUse) {
+            trUse = lookupTranslationForWordKey(w) || lookupTranslationForWordKey(unique);
+          }
+          list.words[index] = entryToStore({ word: unique, translation: trUse });
         }
       }
 
@@ -4667,12 +7746,15 @@
         if (!list) return null;
         let w = resolveWordInputValue(index, inputEl);
         w = decodeWordFieldForCommit(index, w);
-        const keepTr = normalizeWordEntry(list.words[index]).translation;
+        let keepTr = normalizeWordEntry(list.words[index]).translation;
         if (!w) {
           list.words.splice(index, 1);
           return { removed: true, insertAfterIndex: index };
         }
         const unique = makeUniqueInList(list.words, w, index);
+        if (!keepTr) {
+          keepTr = lookupTranslationForWordKey(w) || lookupTranslationForWordKey(unique);
+        }
         list.words[index] = entryToStore({ word: unique, translation: keepTr });
         return { removed: false, insertAfterIndex: index + 1 };
       }
@@ -4728,10 +7810,22 @@
       });
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          hideWordContextMenu();
+        if (e.key !== "Escape") return;
+        hideWordContextMenu();
+        if (settingsPopover && !settingsPopover.hidden) {
+          e.preventDefault();
           setSettingsOpen(false);
+          return;
         }
+        if (e.defaultPrevented) return;
+        if (appScreen === "dictionary") {
+          e.preventDefault();
+          appScreen = "workstation";
+          saveAppScreen(appScreen);
+          applyAppScreen(appScreen);
+          return;
+        }
+        setSettingsOpen(false);
       });
 
       /** @param {string[]} arr @param {number} from @param {number} insertBefore */
@@ -5213,7 +8307,14 @@
                 if (pendingOnly) render();
                 return;
               }
-              list.words[index] = entryToStore({ word: e.word, translation: tr });
+              let updated = syncTranslationAcrossAllLists(e.word, tr);
+              if (updated === 0) {
+                list.words[index] = entryToStore({ word: e.word, translation: tr });
+                updated = 1;
+              }
+              if (updated > 1) {
+                showToast(`已同步 ${updated} 处相同词条的译文`, 1800);
+              }
               persist();
               render();
             }
@@ -5226,7 +8327,14 @@
                 if (!list) return;
                 const tr = transInput.value.trim();
                 const e2 = normalizeWordEntry(list.words[index]);
-                list.words[index] = entryToStore({ word: e2.word, translation: tr });
+                let updated = syncTranslationAcrossAllLists(e2.word, tr);
+                if (updated === 0) {
+                  list.words[index] = entryToStore({ word: e2.word, translation: tr });
+                  updated = 1;
+                }
+                if (updated > 1) {
+                  showToast(`已同步 ${updated} 处相同词条的译文`, 1800);
+                }
                 translationEditRowIndex = null;
                 list.words.splice(index + 1, 0, entryToStore({ word: "", translation: "" }));
                 persist();
@@ -5494,6 +8602,7 @@
 
       function render() {
         try {
+          applyComposerSplitRatio();
           renderNav();
           renderQuickBar();
           syncQuickBarPageSelect();
@@ -5501,7 +8610,9 @@
           syncQuickBarTranslationToggle();
           syncQuickBarPageLoopToggle();
           syncQuickBarListTitlesInlineToggle();
+          syncQuickBarOtherBlockPlacementSelect();
           syncComposerMonospaceToggle();
+          syncComposerDoubleSpaceCommaToggle();
           syncComposerFontSizeSlider();
           syncComposerWorkspaceFullWidthToggle();
           syncLayoutButton();
@@ -5537,7 +8648,7 @@
 
       btnNewListIcon.addEventListener("click", () => {
         const id = uid();
-        lists.push({ id, name: "新列表", words: [], quickBarPageId: null, defaultParagraphIndex: -1 });
+        lists.push({ id, name: "新列表", words: [], quickBarPageIds: [], defaultParagraphIndex: -1 });
         translationEditRowIndex = null;
         activeId = id;
         persist();
@@ -5609,7 +8720,7 @@
           id: newId,
           name: newName,
           words: wordsCopy,
-          quickBarPageId: list.quickBarPageId != null ? list.quickBarPageId : null,
+          quickBarPageIds: getQuickBarPageIdsForList(list).slice(),
           defaultParagraphIndex:
             list.defaultParagraphIndex !== undefined ? list.defaultParagraphIndex : -1,
         });
@@ -5647,7 +8758,7 @@
             skipped.push(e.word);
             continue;
           }
-          toAdd.push(entryToStore(e));
+          toAdd.push(entryWithTranslationPrefilledIfMissing(e));
           seen.add(e.word);
         }
         if (toAdd.length === 0) {
@@ -5741,7 +8852,8 @@
           showToast(`👯 目标列表已有该词汇`, 1800);
           return;
         }
-        list.words.unshift(entryToStore({ word: key, translation: "" }));
+        const prefillTr = lookupTranslationForWordKey(key);
+        list.words.unshift(entryToStore({ word: key, translation: prefillTr }));
         translationEditRowIndex = openPhraseTransEdit ? 0 : null;
         persist();
         if (openPhraseTransEdit) {
@@ -6082,7 +9194,8 @@
       }
 
       if (composerPrompt) {
-        composerPrompt.value = loadComposerText();
+        composerPrompt.value = composerSlots[composerSlotIndex];
+        updateComposerSlotUI();
         composerSavedSelection = {
           start: composerPrompt.selectionStart,
           end: composerPrompt.selectionEnd,
@@ -6126,12 +9239,22 @@
               e.stopPropagation();
               return;
             }
-            composerUndoStack.push(composerPrompt.value);
-            composerRedoStack.length = 0;
-            if (composerUndoStack.length > COMPOSER_UNDO_MAX) composerUndoStack.shift();
+            const u = composerUndoStacks[composerSlotIndex];
+            u.push(composerPrompt.value);
+            composerRedoStacks[composerSlotIndex].length = 0;
+            if (u.length > COMPOSER_UNDO_MAX) u.shift();
           },
           { capture: true }
         );
+        btnComposerDefaultSlot?.addEventListener("click", () => switchComposerSlot(0));
+        composerSlotGridEl?.addEventListener("click", (e) => {
+          const t = e.target;
+          if (!(t instanceof Element)) return;
+          const btn = t.closest("[data-composer-slot]");
+          if (!btn) return;
+          const idx = Number(btn.getAttribute("data-composer-slot"));
+          if (Number.isFinite(idx)) switchComposerSlot(idx);
+        });
         composerPrompt.addEventListener("focus", () => {
           syncComposerTransPreviewActive();
         });
@@ -6139,47 +9262,69 @@
           requestAnimationFrame(() => syncComposerTransPreviewActive());
         });
         composerPrompt.addEventListener("input", () => {
-          saveComposerText();
-          requestAnimationFrame(() => {
-            renderComposerTransPreview();
-            adjustComposerHeight();
-          });
+          if (composerUndoRedoInternal) return;
+          if (composerDoubleSpaceComma) {
+            const oldVal = composerPrompt.value;
+            const newVal = applyComposerDoubleSpaceCommaTransform(oldVal);
+            if (newVal !== oldVal) {
+              const s = composerPrompt.selectionStart;
+              const e = composerPrompt.selectionEnd;
+              composerUndoRedoInternal = true;
+              composerPrompt.value = newVal;
+              composerPrompt.setSelectionRange(s, e);
+              composerUndoRedoInternal = false;
+            }
+          }
+          composerSaveAndAdjust();
         });
         if (composerTransPreview) {
           composerTransPreview.addEventListener("mousedown", (e) => {
             const el = e.target;
             const chip = el instanceof Element ? el.closest(".composer-trans-preview-chip") : null;
             if (!chip || !composerPrompt) return;
-            if (e.button === 1) {
-              e.preventDefault();
-              e.stopPropagation();
-              const line = Number(chip.getAttribute("data-line"));
-              const seg = Number(chip.getAttribute("data-seg"));
-              if (Number.isNaN(line) || Number.isNaN(seg)) return;
-              deleteComposerSegmentAtLineSeg(line, seg);
-              return;
-            }
-            if (e.metaKey || e.ctrlKey) {
-              e.preventDefault();
+            const line = Number(chip.getAttribute("data-line"));
+            const seg = Number(chip.getAttribute("data-seg"));
+            if (Number.isNaN(line) || Number.isNaN(seg)) return;
+            if (e.button === 1 || e.button === 2) {
+              const r = handleComposerTransPreviewPointer(e, line, seg);
+              if (r.handled && r.preventDefault) {
+                e.preventDefault();
+                e.stopPropagation();
+              }
             }
           });
           composerTransPreview.addEventListener("click", (e) => {
             const el = e.target;
             const chip = el instanceof Element ? el.closest(".composer-trans-preview-chip") : null;
             if (!chip || !composerPrompt) return;
+            if (e.button !== 0) return;
             const line = Number(chip.getAttribute("data-line"));
             const seg = Number(chip.getAttribute("data-seg"));
             if (Number.isNaN(line) || Number.isNaN(seg)) return;
-            if (e.metaKey || e.ctrlKey) {
+            const r = handleComposerTransPreviewPointer(e, line, seg);
+            if (r.handled && r.preventDefault) {
               e.preventDefault();
-              deleteComposerSegmentAtLineSeg(line, seg);
-              return;
             }
-            e.preventDefault();
-            const off = globalOffsetBeforeCommaAfterSegment(composerPrompt.value, line, seg);
-            composerPrompt.focus();
-            composerPrompt.setSelectionRange(off, off);
-            syncComposerTransPreviewActive();
+          });
+          composerTransPreview.addEventListener("contextmenu", (e) => {
+            const el = e.target;
+            const chip = el instanceof Element ? el.closest(".composer-trans-preview-chip") : null;
+            if (!chip || !composerPrompt) return;
+            const c = getQuickBarClickCombo(e);
+            if (c && getComposerTransActionForCombo(c) !== "none") {
+              e.preventDefault();
+            }
+          });
+          composerTransPreview.addEventListener("auxclick", (e) => {
+            if (e.button === 1) {
+              const el = e.target;
+              const chip = el instanceof Element ? el.closest(".composer-trans-preview-chip") : null;
+              if (!chip) return;
+              const c = getQuickBarClickCombo(e);
+              if (c && getComposerTransActionForCombo(c) !== "none") {
+                e.preventDefault();
+              }
+            }
           });
         }
         composerPrompt.addEventListener(
@@ -6200,17 +9345,31 @@
             if (e.target !== composerPrompt) return;
             if ((e.metaKey || e.ctrlKey) && e.key === "z") {
               if (e.shiftKey) {
-                if (composerRedoStack.length === 0) return;
+                if (composerRedoStacks[composerSlotIndex].length === 0) return;
                 e.preventDefault();
                 composerRedo();
               } else {
-                if (composerUndoStack.length === 0) return;
+                if (composerUndoStacks[composerSlotIndex].length === 0) return;
                 e.preventDefault();
                 composerUndo();
               }
               return;
             }
             if (!composerKeyEventHasAltOnlyModifier(e)) return;
+            if (e.code === "KeyE" || e.key === "e" || e.key === "E") {
+              if (!e.repeat && replaceComposerTransHighlightWithNextListWord()) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+              }
+              return;
+            }
+            if (e.code === "KeyR" || e.key === "r" || e.key === "R") {
+              if (!e.repeat && replaceComposerTransHighlightWithRandomListWord()) {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+              }
+              return;
+            }
             e.preventDefault();
             e.stopImmediatePropagation();
             if (e.code === "KeyX" || e.key === "x" || e.key === "X") {
@@ -6259,17 +9418,6 @@
       if (btnSettingsClose) {
         btnSettingsClose.addEventListener("click", () => setSettingsOpen(false));
       }
-      document.addEventListener(
-        "keydown",
-        (e) => {
-          if (e.key !== "Escape") return;
-          if (!settingsPopover || settingsPopover.hidden) return;
-          e.preventDefault();
-          setSettingsOpen(false);
-        },
-        true
-      );
-
       document.querySelectorAll('input[name="settingQuickBarTrans"]').forEach((node) => {
         node.addEventListener("change", () => {
           const input = /** @type {HTMLInputElement} */ (node);
@@ -6295,6 +9443,12 @@
           saveComposerMonospace(composerInputMonospace);
           applyComposerMonospaceFont();
           adjustComposerHeight();
+        });
+      }
+      if (settingComposerDoubleSpaceCommaEl) {
+        settingComposerDoubleSpaceCommaEl.addEventListener("change", () => {
+          composerDoubleSpaceComma = settingComposerDoubleSpaceCommaEl.checked;
+          saveComposerDoubleSpaceComma(composerDoubleSpaceComma);
         });
       }
       if (settingComposerFontSizeEl instanceof HTMLInputElement && settingComposerFontSizeEl.type === "range") {
@@ -6336,6 +9490,17 @@
           render();
         });
       }
+      const settingQuickBarOtherBlockPlacementEl = document.getElementById("settingQuickBarOtherBlockPlacement");
+      if (settingQuickBarOtherBlockPlacementEl) {
+        settingQuickBarOtherBlockPlacementEl.addEventListener("change", () => {
+          const v = settingQuickBarOtherBlockPlacementEl.value;
+          if (v === "first" || v === "last" || v === "every" || v === "none") {
+            quickBarOtherBlockPlacement = v;
+            saveQuickBarOtherBlockPlacement(quickBarOtherBlockPlacement);
+            render();
+          }
+        });
+      }
 
       /** @param {EventTarget | null} el */
       function isTypingFocusTarget(el) {
@@ -6346,14 +9511,28 @@
         return false;
       }
 
-      const quickbarPageSelectEl = document.getElementById("quickbarPageSelect");
-      if (quickbarPageSelectEl) {
-        quickbarPageSelectEl.addEventListener("change", () => {
-          const list = getActiveList();
-          if (!list) return;
-          list.quickBarPageId = quickbarPageSelectEl.value || null;
-          persist();
-          renderQuickBar();
+      const quickBarPageNameEl = document.getElementById("quickBarPageName");
+      if (quickBarPageNameEl) {
+        quickBarPageNameEl.addEventListener("mousedown", (ev) => {
+          if (ev.button === 1 || ev.button === 2) {
+            const r = handleQuickBarPageTitlePointer(ev);
+            if (r.handled && r.preventDefault) ev.preventDefault();
+          }
+        });
+        quickBarPageNameEl.addEventListener("click", (ev) => {
+          if (ev.button !== 0) return;
+          const r = handleQuickBarPageTitlePointer(ev);
+          if (r.handled && r.preventDefault) ev.preventDefault();
+        });
+        quickBarPageNameEl.addEventListener("contextmenu", (ev) => {
+          if (quickBarPageTitlePointerAllowedAction(ev)) {
+            ev.preventDefault();
+          }
+        });
+        quickBarPageNameEl.addEventListener("auxclick", (ev) => {
+          if (ev.button === 1 && quickBarPageTitlePointerAllowedAction(ev)) {
+            ev.preventDefault();
+          }
         });
       }
       const listDefaultParagraphEl = document.getElementById("listDefaultParagraph");
@@ -6368,7 +9547,11 @@
       }
 
       document.getElementById("settingsPageAddBtn")?.addEventListener("click", () => {
-        quickBarPages.push({ id: qpUid(), name: "分页 " + (quickBarPages.length + 1) });
+        quickBarPages.push({
+          id: qpUid(),
+          name: "分页 " + (quickBarPages.length + 1),
+          titleClickRiskyEnabled: false,
+        });
         saveQuickBarPagesToStorage(quickBarPages);
         renderSettingsQuickBarPagesList();
         render();
@@ -6458,23 +9641,6 @@
         true
       );
 
-      document.addEventListener(
-        "keydown",
-        (e) => {
-          if (e.metaKey || e.ctrlKey) document.body.classList.add("composer-trans-delete-hint");
-        },
-        true
-      );
-      document.addEventListener(
-        "keyup",
-        (e) => {
-          if (!e.metaKey && !e.ctrlKey) document.body.classList.remove("composer-trans-delete-hint");
-        },
-        true
-      );
-      window.addEventListener("blur", () => {
-        document.body.classList.remove("composer-trans-delete-hint");
-      });
       if (btnTranslateAll) {
         btnTranslateAll.addEventListener("click", async () => {
           const list = getActiveList();
@@ -6518,39 +9684,6 @@
         });
       }
 
-      /** 部分环境下仅靠 e.metaKey 不可靠，配合物理修饰键计数（用于快捷栏 ⌘ 悬停「↗wiki」提示） */
-      let composerMetaCtrlKeyDepth = 0;
-      function syncComposerWikiModifierClass(e) {
-        if (
-          e.code === "MetaLeft" ||
-          e.code === "MetaRight" ||
-          e.code === "ControlLeft" ||
-          e.code === "ControlRight"
-        ) {
-          if (e.type === "keydown") composerMetaCtrlKeyDepth += 1;
-          else composerMetaCtrlKeyDepth = Math.max(0, composerMetaCtrlKeyDepth - 1);
-        }
-        const on =
-          e.metaKey ||
-          e.ctrlKey ||
-          (typeof e.getModifierState === "function" &&
-            (e.getModifierState("Meta") || e.getModifierState("Control"))) ||
-          composerMetaCtrlKeyDepth > 0;
-        if (on) {
-          document.body.classList.add("composer-wiki-modifier");
-        } else {
-          document.body.classList.remove("composer-wiki-modifier");
-          hideQuickChipWikiHint();
-        }
-      }
-      document.addEventListener("keydown", syncComposerWikiModifierClass, true);
-      document.addEventListener("keyup", syncComposerWikiModifierClass, true);
-      window.addEventListener("blur", () => {
-        composerMetaCtrlKeyDepth = 0;
-        document.body.classList.remove("composer-wiki-modifier");
-        hideQuickChipWikiHint();
-      });
-
       document.addEventListener(
         "contextmenu",
         (e) => {
@@ -6559,6 +9692,8 @@
         true
       );
 
+      bindComposerSplitDrag();
+      bindComposerSplitExpandCollapse();
       bindQuickColWheelPageSwitch();
       bindQuickBarHoverTitle();
       render();
